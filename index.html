@@ -218,13 +218,13 @@
     <thead><tr><th>Wallet type</th><th>What it is</th><th>Best for</th></tr></thead>
     <tbody>
       <tr><th>Mobile (Dash Wallet)</th><td>An app on your phone; the keys stay on the device</td><td>Everyday payments</td></tr>
-      <tr><th>Desktop (Dash Core)</th><td>A full node on your computer: the program stores the whole blockchain and verifies everything itself. The most complete feature set</td><td>Advanced users</td></tr>
-      <tr><th>Browser extension</th><td>A wallet inside the browser for websites and decentralized applications (dApps, see part 6)</td><td>Working with web applications</td></tr>
+      <tr><th>Desktop</th><td>A program on your computer. Dash Core is a full node: it stores the whole blockchain and verifies everything itself. Lightweight wallets (Dash Electrum, Dash Desktop Wallet) do not download the whole blockchain</td><td>Working from a computer; the full node is for advanced users</td></tr>
+      <tr><th>Browser extension</th><td>A wallet inside the browser for websites and decentralized applications (dApps, see part 6), such as Dash Extension</td><td>Working with web applications</td></tr>
       <tr><th>Hardware</th><td>A separate device; the keys never leave it</td><td>Large amounts and long-term storage</td></tr>
       <tr><th>Exchange account</th><td>The exchange holds the money, not you</td><td>Buying and selling, not storage</td></tr>
     </tbody>
   </table></div>
-  <p>Features vary between wallets. For example, not every wallet can mix coins for privacy (CoinJoin), buy DASH through partners or work with Platform. That is normal: different wallets serve different purposes.</p>
+  <p>Features vary between wallets. For example, not every wallet can mix coins for privacy (CoinJoin), buy DASH through partners or work with Platform. That is normal: different wallets serve different purposes. Specific wallets and their features are listed in <a href="#wallets">part 8</a>.</p>
 
   <h3 data-toc="Seed phrase, keys, address">The four key concepts: seed phrase, keys, address</h3>
   <div class="table-wrap"><table>
@@ -810,8 +810,25 @@
     <p class="part-lead">A step-by-step route for newcomers.</p>
   </div>
 
-  <h3>Step 1. Choose a wallet</h3>
-  <p>For everyday payments, the mobile Dash Wallet (iOS and Android) is a good fit: it is open-source software with seed phrase recovery, QR code payments and InstantSend. For large amounts, use a hardware wallet. Choose only official apps from trusted sources: fake wallets are a common scam. Creating a wallet is free.</p>
+  <h3 id="wallets">Step 1. Choose a wallet</h3>
+  <p>Choose a wallet for the job. All wallets below are non-custodial: the keys stay with you, not with a company. All software wallets in the table are free, and each supports seed phrase recovery and InstantSend.</p>
+  <div class="table-wrap"><table class="wallets">
+    <thead><tr><th>Wallet</th><th>Best for</th><th>Beyond payments</th><th>Where to get it</th></tr></thead>
+    <tbody>
+      <tr><th>Dash Wallet<small>iOS, Android · Dash Core Group</small></th><td>Everyday payments from your phone, QR code payments</td><td>CoinJoin, usernames</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>Dash Core<small>Windows, macOS, Linux · Dash Core Group</small></th><td>A full node that verifies the whole network itself. For advanced users and masternode owners</td><td>CoinJoin, budget voting, masternode management</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>Dash Electrum<small>Windows, macOS, Linux · pshenmic</small></th><td>A lightweight desktop wallet that does not download the whole blockchain</td><td>CoinJoin</td><td><a href="https://dash-electrum.org/">dash-electrum.org</a></td></tr>
+      <tr><th>Dash Desktop Wallet<small>Windows, macOS, Linux · pshenmic</small></th><td>Payments and Platform in one desktop app</td><td>Identity, usernames, DashPay, Platform addresses, shielded transfers</td><td><a href="https://dash-desktop.org/">dash-desktop.org</a></td></tr>
+      <tr><th>Dash Extension<small>Chrome · pshenmic</small></th><td>A browser wallet for websites and dApps on Platform</td><td>Identity and usernames, credits and tokens, Platform addresses, shielded transfers. Shows exactly what a website asks for before you sign</td><td><a href="https://chromewebstore.google.com/detail/dash-extension/odmphbcnlldggfhcpdjgnlhbehoicdnf">Chrome Web Store</a></td></tr>
+      <tr><th>Hardware wallets<small>Ledger, KeepKey, Tangem and others</small></th><td>Large amounts and long-term storage</td><td>The keys never leave the device</td><td>Manufacturers' websites; list at <a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>Multi-currency wallets<small>Exodus, Trust Wallet, Edge and others</small></th><td>If you already hold other cryptocurrencies</td><td>Dash features (CoinJoin, Identity, usernames) are usually limited or missing</td><td>Developers' websites</td></tr>
+    </tbody>
+  </table></div>
+  <aside class="callout good">
+    <p class="callout-title">Where a newcomer should start</p>
+    <p>For payments from your phone, Dash Wallet. To try Platform on a computer (Identity, usernames, DashPay), Dash Desktop Wallet or Dash Extension. For large amounts, a hardware wallet.</p>
+  </aside>
+  <p>Download wallets only through links on official websites: fake apps and look-alike websites are a common scam. The full, up-to-date list of wallets is at <a href="https://www.dash.org/wallets/">dash.org/wallets</a>.</p>
 
   <h3>Step 2. Back up your seed phrase</h3>
   <ul>
@@ -845,11 +862,11 @@
 
   <h3>Step 5. Try Platform</h3>
   <ol>
-    <li>Download Dash Evo Tool and choose Testnet.</li>
+    <li>Install Dash Evo Tool, Dash Desktop Wallet or Dash Extension and switch to Testnet.</li>
     <li>Get test coins from a <dfn>faucet</dfn>, a website that gives out test network coins for free. Find the current address in the documentation.</li>
     <li>Create an Identity and register a name.</li>
-    <li>Try DashPay: create a profile and send a contact request. You will need the 1.0 pre-release build.</li>
-    <li>Create a simple token with the strictest settings. If you are curious, open its contract and see how the rules are written.</li>
+    <li>Try DashPay: create a profile and send a contact request. Dash Desktop Wallet already has DashPay; in Dash Evo Tool you will need the 1.0 pre-release build.</li>
+    <li>In Dash Evo Tool, create a simple token with the strictest settings. If you are curious, open its contract and see how the rules are written.</li>
   </ol>
 
   <h3>Security checklist</h3>
