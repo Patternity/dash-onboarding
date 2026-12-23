@@ -3,7 +3,26 @@
   "repo_url": "https://github.com/Patternity/dash-onboarding",
   "default": "en",
   "languages": [
-    { "code": "en", "path": "" },
-    { "code": "ru", "path": "ru/" }
+    {
+      "code": "en",
+      "path": ""
+    },
+    {
+      "code": "ru",
+      "path": "ru/"
+    }
+  ],
+  "credits": [
+    {
+      "role": "author_design",
+      "name": "VittoriaRaww",
+      "url": "https://github.com/VittoriaRaww",
+      "author": true
+    },
+    {
+      "role": "review_site",
+      "name": "LexxXell",
+      "url": "https://github.com/LexxXell"
+    }
   ]
 }

@@ -297,6 +297,21 @@ dfn {
   color: rgba(255, 255, 255, .7);
 }
 .cover-meta b { color: #fff; font-weight: 650; }
+.cover-credits {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, .7);
+}
+.cover-credits a { color: #fff; font-weight: 650; text-decoration-color: rgba(255, 255, 255, .35); }
+.cover-credits a:hover { color: #7cc8f6; }
+.footer-credits { display: flex; flex-wrap: wrap; gap: 4px 24px; color: var(--ink); }
+.footer-credits a { font-weight: 650; }
+.credit-role { color: var(--ink-2); }
+.cover-credits .credit-role { color: rgba(255, 255, 255, .7); }
 .cover-layers {
   display: grid;
   gap: 10px;
@@ -862,7 +877,7 @@ figcaption b { color: var(--ink); }
 
 /* ---------- Open Graph cover mode (used to render the preview image) ---------- */
 
-html.og-mode .topbar, html.og-mode .layout, html.og-mode .site-footer, html.og-mode .cover-actions { display: none; }
+html.og-mode .topbar, html.og-mode .layout, html.og-mode .site-footer, html.og-mode .cover-actions, html.og-mode .cover-credits { display: none; }
 html.og-mode .cover { height: 630px; }
 html.og-mode .cover-inner { height: 630px; padding: 0 64px; max-width: none; grid-template-columns: minmax(0, 1fr) 320px; column-gap: 48px; align-content: center; }
 html.og-mode .cover h1 { font-size: 60px; margin: 18px 0 18px; }
@@ -904,10 +919,11 @@ html.og-mode .cover-layers { display: grid; }
   .cover h1 { font-size: 40pt; max-width: 11em; }
   .cover-lead { font-size: 14pt; max-width: 30em; }
   .cover-layers { display: grid; position: static; width: auto; max-width: 120mm; margin-top: 16mm; }
-  .cover-meta { position: absolute; left: 20mm; right: 20mm; bottom: 20mm; margin: 0; font-size: 10pt; }
+  .cover-meta { position: absolute; left: 20mm; right: 20mm; bottom: 19mm; margin: 0; font-size: 10pt; }
   .cover-note { position: absolute; left: 20mm; right: 20mm; bottom: 9mm; margin: 0; font-size: 7pt; line-height: 1.45; color: rgba(255, 255, 255, .55); }
   .cover-note a { color: rgba(255, 255, 255, .75); }
-  .site-footer .brand-note { display: none; }
+  .site-footer .brand-note, .footer-credits { display: none; }
+  .cover-credits { display: flex; flex-direction: column; gap: 2mm; margin: 12mm 0 0; font-size: 10.5pt; }
 
   .layout { display: block; max-width: none; padding: 0; }
   .content { max-width: none; padding: 0; }

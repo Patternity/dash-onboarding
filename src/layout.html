@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{t.meta.title}}</title>
 <meta name="description" content="{{t.meta.description}}">
+<meta name="author" content="{{author_meta}}">
 <link rel="canonical" href="{{page_url}}">
 {{hreflang_links}}
 <meta property="og:type" content="article">
@@ -71,6 +72,7 @@
       <span>{{t.cover.parts_html}}</span>
       <span>{{t.cover.audience_html}}</span>
     </div>
+    <p class="cover-credits">{{credits_html}}</p>
     <p class="cover-note print-only">{{t.footer.brand_html}}</p>
   </div>
 </section>
@@ -91,6 +93,7 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <div>
+      <p class="footer-credits">{{credits_html}}</p>
       <p>{{t.footer.sources_html}}</p>
       <p>{{t.footer.disclaimer_html}}</p>
       <p class="brand-note">{{t.footer.brand_html}}</p>

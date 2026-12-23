@@ -117,6 +117,17 @@ for (const lang of languages) {
     `<span>${lang.code.toUpperCase()}</span></summary>` +
     `<ul>${switcherItems}</ul></details>`;
 
+  // Credits: names and links are shared, role labels are translated.
+  const credits = config.credits || [];
+  const creditsHtml = credits
+    .map((c) => {
+      const role = t.credits?.[c.role];
+      if (!role) throw new Error(`src/i18n/${lang.code}.json: no label for credits.${c.role}`);
+      return `<span class="credit"><span class="credit-role">${role}:</span> <a href="${escapeHtml(c.url)}">${escapeHtml(c.name)}</a></span>`;
+    })
+    .join(" ");
+  const authorMeta = escapeHtml(credits.filter((c) => c.author).map((c) => c.name).join(", "));
+
   const hreflangLinks = [
     ...languages.map((other) => `<link rel="alternate" hreflang="${other.code}" href="${config.site_url}${other.path}">`),
     `<link rel="alternate" hreflang="x-default" href="${config.site_url}${reference.path}">`,
@@ -133,6 +144,8 @@ for (const lang of languages) {
     og_image: `${config.site_url}assets/og/${lang.code}.png`,
     hreflang_links: hreflangLinks,
     lang_switcher: langSwitcher,
+    credits_html: creditsHtml,
+    author_meta: authorMeta,
     lang_css: languageCss(lang.strings),
     content: lang.content.trim(),
   };

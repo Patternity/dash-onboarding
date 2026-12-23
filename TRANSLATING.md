@@ -16,7 +16,7 @@ Shared files, edited only for changes that apply to every language:
 
 | File | Contents |
 |------|----------|
-| `src/languages.json` | List of languages, their URL paths, site and repository URLs |
+| `src/languages.json` | List of languages, their URL paths, site and repository URLs, credits |
 | `src/layout.html` | Page template: head, top bar, cover, sidebar, footer |
 | `assets/css/style.css` | Screen and print styles |
 | `assets/js/main.js` | Sidebar contents, scroll tracking, menus |
@@ -65,6 +65,9 @@ Shared files, edited only for changes that apply to every language:
   (`golos-text-latin.woff2`, `golos-text-cyrillic.woff2` or
   `golos-text-latin-ext.woff2`).
 - `dir` is `ltr` or `rtl`.
+- `credits.*` are the role labels shown next to the contributors' names. The
+  names and profile links are shared and live in `src/languages.json`; every
+  `role` listed there needs a label in each language.
 
 ## Scripts and fonts
 

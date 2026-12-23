@@ -12,6 +12,11 @@ glossary.
 | English (default) | https://patternity.github.io/dash-onboarding/ | [dash-onboarding-en.pdf](downloads/dash-onboarding-en.pdf) |
 | Russian | https://patternity.github.io/dash-onboarding/ru/ | [dash-onboarding-ru.pdf](downloads/dash-onboarding-ru.pdf) |
 
+## Credits
+
+- Author and design: [VittoriaRaww](https://github.com/VittoriaRaww)
+- Review, consultation and website: [LexxXell](https://github.com/LexxXell)
+
 Edition: 2026-12-23. Figures such as rewards, fees, collateral and software
 versions reflect the network state on that date.
 
@@ -34,7 +39,7 @@ versions reflect the network state on that date.
 ## Repository layout
 
 ```
-src/languages.json          languages, URL paths, site and repository URLs
+src/languages.json          languages, URL paths, site and repository URLs, credits
 src/layout.html             page template shared by all languages
 src/i18n/<code>.json        interface strings per language
 src/content/<code>.html     text of the guide per language

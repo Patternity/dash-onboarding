@@ -43,5 +43,9 @@
     "disclaimer_html": "This guide is for educational purposes and is not financial advice. Edition of December 23, 2026.",
     "brand_html": "Independent educational guide, not an official Dash publication. The Dash logo comes from the <a href=\"https://www.dash.org/brand-guidelines\">official Dash brand assets</a> and is used under the <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> license. Dash is a trademark of its respective owner.",
     "source_code": "Source on GitHub"
+  },
+  "credits": {
+    "author_design": "Author and design",
+    "review_site": "Review, consultation and website"
   }
 }
