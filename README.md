@@ -9,8 +9,8 @@ glossary.
 
 | Language | Web | PDF |
 |----------|-----|-----|
-| English (default) | https://patternity.github.io/dash-onboarding/ | [dash-onboarding-en.pdf](downloads/dash-onboarding-en.pdf) |
-| Russian | https://patternity.github.io/dash-onboarding/ru/ | [dash-onboarding-ru.pdf](downloads/dash-onboarding-ru.pdf) |
+| English (default) | https://patternity.github.io/dash-onboarding/ | [dash-onboarding-en.pdf](https://patternity.github.io/dash-onboarding/downloads/dash-onboarding-en.pdf) |
+| Russian | https://patternity.github.io/dash-onboarding/ru/ | [dash-onboarding-ru.pdf](https://patternity.github.io/dash-onboarding/downloads/dash-onboarding-ru.pdf) |
 
 ## Credits
 
@@ -48,31 +48,39 @@ assets/js/main.js           sidebar contents, scroll tracking, menus
 assets/fonts/               self-hosted fonts and their licenses
 assets/brand/               official Dash logo files and icons derived from them
 assets/js/microbots.js      micro-Dash visitors (MicroMascot integration)
-assets/vendor/              MicroMascot copied from node_modules by the build
 scripts/build.mjs           build script
 package.json                pinned build dependency (MicroMascot)
+.github/workflows/pages.yml build on pull requests, publish from master
 
-index.html, ru/index.html   generated pages (do not edit by hand)
-downloads/                  generated PDFs
-assets/og/                  generated link preview images
+dist/                       build output (generated, not committed)
 ```
 
-## Building
+## Building and publishing
 
-Requires Node.js 18 or later and Google Chrome or Chromium for the PDFs and
-preview images.
+GitHub Actions builds the site with `.github/workflows/pages.yml`. Generated
+files are not committed.
+
+- Pull request to `master`: the workflow builds the pages, PDFs and preview
+  images and attaches them to the run as the `site` artifact for review.
+- Push to `master` (including a merged pull request): the workflow builds the
+  site and publishes it to GitHub Pages.
+
+Local build, for checking changes before a pull request. Requires Node.js 18
+or later and Google Chrome or Chromium:
 
 ```sh
 npm ci                               # installs the pinned MicroMascot release
-npm run build                        # pages, PDFs and preview images
+npm run build                        # pages, PDFs and preview images into dist/
 npm run build:html                   # pages only
 CHROME=chromium npm run build
+python3 -m http.server 8000 --directory dist   # open http://127.0.0.1:8000/
 ```
 
 The build copies MicroMascot from `node_modules` into
-`assets/vendor/micromascot-0.1.0/`, because the site has no bundler, and
+`dist/assets/vendor/micromascot-0.1.0/`, because the site has no bundler, and
 adds content hashes to the stylesheet and script URLs so browsers never pair
-new pages with cached old styles.
+new pages with cached old styles. Serve `dist/` over HTTP: browsers do not run
+the micro-Dash module from `file://` pages.
 
 ## Micro-Dashes and the cover grid
 
@@ -94,9 +102,6 @@ The cover grid follows the mouse and keeps drifting after it leaves. It is a
 port of the EngiScrolls engineering grid and is disabled for touch input and
 reduced motion.
 
-Commit the regenerated files together with every change to `src/` or
-`assets/`.
-
 ## Translations
 
 See [TRANSLATING.md](TRANSLATING.md). A new language needs one interface
@@ -113,6 +118,6 @@ strings file, one content file and an entry in `src/languages.json`.
 - The micro-Dash characters are drawn from the same Dash logo paths with
   added arms and legs.
 - MicroMascot is distributed under the MIT license; the license text is in
-  `assets/vendor/micromascot-0.1.0/`.
+  `dist/assets/vendor/micromascot-0.1.0/` of the built site.
 - Golos Text and JetBrains Mono are distributed under the SIL Open Font
   License 1.1. The license texts are in `assets/fonts/`.

@@ -1,3 +1,4 @@
 # Original PDFs used as editing input are kept locally, not published
 /*.pdf
 node_modules/
+dist/
