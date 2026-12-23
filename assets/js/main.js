@@ -1,0 +1,105 @@
+// Sidebar table of contents, scroll tracking and the mobile menu.
+(function () {
+  "use strict";
+
+  var params = new URLSearchParams(window.location.search);
+  var root = document.documentElement;
+
+  // ?pdf renders the print version with every expandable block open.
+  // ?og renders only the cover for the link preview image.
+  if (params.has("pdf")) root.classList.add("pdf-mode");
+  if (params.has("og")) root.classList.add("og-mode");
+
+  function openAllDetails() {
+    document.querySelectorAll("details").forEach(function (d) { d.open = true; });
+  }
+  if (params.has("pdf")) openAllDetails();
+  window.addEventListener("beforeprint", openAllDetails);
+
+  var toc = document.getElementById("toc");
+  var parts = Array.prototype.slice.call(document.querySelectorAll("section.part[data-toc]"));
+  var sectionLinks = [];
+
+  // Build the sidebar from the parts and their h3 headings.
+  parts.forEach(function (part) {
+    var li = document.createElement("li");
+    li.dataset.part = part.id;
+    var a = document.createElement("a");
+    a.href = "#" + part.id;
+    var num = document.createElement("span");
+    num.className = "toc-num";
+    num.textContent = part.dataset.num || "";
+    var label = document.createElement("span");
+    label.textContent = part.dataset.toc;
+    a.appendChild(num);
+    a.appendChild(label);
+    li.appendChild(a);
+
+    var headings = part.querySelectorAll("h3");
+    if (headings.length) {
+      var ul = document.createElement("ul");
+      headings.forEach(function (h, i) {
+        if (!h.id) h.id = part.id + "-" + (i + 1);
+        var sa = document.createElement("a");
+        sa.href = "#" + h.id;
+        sa.textContent = h.dataset.toc || h.childNodes[0].textContent.trim();
+        var sli = document.createElement("li");
+        sli.appendChild(sa);
+        ul.appendChild(sli);
+        sectionLinks.push({ heading: h, link: sa, part: li });
+      });
+      li.appendChild(ul);
+    }
+    if (toc) toc.appendChild(li);
+  });
+
+  var partItems = toc ? Array.prototype.slice.call(toc.children) : [];
+  var progress = document.querySelector(".topbar-progress");
+
+  // Highlight the part and heading that are currently being read.
+  function update() {
+    var y = window.scrollY + 120;
+    var activePart = null;
+    parts.forEach(function (p, i) { if (p.offsetTop <= y) activePart = partItems[i]; });
+    partItems.forEach(function (li) { li.classList.toggle("active", li === activePart); });
+
+    var current = null;
+    sectionLinks.forEach(function (s) {
+      if (s.part === activePart && s.heading.getBoundingClientRect().top + window.scrollY <= y) current = s;
+    });
+    sectionLinks.forEach(function (s) { s.link.classList.toggle("active", s === current); });
+
+    if (progress) {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + "%";
+    }
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      window.requestAnimationFrame(function () { update(); ticking = false; });
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+
+  // Mobile menu.
+  var toggle = document.querySelector(".menu-toggle");
+  var scrim = document.querySelector(".scrim");
+  function setNav(open) {
+    document.body.classList.toggle("nav-open", open);
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  if (toggle) toggle.addEventListener("click", function () {
+    setNav(!document.body.classList.contains("nav-open"));
+  });
+  if (scrim) scrim.addEventListener("click", function () { setNav(false); });
+  if (toc) toc.addEventListener("click", function (e) {
+    if (e.target.closest("a")) setNav(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setNav(false);
+  });
+})();
