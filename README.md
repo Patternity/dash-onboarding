@@ -39,7 +39,7 @@ versions reflect the network state on that date.
 ## Repository layout
 
 ```
-src/languages.json          languages, URL paths, site and repository URLs, credits
+src/languages.json          languages, URL paths, site and repository URLs, credits, analytics
 src/layout.html             page template shared by all languages
 src/i18n/<code>.json        interface strings per language
 src/content/<code>.html     text of the guide per language
@@ -51,6 +51,8 @@ assets/js/microbots.js      micro-Dash visitors (MicroMascot integration)
 scripts/build.mjs           build script
 package.json                pinned build dependency (MicroMascot)
 .github/workflows/pages.yml build on pull requests, publish from master
+LICENSE                     MIT license for the site code
+LICENSE-CONTENT             CC BY 4.0 license for the text and illustrations
 
 dist/                       build output (generated, not committed)
 ```
@@ -106,6 +108,38 @@ reduced motion.
 
 See [TRANSLATING.md](TRANSLATING.md). A new language needs one interface
 strings file, one content file and an entry in `src/languages.json`.
+
+## Analytics
+
+The site can count page views and PDF downloads with
+[GoatCounter](https://www.goatcounter.com/), which sets no cookies and
+collects no personal data, so it needs no consent banner. The count endpoint
+is `analytics.goatcounter` in `src/languages.json`
+(`https://dash-onboarding.goatcounter.com/count`); set it to an empty string
+to turn analytics off.
+
+- The counter script loads only on real visits, never while the build renders
+  the PDF or the preview image.
+- Every Download PDF link counts as the event `pdf-en`, `pdf-ru` and so on.
+  Opening a PDF from a direct link is not counted.
+- Visitors whose ad or tracker blockers stop the counter script are not
+  counted, and the guide is openly licensed, so copies published elsewhere
+  are not counted either: the numbers show only part of the readership.
+
+## License
+
+| What | License | File |
+|------|---------|------|
+| Text of the guide, illustrations and diagrams: `src/content/`, `src/i18n/`, and the pages and PDFs built from them | [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0) | [LICENSE-CONTENT](LICENSE-CONTENT) |
+| Site code: `scripts/`, `assets/js/`, `assets/css/`, `src/layout.html`, `.github/` | MIT | [LICENSE](LICENSE) |
+| Fonts, Dash logo files, MicroMascot | Their own licenses, see Third-party assets | |
+
+You may copy, translate, adapt and republish the guide, including for
+commercial use, if you credit the authors, link to the license and say what
+you changed. Suggested attribution:
+
+> "Dash: A Complete Beginner's Guide" by VittoriaRaww and LexxXell (Patternity),
+> https://patternity.github.io/dash-onboarding/, licensed under CC BY 4.0.
 
 ## Third-party assets
 

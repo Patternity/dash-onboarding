@@ -68,6 +68,9 @@ Shared files, edited only for changes that apply to every language:
   (`golos-text-latin.woff2`, `golos-text-cyrillic.woff2` or
   `golos-text-latin-ext.woff2`).
 - `dir` is `ltr` or `rtl`.
+- `footer.license_html` states the license of the guide. Keep both links:
+  the CC BY 4.0 link (point it to the license deed in the target language if
+  Creative Commons has one) and the MIT link to the repository's `LICENSE`.
 - `credits.*` are the role labels shown next to the contributors' names. The
   names and profile links are shared and live in `src/languages.json`; every
   `role` listed there needs a label in each language.

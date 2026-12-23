@@ -120,6 +120,12 @@ const languages = await Promise.all(
   })),
 );
 
+// Cookie-free page and PDF download counts. Empty string = analytics off.
+const goatcounter = config.analytics?.goatcounter ?? "";
+if (goatcounter && !/^https:\/\/[\w.-]+\/count$/.test(goatcounter)) {
+  throw new Error(`src/languages.json: analytics.goatcounter must look like https://<code>.goatcounter.com/count, got "${goatcounter}"`);
+}
+
 const reference = languages.find((l) => l.code === config.default);
 if (!reference) throw new Error(`Default language "${config.default}" is not listed`);
 const referenceStructure = structureOf(reference.content);
@@ -186,6 +192,7 @@ for (const lang of languages) {
     credits_html: creditsHtml,
     asset_version: assetVersions,
     author_meta: authorMeta,
+    analytics_goatcounter: escapeHtml(goatcounter),
     lang_css: languageCss(lang.strings),
     content: lang.content.trim(),
   };
