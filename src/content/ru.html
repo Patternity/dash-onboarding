@@ -141,6 +141,31 @@
     </tbody>
   </table></div>
 
+  <div class="specimens">
+    <p class="specimens-title">Как это выглядит</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Сид-фраза</span><span class="badge never">никогда не показывайте</span></div>
+      <code class="specimen-value seed"><span><i>1</i>rail</span><span><i>2</i>guide</span><span><i>3</i>purity</span><span><i>4</i><b class="mask">•••••</b></span><span><i>5</i><b class="mask">•••••</b></span><span><i>6</i><b class="mask">•••••</b></span><span><i>7</i><b class="mask">•••••</b></span><span><i>8</i><b class="mask">•••••</b></span><span><i>9</i><b class="mask">•••••</b></span><span><i>10</i><b class="mask">•••••</b></span><span><i>11</i><b class="mask">•••••</b></span><span><i>12</i><b class="mask">•••••</b></span></code>
+      <div class="specimen-note">12 или 24 обычных английских слова. Здесь видны только три: остальные скрыты, как и положено секрету.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Приватный ключ</span><span class="badge never">никогда не показывайте</span></div>
+      <code class="specimen-value"><span class="hl">X</span>GRi<span class="mask">••••••••••••••••••••••••••••••••••••••••••••••••</span></code>
+      <div class="specimen-note">52 символа, начинается с X — как адрес, но в полтора раза длиннее. Обычно кошелёк его вообще не показывает.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Публичный ключ</span><span class="badge ok">можно показывать</span></div>
+      <code class="specimen-value"><span class="hl">03</span>16359bf7ce179cc6af1cbd28239ebe1cc67e0be4aa120cc4e3f22cdcf8ebd769</code>
+      <div class="specimen-note">66 символов: цифры и буквы a–f, в начале 02 или 03.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Адрес</span><span class="badge ok">можно показывать</span></div>
+      <code class="specimen-value"><span class="hl">X</span>hirGtkHH2LiAnsN5zaskYmCFEEx62kA8S</code>
+      <div class="specimen-note">34 символа, начинается с X (реже с 7). В тестовой сети — с y: <code>yTMTHqpiiZznWXnuequGnaBYXWjKbZWkqS</code>. Цифры 0, буквы O, I и строчной l в адресах нет: их легко перепутать.</div>
+    </div>
+    <p class="specimens-foot">Все строки здесь — образцы. Адреса намеренно испорчены: кошелёк их не примет, поэтому отправить на них деньги по ошибке нельзя. Секретные строки скрыты.</p>
+  </div>
+
   <p><strong>Что будет, если потерять телефон?</strong> Если у вас сохранилась сид-фраза, достаточно установить совместимый кошелёк на новом устройстве и восстановить его по сид-фразе. Если при создании кошелька вы задавали <dfn>парольную фразу (passphrase)</dfn> — необязательное дополнительное слово или фразу к сид-фразе, — понадобится и она: с другой парольной фразой те же слова откроют совсем другой, пустой кошелёк. Ключи и адреса будут восстановлены, а доступ к средствам возвращён. Если вы утратите данные, необходимые для восстановления кошелька, и у вас не останется других резервных копий или приватных ключей, доступ к средствам будет потерян. Служба поддержки восстановить его не сможет.</p>
   <p>Такая схема называется <dfn>HD-кошелёк</dfn> (Hierarchical Deterministic, «иерархический детерминированный»): из одной сид-фразы по строгим правилам создаётся целое дерево ключей.</p>
 
@@ -201,6 +226,15 @@
 
   <h3>Транзакция, подтверждение и комиссия</h3>
   <p><dfn>Транзакция</dfn> — это сообщение в сеть: «эти монеты переходят на этот адрес», подписанное вашим приватным ключом. Сеть проверяет подпись и то, что монеты ещё не потрачены. <dfn>Подтверждение</dfn> — это включение транзакции в блок, а каждый следующий блок добавляет ещё одно подтверждение и делает отмену практически невозможной. За обработку платится небольшая <dfn>комиссия</dfn>; её размер показывает кошелёк перед подтверждением. Для обычного перевода она очень мала: как правило, меньше 0,00001&nbsp;DASH, то есть доли цента.</p>
+  <p>У каждой транзакции есть идентификатор — <dfn>TXID</dfn>: 64 символа из цифр и букв a–f. По нему транзакцию находят в <dfn>обозревателе блоков</dfn> — сайте, который показывает содержимое блокчейна: подтверждения, суммы, адреса. Многие кошельки открывают обозреватель прямо из истории платежей.</p>
+  <div class="specimens">
+    <p class="specimens-title">Как это выглядит</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">TXID</span><span class="badge ok">можно показывать</span></div>
+      <code class="specimen-value">e8305b15d7d08d59144114aa7cc3c34e3a7ff739eba9b31f494902ec5bb7335e</code>
+      <div class="specimen-note">Настоящая транзакция из блока № 2 593 702. Это первая транзакция блока: она выплачивает награду майнеру и мастерноде.</div>
+    </div>
+  </div>
 
   <aside class="callout faq">
     <p class="callout-title">что будет, если отправить на неверный адрес?</p>
@@ -318,6 +352,15 @@
     <li><dfn>Сложность</dfn> — насколько строго условие. Если майнеров становится больше, сеть автоматически повышает сложность, и блоки продолжают выходить примерно раз в 2,5 минуты.</li>
   </ul>
 
+  <div class="specimens">
+    <p class="specimens-title">Как это выглядит</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Хеш блока № 2 593 702</span></div>
+      <code class="specimen-value"><span class="hl">00000000000000</span>102e508c01e6256dc6f88d770c3a52c19075074b9a08dd533f</code>
+      <div class="specimen-note">Настоящий блок от 23 декабря 2026 года, его нашёл пул ViaBTC. Четырнадцать нулей в начале — это и есть «нужный результат»: хеш должен оказаться меньше числа, которое задаёт сеть. Чтобы найти такой хеш, майнеры перебирают огромное количество вариантов.</div>
+    </div>
+  </div>
+
   <aside class="callout">
     <p class="callout-title">Пример на декабрь 2026 года</p>
     <p>По статистике пулов за 11–12 декабря сеть нашла 544 блока за сутки, то есть один блок примерно каждые 2,6 минуты. Хешрейт сети оценивался около 3,45&nbsp;PH/s.</p>
@@ -420,6 +463,25 @@
     </tbody>
   </table></div>
   <p>Такое разделение позволяет владельцу доверить управление сервером <dfn>хостинг-оператору</dfn> (компании или человеку, который обслуживает сервер за владельца): тот получает договорённую долю награды, но не может потратить залог. Нода регистрируется специальной транзакцией регистрации <dfn>ProRegTx</dfn> в блокчейне Dash Core.</p>
+  <div class="specimens">
+    <p class="specimens-title">Как это выглядит</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">proTxHash</span><span class="badge ok">можно показывать</span></div>
+      <code class="specimen-value">85385d240115b598e777b8ae0397651eb7a955306157e1ee617f8bda47701df0</code>
+      <div class="specimen-note">64 символа, как у TXID: это и есть идентификатор транзакции ProRegTx, которой зарегистрирована нода.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Публичный BLS-ключ оператора</span><span class="badge ok">можно показывать</span></div>
+      <code class="specimen-value">b59d51f6be30b924be60f46577ad4177047a56b1405f205b3c49f3811a3d4182343b0db0071ba1b862689a533cdb705c</code>
+      <div class="specimen-note">96 символов: цифры и буквы a–f. Записан в регистрации ноды и виден всем.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Приватный BLS-ключ оператора</span><span class="badge never">никогда не показывайте</span></div>
+      <code class="specimen-value">63ec<span class="mask">••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••</span></code>
+      <div class="specimen-note">64 символа — по виду не отличить от TXID. Хранится только на сервере ноды.</div>
+    </div>
+    <p class="specimens-foot">Все строки здесь — образцы, секретная строка скрыта.</p>
+  </div>
 
   <h3 data-toc="Нужна ли нода пользователю">Нужно ли обычному пользователю запускать ноду</h3>
   <p>Нет. Для платежей, DashPay и работы с Platform нода не нужна. Нода — это инвестиция и техническая работа для тех, кто готов держать 1000 или 4000 DASH и обслуживать сервер. Поэтому подробная настройка вынесена в <a href="#appendix">приложение</a> в конце руководства, а основной курс построен вокруг кошелька, платежей, DashPay и Platform.</p>
@@ -507,13 +569,21 @@
   <h3 data-toc="Identity">Identity: ваш аккаунт в сети <span class="tag tag-all">нужно всем</span></h3>
   <p><dfn>Identity</dfn> — аккаунт пользователя, который существует не на сервере приложения, а в сети. У неё есть уникальный Identity ID, зарегистрированные публичные ключи разного назначения и уровня доступа, а также баланс кредитов. Имя пользователя регистрируется отдельно и привязывается к Identity. Identity не вычисляется из ключа, как адрес, поэтому её нужно зарегистрировать, а это стоит кредитов.</p>
   <p><strong>Как регистрируют Identity.</strong> На Core блокируют DASH транзакцией Asset Lock, получают доказательство блокировки (InstantSend или ChainLock) и отправляют на Platform операцию создания Identity с набором публичных ключей. Заблокированная сумма за вычетом комиссий становится балансом кредитов. Ключи можно добавлять и отключать, а пополнить баланс может любой человек, в том числе приложение за пользователя.</p>
+  <div class="specimens">
+    <p class="specimens-title">Как это выглядит</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Identity ID</span><span class="badge ok">можно показывать</span></div>
+      <code class="specimen-value">6j3bU79jC17AhwibkL9pRnH5VBmpH6uSYnR83j41pv1f</code>
+      <div class="specimen-note">43–44 символа из букв и цифр, без определённой первой буквы. Как и в адресах, здесь нет 0, O, I и l.</div>
+    </div>
+  </div>
   <aside class="callout faq">
     <p class="callout-title">нужна ли Identity обычному пользователю?</p>
     <p>Для обычных платежей DASH — нет. Для DashPay, имён, dApps и токенов — да. Её создают один раз и пополняют кредитами.</p>
   </aside>
 
   <h3 data-toc="Кредиты">Кредиты (credits) и почему числа такие большие <span class="tag tag-all">нужно всем</span></h3>
-  <p><dfn>Кредиты</dfn> — единица оплаты на Platform. Их курс фиксирован: 1&nbsp;DASH = 100&nbsp;000&nbsp;000&nbsp;000 (сто миллиардов) кредитов, а 1&nbsp;duff = 1000 кредитов. Кредиты нужны потому, что операции на Platform очень дешёвые: хранение одного байта данных или одно простое действие стоят доли копейки. Если выражать их в DASH, пришлось бы писать длинные числа вроде 0,000000004&nbsp;DASH. Целые числа кредитов удобнее.</p>
+  <p><dfn>Кредиты</dfn> — единица оплаты на Platform. Их курс фиксирован: 1&nbsp;DASH = 100&nbsp;000&nbsp;000&nbsp;000 (сто миллиардов) кредитов, а 1&nbsp;duff = 1000 кредитов. Кредиты нужны потому, что операции на Platform очень дешёвые: хранение одного байта данных или одно простое действие стоят доли копейки. Если выражать их в DASH, пришлось бы писать длинные числа вроде 0,000000004&nbsp;DASH. Целые числа кредитов удобнее. Например, баланс 1&nbsp;500&nbsp;000&nbsp;000 кредитов — это 0,015&nbsp;DASH.</p>
   <aside class="callout good">
     <p class="callout-title">Это принципиально?</p>
     <p>Для пользователя — нет: кредиты и DASH связаны жёстким курсом, как копейки и рубли. Важно только различать единицы в интерфейсе и всегда показывать пользователю цену заранее и в понятной единице (например, «примерно 0,0001 DASH»).</p>
@@ -526,6 +596,14 @@
 
   <h3 data-toc="Data Contract и документы">Data Contract и документы: как приложение хранит данные</h3>
   <p><dfn>Data Contract</dfn> — схема данных приложения: какие бывают типы записей, какие у них поля и правила. Это как структура базы данных. <dfn>Document</dfn> — сама запись: профиль, контакт, сообщение, пост. Приложение сначала регистрирует контракт, а потом сохраняет документы. Сеть принимает документ, только если он соответствует схеме.</p>
+  <div class="specimens">
+    <p class="specimens-title">Как это выглядит</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">ID контракта службы имён DPNS</span><span class="badge ok">можно показывать</span></div>
+      <code class="specimen-value">GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec</code>
+      <div class="specimen-note">Настоящий ID. У контрактов и документов тот же формат, что у Identity ID.</div>
+    </div>
+  </div>
   <ul>
     <li>Контракт принадлежит Identity, которая его создала, и только она может его обновлять.</li>
     <li>Обновлять можно с обратной совместимостью (добавить новые документы или необязательные поля).</li>
@@ -559,6 +637,15 @@
 
   <h3>Адреса Platform и приватность</h3>
   <p>С протокола версии 11 появились <dfn>адреса Platform</dfn>: через них можно держать и переводить кредиты без создания Identity. Адрес записывается в формате bech32m (со встроенной защитой от опечаток) с префиксом <code>dash</code> в основной сети или <code>tdash</code> в тестовых сетях. Появился и shielded pool на основе технологии <dfn>Orchard</dfn> (её разработали для криптовалюты Zcash): он скрывает суммы, отправителей и получателей. Использовать его необязательно.</p>
+  <div class="specimens">
+    <p class="specimens-title">Как это выглядит</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Адрес Platform</span><span class="badge ok">можно показывать</span></div>
+      <code class="specimen-value"><span class="hl">dash1</span>kpxj59xcx80kwagujjfzzlcvhk5j5zy8rvgjtvcq</code>
+      <div class="specimen-note">Начинается с dash1, в тестовой сети — с tdash1: <code>tdash1kpxj59xcx80kwagujjfzzlcvhk5j5zy8rvc4cjfq</code>. Буквы только строчные.</div>
+    </div>
+    <p class="specimens-foot">Образец: адрес намеренно испорчен, кошелёк его не примет.</p>
+  </div>
 </section>
 
 <!-- ============================ PART 7 ============================ -->
@@ -583,6 +670,15 @@
     <li>Кэрол принимает запрос, отправляя Бобу свой запрос с ключом.</li>
     <li>Теперь они контакты и платят друг другу, не обмениваясь адресами. Посторонние не видят, кто кому платит, но обычный запрос контакта публичен: видно, кто кому его отправил. В Platform 5.1 появились приватные запросы, которые скрывают и это.</li>
   </ol>
+  <div class="specimens">
+    <p class="specimens-title">Как это выглядит</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Расширенный публичный ключ</span><span class="badge care">осторожно</span></div>
+      <code class="specimen-value"><span class="hl">xpub</span>6CDaXeWvvrcZBK1Cop1CAqGMX4kbWhU4vgSmEPMdqwHwycFpiGMYeyrRfbpewbWtWu1WZc6ZVQMnWNsQjkfkNf6McqHzqfGYwuW1fNqXP3M</code>
+      <div class="specimen-note">111 символов, начинается с xpub. Из него можно вычислить много адресов, поэтому DashPay передаёт такой ключ только конкретному контакту и в зашифрованном виде. Расширенный публичный ключ своего кошелька не стоит показывать посторонним: по нему видны все ваши адреса и платежи.</div>
+    </div>
+    <p class="specimens-foot">Образец, сгенерированный для этого руководства.</p>
+  </div>
   <p>Запрос контакта нельзя удалить или изменить, а профиль хранит аватар как внешнюю ссылку с хешами для проверки подлинности.</p>
 
   <h3 data-toc="Governance">Governance: как Dash решает, что финансировать</h3>
@@ -672,6 +768,26 @@
       <tr><th>Не гонитесь за обещаниями гарантированной прибыли</th><td>Это типичный признак обмана</td></tr>
     </tbody>
   </table></div>
+
+  <h3 data-toc="Как распознать строку">Шпаргалка: как распознать строку</h3>
+  <p>Кошельки, обозреватели и инструкции показывают разные длинные строки. По внешнему виду можно понять, что перед вами и можно ли этим делиться. Образцы каждой строки приведены в соответствующих частях руководства.</p>
+  <div class="table-wrap"><table class="cheatsheet">
+    <thead><tr><th>Как выглядит</th><th>Что это</th><th>Показывать?</th></tr></thead>
+    <tbody>
+      <tr><td>12 или 24 английских слова</td><td>Сид-фраза</td><td class="no">Никогда</td></tr>
+      <tr><td><code>X…</code> или <code>7…</code>, 34 символа</td><td>Адрес Dash</td><td class="yes">Да</td></tr>
+      <tr><td><code>y…</code>, 34 символа</td><td>Адрес тестовой сети</td><td class="yes">Да</td></tr>
+      <tr><td><code>X…</code>, 52 символа</td><td>Приватный ключ (тоже начинается с X, но длиннее адреса)</td><td class="no">Никогда</td></tr>
+      <tr><td><code>02…</code> или <code>03…</code>, 66 символов 0–9, a–f</td><td>Публичный ключ</td><td class="yes">Да</td></tr>
+      <tr><td><code>xpub…</code>, 111 символов</td><td>Расширенный публичный ключ</td><td>Осторожно: раскрывает все адреса</td></tr>
+      <tr><td><code>xprv…</code>, 111 символов</td><td>Расширенный приватный ключ</td><td class="no">Никогда</td></tr>
+      <tr><td>64 символа 0–9, a–f</td><td>TXID, хеш блока, proTxHash. Но так же выглядит и приватный ключ в шестнадцатеричном виде</td><td>Да, если это TXID или хеш. Если программа называет строку private key или secret — никогда</td></tr>
+      <tr><td>96 символов 0–9, a–f</td><td>Публичный BLS-ключ оператора</td><td class="yes">Да</td></tr>
+      <tr><td>43–44 символа из букв и цифр</td><td>Identity ID, ID контракта или документа</td><td class="yes">Да</td></tr>
+      <tr><td><code>dash1…</code> или <code>tdash1…</code></td><td>Адрес Platform</td><td class="yes">Да</td></tr>
+      <tr><td><code>имя.dash</code></td><td>Имя DPNS</td><td class="yes">Да</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <!-- ============================ PART 9 ============================ -->
@@ -690,6 +806,7 @@
     <dl class="glossary-entry"><dt>Asset Unlock</dt><dd>Вывод кредитов с Platform обратно в DASH на Core.</dd></dl>
     <div class="glossary-letter">B</div>
     <dl class="glossary-entry"><dt>Block<span>блок</span></dt><dd>Страница общей книги записей: набор проверенных транзакций.</dd></dl>
+    <dl class="glossary-entry"><dt>Block explorer<span>обозреватель блоков</span></dt><dd>Сайт, который показывает содержимое блокчейна: блоки, транзакции, адреса.</dd></dl>
     <dl class="glossary-entry"><dt>Blockchain<span>блокчейн</span></dt><dd>Цепочка блоков, хранящаяся на множестве узлов.</dd></dl>
     <dl class="glossary-entry"><dt>BLS</dt><dd>Тип подписи, который позволяет объединять подписи участников в одну. Используется кворумами и ключом оператора.</dd></dl>
     <div class="glossary-letter">C</div>
@@ -712,6 +829,7 @@
     <div class="glossary-letter">E</div>
     <dl class="glossary-entry"><dt>Epoch<span>эпоха</span></dt><dd>Период выплат на Platform: 9,125 суток.</dd></dl>
     <dl class="glossary-entry"><dt>Evonode</dt><dd>Особый вид мастерноды с залогом 4000 DASH, которая обслуживает Platform.</dd></dl>
+    <dl class="glossary-entry"><dt>Extended public key<span>xpub</span></dt><dd>Ключ, из которого вычисляется много адресов кошелька. Начинается с xpub; раскрывает все адреса, поэтому показывать его стоит осторожно.</dd></dl>
     <div class="glossary-letter">F</div>
     <dl class="glossary-entry"><dt>Faucet<span>«кран»</span></dt><dd>Сайт, который бесплатно раздаёт монеты тестовой сети.</dd></dl>
     <div class="glossary-letter">G</div>
@@ -760,6 +878,7 @@
     <dl class="glossary-entry"><dt>Token<span>токен</span></dt><dd>Цифровая единица учёта на Platform с правилами в контракте.</dd></dl>
     <dl class="glossary-entry"><dt>Tombstone</dt><dd>Вывод premium-имени из оборота навсегда.</dd></dl>
     <dl class="glossary-entry"><dt>Transaction<span>транзакция</span></dt><dd>Подписанное сообщение о переводе средств.</dd></dl>
+    <dl class="glossary-entry"><dt>TXID</dt><dd>Идентификатор транзакции: 64 символа из цифр и букв a–f.</dd></dl>
     <div class="glossary-letter">U</div>
     <dl class="glossary-entry"><dt>UTXO</dt><dd>Непотраченный выход транзакции: «купюра» в блокчейне Core.</dd></dl>
     <div class="glossary-letter">V</div>

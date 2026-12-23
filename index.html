@@ -237,6 +237,31 @@
     </tbody>
   </table></div>
 
+  <div class="specimens">
+    <p class="specimens-title">What it looks like</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Seed phrase</span><span class="badge never">never share</span></div>
+      <code class="specimen-value seed"><span><i>1</i>rail</span><span><i>2</i>guide</span><span><i>3</i>purity</span><span><i>4</i><b class="mask">•••••</b></span><span><i>5</i><b class="mask">•••••</b></span><span><i>6</i><b class="mask">•••••</b></span><span><i>7</i><b class="mask">•••••</b></span><span><i>8</i><b class="mask">•••••</b></span><span><i>9</i><b class="mask">•••••</b></span><span><i>10</i><b class="mask">•••••</b></span><span><i>11</i><b class="mask">•••••</b></span><span><i>12</i><b class="mask">•••••</b></span></code>
+      <div class="specimen-note">12 or 24 ordinary English words. Only three are visible here; the rest are hidden, as a secret should be.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Private key</span><span class="badge never">never share</span></div>
+      <code class="specimen-value"><span class="hl">X</span>GRi<span class="mask">••••••••••••••••••••••••••••••••••••••••••••••••</span></code>
+      <div class="specimen-note">52 characters, starting with X like an address, but half as long again. Wallets usually never show it at all.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Public key</span><span class="badge ok">safe to share</span></div>
+      <code class="specimen-value"><span class="hl">03</span>16359bf7ce179cc6af1cbd28239ebe1cc67e0be4aa120cc4e3f22cdcf8ebd769</code>
+      <div class="specimen-note">66 characters: digits and the letters a–f, starting with 02 or 03.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Address</span><span class="badge ok">safe to share</span></div>
+      <code class="specimen-value"><span class="hl">X</span>hirGtkHH2LiAnsN5zaskYmCFEEx62kA8S</code>
+      <div class="specimen-note">34 characters, starting with X (sometimes 7). On the test network it starts with y: <code>yTMTHqpiiZznWXnuequGnaBYXWjKbZWkqS</code>. Addresses never contain the digit 0 or the letters O, I and lowercase l, which are easy to confuse.</div>
+    </div>
+    <p class="specimens-foot">All strings here are samples. The addresses are deliberately broken: a wallet will reject them, so money cannot be sent to them by mistake. Secret strings are hidden.</p>
+  </div>
+
   <p><strong>What if you lose your phone?</strong> If you still have your seed phrase, install a compatible wallet on a new device and restore it from the seed phrase. If you set a <dfn>passphrase</dfn> when creating the wallet — an optional extra word or phrase added to the seed phrase — you will need it too: with a different passphrase, the same words open an entirely different, empty wallet. Your keys and addresses will be restored, and access to the funds will be back. If you lose the data needed to restore the wallet and have no other backups or private keys, access to the funds is lost. Support cannot restore it.</p>
   <p>This scheme is called an <dfn>HD wallet</dfn> (hierarchical deterministic): a whole tree of keys is created from a single seed phrase by strict rules.</p>
 
@@ -297,6 +322,15 @@
 
   <h3>Transactions, confirmations and fees</h3>
   <p>A <dfn>transaction</dfn> is a message to the network — “these coins go to this address” — signed with your private key. The network checks the signature and that the coins have not been spent yet. A <dfn>confirmation</dfn> is the inclusion of a transaction in a block; each following block adds one more confirmation and makes reversal practically impossible. Processing costs a small <dfn>fee</dfn>, which the wallet shows before you confirm. For a regular transfer it is tiny: usually less than 0.00001&nbsp;DASH, a fraction of a cent.</p>
+  <p>Every transaction has an identifier, the <dfn>TXID</dfn>: 64 characters made of digits and the letters a–f. You use it to find the transaction in a <dfn>block explorer</dfn>, a website that shows the contents of the blockchain: confirmations, amounts, addresses. Many wallets open the explorer straight from the payment history.</p>
+  <div class="specimens">
+    <p class="specimens-title">What it looks like</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">TXID</span><span class="badge ok">safe to share</span></div>
+      <code class="specimen-value">e8305b15d7d08d59144114aa7cc3c34e3a7ff739eba9b31f494902ec5bb7335e</code>
+      <div class="specimen-note">A real transaction from block #2,593,702. It is the first transaction of the block, which pays the reward to the miner and a masternode.</div>
+    </div>
+  </div>
 
   <aside class="callout faq">
     <p class="callout-title">what if I send money to the wrong address?</p>
@@ -414,6 +448,15 @@
     <li><dfn>Difficulty</dfn> is how strict the condition is. When more miners join, the network automatically raises the difficulty, and blocks keep coming roughly every 2.5 minutes.</li>
   </ul>
 
+  <div class="specimens">
+    <p class="specimens-title">What it looks like</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Hash of block #2,593,702</span></div>
+      <code class="specimen-value"><span class="hl">00000000000000</span>102e508c01e6256dc6f88d770c3a52c19075074b9a08dd533f</code>
+      <div class="specimen-note">A real block from December 23, 2026, found by the ViaBTC pool. The fourteen leading zeros are the “required result”: the hash has to be lower than a number set by the network. To find such a hash, miners try an enormous number of variants.</div>
+    </div>
+  </div>
+
   <aside class="callout">
     <p class="callout-title">Example: December 2026</p>
     <p>According to pool statistics for December 11–12, the network found 544 blocks in a day, which is one block roughly every 2.6 minutes. The network hashrate was estimated at about 3.45&nbsp;PH/s.</p>
@@ -516,6 +559,25 @@
     </tbody>
   </table></div>
   <p>This separation lets the owner entrust the server to a <dfn>hosting operator</dfn> (a company or person who runs the server for the owner): the operator receives an agreed share of the reward but cannot spend the collateral. The node is registered with a special registration transaction, <dfn>ProRegTx</dfn>, on the Dash Core blockchain.</p>
+  <div class="specimens">
+    <p class="specimens-title">What it looks like</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">proTxHash</span><span class="badge ok">safe to share</span></div>
+      <code class="specimen-value">85385d240115b598e777b8ae0397651eb7a955306157e1ee617f8bda47701df0</code>
+      <div class="specimen-note">64 characters, like a TXID: it is the identifier of the ProRegTx transaction that registered the node.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Operator BLS public key</span><span class="badge ok">safe to share</span></div>
+      <code class="specimen-value">b59d51f6be30b924be60f46577ad4177047a56b1405f205b3c49f3811a3d4182343b0db0071ba1b862689a533cdb705c</code>
+      <div class="specimen-note">96 characters: digits and the letters a–f. It is part of the node's registration and visible to everyone.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Operator BLS private key</span><span class="badge never">never share</span></div>
+      <code class="specimen-value">63ec<span class="mask">••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••</span></code>
+      <div class="specimen-note">64 characters, impossible to tell apart from a TXID by its look. It is stored only on the node's server.</div>
+    </div>
+    <p class="specimens-foot">All strings here are samples; the secret one is hidden.</p>
+  </div>
 
   <h3 data-toc="Do users need a node?">Does an everyday user need to run a node?</h3>
   <p>No. Payments, DashPay and Platform do not require a node. A node is an investment and technical work for those who are ready to hold 1000 or 4000 DASH and maintain a server. That is why detailed setup is in the <a href="#appendix">appendix</a> at the end of the guide, and the main course is built around the wallet, payments, DashPay and Platform.</p>
@@ -603,13 +665,21 @@
   <h3 data-toc="Identity">Identity: your account on the network <span class="tag tag-all">needed by everyone</span></h3>
   <p>An <dfn>Identity</dfn> is a user account that exists on the network rather than on an application's server. It has a unique Identity ID, registered public keys with different purposes and access levels, and a credit balance. A username is registered separately and linked to the Identity. Unlike an address, an Identity is not derived from a key, so it has to be registered, and registration costs credits.</p>
   <p><strong>How an Identity is registered.</strong> DASH is locked on Core with an asset lock transaction, a proof of the lock (InstantSend or ChainLock) is obtained, and an Identity creation operation with a set of public keys is sent to Platform. The locked amount minus fees becomes the credit balance. Keys can be added and disabled, and anyone can top up the balance, including an application on the user's behalf.</p>
+  <div class="specimens">
+    <p class="specimens-title">What it looks like</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Identity ID</span><span class="badge ok">safe to share</span></div>
+      <code class="specimen-value">6j3bU79jC17AhwibkL9pRnH5VBmpH6uSYnR83j41pv1f</code>
+      <div class="specimen-note">43–44 letters and digits, with no fixed first character. As in addresses, there is no 0, O, I or l.</div>
+    </div>
+  </div>
   <aside class="callout faq">
     <p class="callout-title">does an everyday user need an Identity?</p>
     <p>Not for regular DASH payments. For DashPay, names, dApps and tokens, yes. You create it once and top it up with credits.</p>
   </aside>
 
   <h3 data-toc="Credits">Credits and why the numbers are so large <span class="tag tag-all">needed by everyone</span></h3>
-  <p><dfn>Credits</dfn> are the unit of payment on Platform. Their rate is fixed: 1&nbsp;DASH = 100,000,000,000 (one hundred billion) credits, and 1&nbsp;duff = 1000 credits. Credits exist because Platform operations are very cheap: storing a byte of data or performing a simple action costs a fraction of a cent. Expressed in DASH, these would be long numbers such as 0.000000004&nbsp;DASH. Whole numbers of credits are more convenient.</p>
+  <p><dfn>Credits</dfn> are the unit of payment on Platform. Their rate is fixed: 1&nbsp;DASH = 100,000,000,000 (one hundred billion) credits, and 1&nbsp;duff = 1000 credits. Credits exist because Platform operations are very cheap: storing a byte of data or performing a simple action costs a fraction of a cent. Expressed in DASH, these would be long numbers such as 0.000000004&nbsp;DASH. Whole numbers of credits are more convenient. For example, a balance of 1,500,000,000 credits equals 0.015&nbsp;DASH.</p>
   <aside class="callout good">
     <p class="callout-title">Does it matter?</p>
     <p>Not for the user: credits and DASH are tied by a fixed rate, like cents and dollars. What matters is telling the units apart in the interface and always showing the user the price in advance, in a familiar unit (for example, “about 0.0001 DASH”).</p>
@@ -622,6 +692,14 @@
 
   <h3 data-toc="Data contracts and documents">Data contracts and documents: how an application stores data</h3>
   <p>A <dfn>data contract</dfn> is an application's data schema: which record types exist and what fields and rules they have. It is like the structure of a database. A <dfn>document</dfn> is a record itself: a profile, a contact, a message, a post. An application first registers its contract and then stores documents. The network accepts a document only if it matches the schema.</p>
+  <div class="specimens">
+    <p class="specimens-title">What it looks like</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">ID of the DPNS naming contract</span><span class="badge ok">safe to share</span></div>
+      <code class="specimen-value">GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec</code>
+      <div class="specimen-note">A real ID. Contracts and documents use the same format as Identity IDs.</div>
+    </div>
+  </div>
   <ul>
     <li>A contract belongs to the Identity that created it, and only that Identity can update it.</li>
     <li>Updates must be backward compatible (adding new document types or optional fields).</li>
@@ -655,6 +733,15 @@
 
   <h3>Platform addresses and privacy</h3>
   <p>Since protocol version 11, Platform has <dfn>Platform addresses</dfn>: they let you hold and transfer credits without creating an Identity. An address is written in the bech32m format (which has built-in protection against typos) with the prefix <code>dash</code> on the main network or <code>tdash</code> on test networks. Platform also gained a shielded pool based on <dfn>Orchard</dfn>, a technology developed for the Zcash cryptocurrency: it hides amounts, senders and recipients. Using it is optional.</p>
+  <div class="specimens">
+    <p class="specimens-title">What it looks like</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Platform address</span><span class="badge ok">safe to share</span></div>
+      <code class="specimen-value"><span class="hl">dash1</span>kpxj59xcx80kwagujjfzzlcvhk5j5zy8rvgjtvcq</code>
+      <div class="specimen-note">Starts with dash1, or tdash1 on the test network: <code>tdash1kpxj59xcx80kwagujjfzzlcvhk5j5zy8rvc4cjfq</code>. Letters are lowercase only.</div>
+    </div>
+    <p class="specimens-foot">A sample: the address is deliberately broken, so a wallet will reject it.</p>
+  </div>
 </section>
 
 <!-- ============================ PART 7 ============================ -->
@@ -679,6 +766,15 @@
     <li>Carol accepts by sending Bob her own request with a key.</li>
     <li>Now they are contacts and pay each other without exchanging addresses. Outsiders cannot see who pays whom, but a regular contact request is public: anyone can see who sent it to whom. Platform 5.1 introduced private requests that hide this as well.</li>
   </ol>
+  <div class="specimens">
+    <p class="specimens-title">What it looks like</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Extended public key</span><span class="badge care">share with care</span></div>
+      <code class="specimen-value"><span class="hl">xpub</span>6CDaXeWvvrcZBK1Cop1CAqGMX4kbWhU4vgSmEPMdqwHwycFpiGMYeyrRfbpewbWtWu1WZc6ZVQMnWNsQjkfkNf6McqHzqfGYwuW1fNqXP3M</code>
+      <div class="specimen-note">111 characters, starting with xpub. Many addresses can be derived from it, which is why DashPay gives such a key only to a specific contact, and only encrypted. Do not show your wallet's extended public key to strangers: it reveals all your addresses and payments.</div>
+    </div>
+    <p class="specimens-foot">A sample generated for this guide.</p>
+  </div>
   <p>A contact request cannot be deleted or changed, and a profile stores the avatar as an external link with hashes for verifying authenticity.</p>
 
   <h3 data-toc="Governance">Governance: how Dash decides what to fund</h3>
@@ -768,6 +864,26 @@
       <tr><th>Do not chase promises of guaranteed profit</th><td>It is a typical sign of fraud</td></tr>
     </tbody>
   </table></div>
+
+  <h3 data-toc="Recognizing strings">Cheat sheet: recognizing a string</h3>
+  <p>Wallets, explorers and guides show all kinds of long strings. Their look tells you what you are dealing with and whether it is safe to share. Samples of each string are shown in the relevant parts of this guide.</p>
+  <div class="table-wrap"><table class="cheatsheet">
+    <thead><tr><th>What it looks like</th><th>What it is</th><th>Share it?</th></tr></thead>
+    <tbody>
+      <tr><td>12 or 24 English words</td><td>Seed phrase</td><td class="no">Never</td></tr>
+      <tr><td><code>X…</code> or <code>7…</code>, 34 characters</td><td>Dash address</td><td class="yes">Yes</td></tr>
+      <tr><td><code>y…</code>, 34 characters</td><td>Test network address</td><td class="yes">Yes</td></tr>
+      <tr><td><code>X…</code>, 52 characters</td><td>Private key (also starts with X, but is longer than an address)</td><td class="no">Never</td></tr>
+      <tr><td><code>02…</code> or <code>03…</code>, 66 characters 0–9, a–f</td><td>Public key</td><td class="yes">Yes</td></tr>
+      <tr><td><code>xpub…</code>, 111 characters</td><td>Extended public key</td><td>With care: reveals all addresses</td></tr>
+      <tr><td><code>xprv…</code>, 111 characters</td><td>Extended private key</td><td class="no">Never</td></tr>
+      <tr><td>64 characters 0–9, a–f</td><td>TXID, block hash, proTxHash. A private key in hexadecimal form looks the same</td><td>Yes for a TXID or hash. Never if the program calls it a private key or secret</td></tr>
+      <tr><td>96 characters 0–9, a–f</td><td>Operator BLS public key</td><td class="yes">Yes</td></tr>
+      <tr><td>43–44 letters and digits</td><td>Identity ID, contract or document ID</td><td class="yes">Yes</td></tr>
+      <tr><td><code>dash1…</code> or <code>tdash1…</code></td><td>Platform address</td><td class="yes">Yes</td></tr>
+      <tr><td><code>name.dash</code></td><td>DPNS name</td><td class="yes">Yes</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <!-- ============================ PART 9 ============================ -->
@@ -786,6 +902,7 @@
     <dl class="glossary-entry"><dt>Asset unlock</dt><dd>Withdrawing credits from Platform back to DASH on Core.</dd></dl>
     <div class="glossary-letter">B</div>
     <dl class="glossary-entry"><dt>Block</dt><dd>A page of the shared ledger: a set of verified transactions.</dd></dl>
+    <dl class="glossary-entry"><dt>Block explorer</dt><dd>A website that shows the contents of the blockchain: blocks, transactions, addresses.</dd></dl>
     <dl class="glossary-entry"><dt>Blockchain</dt><dd>A chain of blocks stored on many nodes.</dd></dl>
     <dl class="glossary-entry"><dt>BLS</dt><dd>A signature type that allows participants' signatures to be combined into one. Used by quorums and by the operator key.</dd></dl>
     <div class="glossary-letter">C</div>
@@ -808,6 +925,7 @@
     <div class="glossary-letter">E</div>
     <dl class="glossary-entry"><dt>Epoch</dt><dd>The Platform payout period: 9.125 days.</dd></dl>
     <dl class="glossary-entry"><dt>Evonode</dt><dd>A special kind of masternode with a 4000 DASH collateral that runs Platform.</dd></dl>
+    <dl class="glossary-entry"><dt>Extended public key<span>xpub</span></dt><dd>A key from which many wallet addresses are derived. Starts with xpub; it reveals all addresses, so share it with care.</dd></dl>
     <div class="glossary-letter">F</div>
     <dl class="glossary-entry"><dt>Faucet</dt><dd>A website that gives out test network coins for free.</dd></dl>
     <div class="glossary-letter">G</div>
@@ -856,6 +974,7 @@
     <dl class="glossary-entry"><dt>Token</dt><dd>A digital unit of account on Platform with rules defined in a contract.</dd></dl>
     <dl class="glossary-entry"><dt>Tombstone</dt><dd>Permanently retiring a premium name.</dd></dl>
     <dl class="glossary-entry"><dt>Transaction</dt><dd>A signed message transferring funds.</dd></dl>
+    <dl class="glossary-entry"><dt>TXID</dt><dd>Transaction identifier: 64 characters made of digits and the letters a–f.</dd></dl>
     <div class="glossary-letter">U</div>
     <dl class="glossary-entry"><dt>UTXO</dt><dd>Unspent transaction output: a “banknote” on the Core blockchain.</dd></dl>
     <div class="glossary-letter">V</div>
