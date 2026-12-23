@@ -7,7 +7,7 @@
 //   node scripts/build.mjs --html-only  pages only
 //   CHROME=chromium node scripts/build.mjs
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, copyFile, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -72,11 +72,31 @@ function structureOf(html) {
   return { ids: ids.join(","), sections: sections.join(",") };
 }
 
+// MicroMascot is installed from npm at a pinned version (see package.json and
+// package-lock.json) and copied into the site, which has no bundler.
+const MICROMASCOT_VERSION = "0.1.0";
+const vendorDir = path.join(root, "assets/vendor", `micromascot-${MICROMASCOT_VERSION}`);
+const packageDir = path.join(root, "node_modules/@patternity/micromascot");
+const exists = (p) => access(p).then(() => true, () => false);
+if (await exists(packageDir)) {
+  const pkg = JSON.parse(await readFile(path.join(packageDir, "package.json"), "utf8"));
+  if (pkg.version !== MICROMASCOT_VERSION) throw new Error(`@patternity/micromascot ${pkg.version} installed, ${MICROMASCOT_VERSION} expected. Run npm ci.`);
+  await mkdir(vendorDir, { recursive: true });
+  for (const file of await readdir(path.join(packageDir, "dist"))) {
+    if (file.endsWith(".js") || file.endsWith(".js.map")) await copyFile(path.join(packageDir, "dist", file), path.join(vendorDir, file));
+  }
+  await copyFile(path.join(packageDir, "LICENSE"), path.join(vendorDir, "LICENSE"));
+  console.log(`vendor assets/vendor/micromascot-${MICROMASCOT_VERSION}`);
+} else if (!(await exists(path.join(vendorDir, "index.js")))) {
+  throw new Error("MicroMascot is missing. Run npm ci before building.");
+}
+
 // Short content hashes appended to asset URLs, so browsers never pair new pages with cached old styles.
 const assetVersion = async (rel) => createHash("sha256").update(await readFile(path.join(root, rel))).digest("hex").slice(0, 10);
 const assetVersions = {
   css: await assetVersion("assets/css/style.css"),
   js: await assetVersion("assets/js/main.js"),
+  microbots: await assetVersion("assets/js/microbots.js"),
 };
 
 const config = await readJson("src/languages.json");

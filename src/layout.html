@@ -50,13 +50,13 @@
     <div class="cover-main">
       <img class="cover-logo" src="{{base}}assets/brand/white-d.svg" alt="Dash" width="56" height="56">
       <span class="kicker">{{t.cover.kicker}}</span>
-      <h1>{{t.cover.title}}</h1>
+      <h1 data-microbot-site="cover-heading">{{t.cover.title}}</h1>
       <p class="cover-lead">{{t.cover.lead}}</p>
       <div class="cover-actions">
         <a class="btn btn-light" href="#intro">{{t.ui.start}}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
         </a>
-        <a class="btn btn-outline-light" href="{{pdf_href}}" download>
+        <a class="btn btn-outline-light" href="{{pdf_href}}" download data-microbot-site="cover-pdf-edge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>
           {{t.ui.download_pdf}}
         </a>
@@ -67,6 +67,7 @@
       <div class="cover-layer-link">{{t.cover.bridge}}</div>
       <div class="cover-layer"><small>Layer 1</small><strong>Dash Core</strong><span>{{t.cover.layer1}}</span></div>
     </div>
+    <div class="cover-rail" aria-hidden="true" data-microbot-site="cover-rail"></div>
     <div class="cover-meta">
       <span>{{t.cover.edition_html}}</span>
       <span>{{t.cover.parts_html}}</span>
@@ -106,5 +107,6 @@
 </footer>
 
 <script src="{{base}}assets/js/main.js?v={{asset_version.js}}"></script>
+<script type="module" src="{{base}}assets/js/microbots.js?v={{asset_version.microbots}}"></script>
 </body>
 </html>

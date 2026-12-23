@@ -1,0 +1,13 @@
+{
+  "name": "dash-onboarding",
+  "private": true,
+  "description": "Dash onboarding guide: static site and PDF build",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:html": "node scripts/build.mjs --html-only"
+  },
+  "devDependencies": {
+    "@patternity/micromascot": "0.1.0"
+  }
+}

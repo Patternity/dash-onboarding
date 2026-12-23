@@ -102,6 +102,83 @@
   if (toc) toc.addEventListener("click", function (e) {
     if (e.target.closest("a")) setNav(false);
   });
+  // Engineering grid on the cover: follows the mouse and keeps drifting after it leaves.
+  // Ported from the EngiScrolls useEngineeringGrid hook (same easing and drift constants).
+  var cover = document.querySelector(".cover");
+  if (cover && window.matchMedia) {
+    var motion = window.matchMedia("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)");
+    var g = { frame: 0, prev: 0, x: 0, y: 0, tx: 0, ty: 0, gx: 0, gy: 0, dx: 0, dy: 0, driftX: 0, driftY: 0, followX: 0, followY: 0, drifting: false, pointer: null };
+
+    var animate = function (time) {
+      g.frame = 0;
+      var elapsed = g.prev ? Math.min(time - g.prev, 50) : 16;
+      var followTime = 180;
+      var driftTime = 480;
+      var easing = 1 - Math.exp(-elapsed / followTime);
+      var driftEasing = 1 - Math.exp(-elapsed / driftTime);
+      var cruiseX = g.drifting ? g.dx * 0.006 : 0;
+      var cruiseY = g.drifting ? g.dy * 0.006 : 0;
+      // Integrate the easing curve so the first drift frame starts at the exit velocity.
+      var distX = cruiseX * elapsed + (g.driftX - cruiseX) * driftTime * driftEasing;
+      var distY = cruiseY * elapsed + (g.driftY - cruiseY) * driftTime * driftEasing;
+      // The grid repeats every 128px, so wrapping is visually continuous.
+      g.gx = (g.gx + distX) % 128;
+      g.gy = (g.gy + distY) % 128;
+      g.driftX += (cruiseX - g.driftX) * driftEasing;
+      g.driftY += (cruiseY - g.driftY) * driftEasing;
+      g.x += (g.tx - g.x) * easing;
+      g.y += (g.ty - g.y) * easing;
+      var moving = Math.abs(g.tx - g.x) > 0.05 || Math.abs(g.ty - g.y) > 0.05;
+      if (!moving) { g.x = g.tx; g.y = g.ty; }
+      g.followX = (g.tx - g.x) / followTime;
+      g.followY = (g.ty - g.y) / followTime;
+      cover.style.setProperty("--hero-x", g.x + "px");
+      cover.style.setProperty("--hero-y", g.y + "px");
+      cover.style.setProperty("--grid-x", (g.gx + g.x) + "px");
+      cover.style.setProperty("--grid-y", (g.gy + g.y) + "px");
+      var active = moving || g.drifting || Math.hypot(g.driftX, g.driftY) > 0.0001;
+      g.prev = active ? time : 0;
+      if (active) g.frame = requestAnimationFrame(animate);
+    };
+
+    cover.addEventListener("pointermove", function (e) {
+      if (!motion.matches || e.pointerType !== "mouse") return;
+      if (g.pointer) {
+        var mx = e.clientX - g.pointer.x;
+        var my = e.clientY - g.pointer.y;
+        var dist = Math.hypot(mx, my);
+        if (dist >= 2) { g.dx = mx / dist; g.dy = my / dist; }
+      }
+      g.pointer = { x: e.clientX, y: e.clientY };
+      g.drifting = false;
+      var b = cover.getBoundingClientRect();
+      g.tx = ((e.clientX - b.left) / b.width - 0.5) * 36;
+      g.ty = ((e.clientY - b.top) / b.height - 0.5) * 24;
+      if (!g.frame) g.frame = requestAnimationFrame(animate);
+    }, { passive: true });
+
+    cover.addEventListener("pointerleave", function () {
+      if (!motion.matches) return;
+      g.pointer = null;
+      g.driftX += g.followX;
+      g.driftY += g.followY;
+      g.followX = g.followY = 0;
+      g.drifting = g.dx !== 0 || g.dy !== 0;
+      g.tx = g.x;
+      g.ty = g.y;
+      if (!g.frame && (g.drifting || g.driftX || g.driftY)) g.frame = requestAnimationFrame(animate);
+    });
+
+    var resetGrid = function () {
+      cancelAnimationFrame(g.frame);
+      g.frame = g.prev = g.x = g.y = g.tx = g.ty = g.gx = g.gy = g.dx = g.dy = g.driftX = g.driftY = g.followX = g.followY = 0;
+      g.drifting = false;
+      g.pointer = null;
+      ["--grid-x", "--grid-y", "--hero-x", "--hero-y"].forEach(function (p) { cover.style.removeProperty(p); });
+    };
+    if (motion.addEventListener) motion.addEventListener("change", resetGrid);
+  }
+
   // Language switcher: keep the reader's position, since anchors are the same in every language.
   var langSwitch = document.querySelector(".lang-switch");
   if (langSwitch) {
