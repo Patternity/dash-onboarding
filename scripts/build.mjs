@@ -8,6 +8,7 @@
 //   CHROME=chromium node scripts/build.mjs
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -70,6 +71,13 @@ function structureOf(html) {
   );
   return { ids: ids.join(","), sections: sections.join(",") };
 }
+
+// Short content hashes appended to asset URLs, so browsers never pair new pages with cached old styles.
+const assetVersion = async (rel) => createHash("sha256").update(await readFile(path.join(root, rel))).digest("hex").slice(0, 10);
+const assetVersions = {
+  css: await assetVersion("assets/css/style.css"),
+  js: await assetVersion("assets/js/main.js"),
+};
 
 const config = await readJson("src/languages.json");
 const layout = await readText("src/layout.html");
@@ -145,6 +153,7 @@ for (const lang of languages) {
     hreflang_links: hreflangLinks,
     lang_switcher: langSwitcher,
     credits_html: creditsHtml,
+    asset_version: assetVersions,
     author_meta: authorMeta,
     lang_css: languageCss(lang.strings),
     content: lang.content.trim(),
