@@ -10,6 +10,18 @@
   if (params.has("pdf")) root.classList.add("pdf-mode");
   if (params.has("og")) root.classList.add("og-mode");
 
+  // Cookie-free analytics, enabled by analytics.goatcounter in src/languages.json.
+  // Never loaded while the build renders the PDF or the preview image.
+  var counter = document.querySelector('meta[name="goatcounter"]');
+  var endpoint = counter && counter.content;
+  if (endpoint && !params.has("pdf") && !params.has("og")) {
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://gc.zgo.at/count.js";
+    script.dataset.goatcounter = endpoint;
+    document.head.appendChild(script);
+  }
+
   function openAllDetails() {
     document.querySelectorAll("details").forEach(function (d) { d.open = true; });
   }

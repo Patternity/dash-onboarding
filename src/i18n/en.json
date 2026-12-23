@@ -41,6 +41,7 @@
   "footer": {
     "sources_html": "<strong>Sources:</strong> Dash documentation (Core, Platform, Governance, Mining, Evo Tool), dashpay repositories, pool statistics and profitability calculators as of December 2026. Figures (fees, rewards, collateral, prices) change with network versions.",
     "disclaimer_html": "This guide is for educational purposes and is not financial advice. Edition of December 23, 2026.",
+    "license_html": "Text and illustrations: <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, VittoriaRaww and LexxXell (Patternity). You may copy, translate and adapt the guide, including for commercial use, as long as you credit the authors and link to the license. Site code: <a href=\"https://github.com/Patternity/dash-onboarding/blob/master/LICENSE\">MIT</a>.",
     "brand_html": "Independent educational guide, not an official Dash publication. The Dash logo comes from the <a href=\"https://www.dash.org/brand-guidelines\">official Dash brand assets</a> and is used under the <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> license; the small micro-Dash characters on the page are adapted from it. Dash is a trademark of its respective owner.",
     "source_code": "Source on GitHub"
   },

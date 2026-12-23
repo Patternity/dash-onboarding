@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1f33">
+<meta name="goatcounter" content="{{analytics_goatcounter}}">
 <link rel="icon" href="{{base}}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{{base}}assets/brand/dash-d-rounded-square.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{base}}assets/brand/apple-touch-icon.png">
@@ -38,7 +39,7 @@
   <a class="topbar-brand" href="#top"><img class="mark" src="{{base}}assets/brand/blue-d.svg" alt="Dash" width="28" height="28"><span class="full">{{t.ui.brand}}</span></a>
   <span class="topbar-spacer"></span>
   {{lang_switcher}}
-  <a class="btn btn-ghost" href="{{pdf_href}}" download>
+  <a class="btn btn-ghost" href="{{pdf_href}}" download data-goatcounter-click="pdf-{{lang}}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>
     {{t.ui.pdf}}
   </a>
@@ -56,7 +57,7 @@
         <a class="btn btn-light" href="#intro">{{t.ui.start}}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
         </a>
-        <a class="btn btn-outline-light" href="{{pdf_href}}" download data-microbot-site="cover-pdf-edge">
+        <a class="btn btn-outline-light" href="{{pdf_href}}" download data-goatcounter-click="pdf-{{lang}}" data-microbot-site="cover-pdf-edge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>
           {{t.ui.download_pdf}}
         </a>
@@ -97,10 +98,11 @@
       <p class="footer-credits">{{credits_html}}</p>
       <p>{{t.footer.sources_html}}</p>
       <p>{{t.footer.disclaimer_html}}</p>
+      <p class="license-note">{{t.footer.license_html}}</p>
       <p class="brand-note">{{t.footer.brand_html}}</p>
     </div>
     <div class="links">
-      <a class="btn btn-ghost" href="{{pdf_href}}" download>{{t.ui.download_pdf}}</a>
+      <a class="btn btn-ghost" href="{{pdf_href}}" download data-goatcounter-click="pdf-{{lang}}">{{t.ui.download_pdf}}</a>
       <a href="{{repo_url}}">{{t.footer.source_code}}</a>
     </div>
   </div>

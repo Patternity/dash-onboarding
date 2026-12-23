@@ -2,6 +2,9 @@
   "site_url": "https://patternity.github.io/dash-onboarding/",
   "repo_url": "https://github.com/Patternity/dash-onboarding",
   "default": "en",
+  "analytics": {
+    "goatcounter": "https://dash-onboarding.goatcounter.com/count"
+  },
   "languages": [
     {
       "code": "en",
