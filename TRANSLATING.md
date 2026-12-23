@@ -31,10 +31,13 @@ Shared files, edited only for changes that apply to every language:
    value. Keep the keys unchanged.
 3. Copy `src/content/en.html` to `src/content/<code>.html` and translate the
    text. Keep the markup, classes and `id` attributes unchanged.
-4. Run `node scripts/build.mjs`. It writes `<path>/index.html`,
-   `downloads/dash-onboarding-<code>.pdf` and `assets/og/<code>.png`, and adds
-   the language to the switcher on every page.
-5. Commit the sources and the generated files together.
+4. Run `npm ci` once, then `npm run build`. It writes `dist/<path>/index.html`,
+   `dist/downloads/dash-onboarding-<code>.pdf` and `dist/assets/og/<code>.png`,
+   and adds the language to the switcher on every page. Check the result with
+   `python3 -m http.server 8000 --directory dist`.
+5. Commit the sources only and open a pull request to `master`. The workflow
+   builds the site and attaches it to the run; merging the pull request
+   publishes the new language.
 
 ## Rules for content files
 

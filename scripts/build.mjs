@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-// Builds every language of the guide from src/ into static pages, then renders
-// the PDF and the link preview image of each language with headless Chrome.
+// Builds the site into dist/: every language of the guide from src/, the static
+// assets, MicroMascot from node_modules, and, with headless Chrome, the PDF and
+// link preview image of each language. GitHub Actions runs this on every push
+// and pull request and publishes dist/ to GitHub Pages from master.
 //
 // Usage:
-//   node scripts/build.mjs              pages, PDFs and preview images
-//   node scripts/build.mjs --html-only  pages only
-//   CHROME=chromium node scripts/build.mjs
+//   npm ci && node scripts/build.mjs     pages, PDFs and preview images
+//   node scripts/build.mjs --html-only   pages only
+//   CHROME=chromium OUT_DIR=site node scripts/build.mjs
 
-import { readFile, writeFile, mkdir, readdir, copyFile, access } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, copyFile, access, cp, rm, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
@@ -16,6 +18,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const htmlOnly = process.argv.includes("--html-only");
 const chrome = process.env.CHROME || "google-chrome";
+const outRoot = path.resolve(root, process.env.OUT_DIR || "dist");
+if (outRoot === root || !outRoot.startsWith(root + path.sep)) throw new Error(`OUT_DIR must be a folder inside the repository: ${outRoot}`);
+const out = (...parts) => path.join(outRoot, ...parts);
+const shown = (p) => path.relative(root, p);
 
 const readText = (rel) => readFile(path.join(root, rel), "utf8");
 const readJson = async (rel) => JSON.parse(await readText(rel));
@@ -72,24 +78,29 @@ function structureOf(html) {
   return { ids: ids.join(","), sections: sections.join(",") };
 }
 
+// Start from an empty output folder and copy the static assets.
+await rm(outRoot, { recursive: true, force: true });
+for (const dir of ["css", "js", "fonts", "brand"]) {
+  await cp(path.join(root, "assets", dir), out("assets", dir), { recursive: true });
+}
+await writeFile(out(".nojekyll"), "");
+console.log(`assets ${shown(out("assets"))}`);
+
 // MicroMascot is installed from npm at a pinned version (see package.json and
 // package-lock.json) and copied into the site, which has no bundler.
 const MICROMASCOT_VERSION = "0.1.0";
-const vendorDir = path.join(root, "assets/vendor", `micromascot-${MICROMASCOT_VERSION}`);
 const packageDir = path.join(root, "node_modules/@patternity/micromascot");
 const exists = (p) => access(p).then(() => true, () => false);
-if (await exists(packageDir)) {
-  const pkg = JSON.parse(await readFile(path.join(packageDir, "package.json"), "utf8"));
-  if (pkg.version !== MICROMASCOT_VERSION) throw new Error(`@patternity/micromascot ${pkg.version} installed, ${MICROMASCOT_VERSION} expected. Run npm ci.`);
-  await mkdir(vendorDir, { recursive: true });
-  for (const file of await readdir(path.join(packageDir, "dist"))) {
-    if (file.endsWith(".js") || file.endsWith(".js.map")) await copyFile(path.join(packageDir, "dist", file), path.join(vendorDir, file));
-  }
-  await copyFile(path.join(packageDir, "LICENSE"), path.join(vendorDir, "LICENSE"));
-  console.log(`vendor assets/vendor/micromascot-${MICROMASCOT_VERSION}`);
-} else if (!(await exists(path.join(vendorDir, "index.js")))) {
-  throw new Error("MicroMascot is missing. Run npm ci before building.");
+if (!(await exists(packageDir))) throw new Error("MicroMascot is missing. Run npm ci before building.");
+const pkg = JSON.parse(await readFile(path.join(packageDir, "package.json"), "utf8"));
+if (pkg.version !== MICROMASCOT_VERSION) throw new Error(`@patternity/micromascot ${pkg.version} installed, ${MICROMASCOT_VERSION} expected. Run npm ci.`);
+const vendorDir = out("assets/vendor", `micromascot-${MICROMASCOT_VERSION}`);
+await mkdir(vendorDir, { recursive: true });
+for (const file of await readdir(path.join(packageDir, "dist"))) {
+  if (file.endsWith(".js") || file.endsWith(".js.map")) await copyFile(path.join(packageDir, "dist", file), path.join(vendorDir, file));
 }
+await copyFile(path.join(packageDir, "LICENSE"), path.join(vendorDir, "LICENSE"));
+console.log(`vendor ${shown(vendorDir)}`);
 
 // Short content hashes appended to asset URLs, so browsers never pair new pages with cached old styles.
 const assetVersion = async (rel) => createHash("sha256").update(await readFile(path.join(root, rel))).digest("hex").slice(0, 10);
@@ -127,7 +138,7 @@ if (structureMismatch) process.exit(1);
 for (const lang of languages) {
   const depth = lang.path.split("/").filter(Boolean).length;
   const base = "../".repeat(depth);
-  const outDir = path.join(root, lang.path);
+  const outDir = out(lang.path);
   const pdfName = `dash-onboarding-${lang.code}.pdf`;
   const t = prepareStrings(lang.strings);
 
@@ -183,18 +194,26 @@ for (const lang of languages) {
   await mkdir(outDir, { recursive: true });
   const pagePath = path.join(outDir, "index.html");
   await writeFile(pagePath, page);
-  console.log(`page   ${path.relative(root, pagePath)}`);
+  console.log(`page   ${shown(pagePath)}`);
 
   if (htmlOnly) continue;
 
   const pageUrl = pathToFileURL(pagePath).href;
-  const run = (args) => execFileSync(chrome, ["--headless=new", "--disable-gpu", "--virtual-time-budget=15000", ...args], { stdio: "ignore" });
+  // CI runners do not allow Chrome's sandbox; local builds keep it.
+  const sandbox = process.env.CI ? ["--no-sandbox"] : [];
+  const run = (args) => execFileSync(chrome, ["--headless=new", "--disable-gpu", ...sandbox, "--virtual-time-budget=15000", ...args], { stdio: "ignore" });
+  const ensure = async (file) => {
+    if (!(await exists(file)) || (await stat(file)).size === 0) throw new Error(`Chrome did not produce ${shown(file)}`);
+    console.log(`${file.endsWith(".pdf") ? "pdf  " : "image"}  ${shown(file)}`);
+  };
 
-  await mkdir(path.join(root, "downloads"), { recursive: true });
-  run(["--no-pdf-header-footer", `--print-to-pdf=${path.join(root, "downloads", pdfName)}`, `${pageUrl}?pdf`]);
-  console.log(`pdf    downloads/${pdfName}`);
+  const pdfPath = out("downloads", pdfName);
+  await mkdir(path.dirname(pdfPath), { recursive: true });
+  run(["--no-pdf-header-footer", `--print-to-pdf=${pdfPath}`, `${pageUrl}?pdf`]);
+  await ensure(pdfPath);
 
-  await mkdir(path.join(root, "assets/og"), { recursive: true });
-  run(["--hide-scrollbars", "--window-size=1200,630", `--screenshot=${path.join(root, "assets/og", `${lang.code}.png`)}`, `${pageUrl}?og`]);
-  console.log(`image  assets/og/${lang.code}.png`);
+  const ogPath = out("assets/og", `${lang.code}.png`);
+  await mkdir(path.dirname(ogPath), { recursive: true });
+  run(["--hide-scrollbars", "--window-size=1200,630", `--screenshot=${ogPath}`, `${pageUrl}?og`]);
+  await ensure(ogPath);
 }
