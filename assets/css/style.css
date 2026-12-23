@@ -1051,3 +1051,17 @@ table.wallets { table-layout: fixed; }
 @media (max-width: 720px) {
   table.wallets { table-layout: auto; min-width: 640px; }
 }
+
+/* Disclosure of contributors' involvement in listed products */
+.disclosure {
+  margin: -8px 0 22px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--line-2);
+  background: var(--soft);
+  border-radius: 0 8px 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.disclosure strong { color: var(--ink); }
+@media print { .disclosure { margin: -2mm 0 4mm; font-size: 8.5pt; break-inside: avoid; } }
