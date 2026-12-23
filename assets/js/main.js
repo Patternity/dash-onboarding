@@ -54,6 +54,7 @@
   });
 
   var partItems = toc ? Array.prototype.slice.call(toc.children) : [];
+  var currentAnchor = "";
   var progress = document.querySelector(".topbar-progress");
 
   // Highlight the part and heading that are currently being read.
@@ -68,6 +69,8 @@
       if (s.part === activePart && s.heading.getBoundingClientRect().top + window.scrollY <= y) current = s;
     });
     sectionLinks.forEach(function (s) { s.link.classList.toggle("active", s === current); });
+    var partIndex = partItems.indexOf(activePart);
+    currentAnchor = current ? current.heading.id : partIndex >= 0 ? parts[partIndex].id : "";
 
     if (progress) {
       var max = document.documentElement.scrollHeight - window.innerHeight;
@@ -99,7 +102,22 @@
   if (toc) toc.addEventListener("click", function (e) {
     if (e.target.closest("a")) setNav(false);
   });
+  // Language switcher: keep the reader's position, since anchors are the same in every language.
+  var langSwitch = document.querySelector(".lang-switch");
+  if (langSwitch) {
+    langSwitch.addEventListener("click", function (e) {
+      var link = e.target.closest("a[hreflang]");
+      if (link && currentAnchor) link.href = link.href.split("#")[0] + "#" + currentAnchor;
+    });
+    document.addEventListener("click", function (e) {
+      if (langSwitch.open && !langSwitch.contains(e.target)) langSwitch.open = false;
+    });
+  }
+
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") setNav(false);
+    if (e.key === "Escape") {
+      setNav(false);
+      if (langSwitch) langSwitch.open = false;
+    }
   });
 })();

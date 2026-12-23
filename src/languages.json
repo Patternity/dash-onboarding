@@ -1,0 +1,9 @@
+{
+  "site_url": "https://patternity.github.io/dash-onboarding/",
+  "repo_url": "https://github.com/Patternity/dash-onboarding",
+  "default": "en",
+  "languages": [
+    { "code": "en", "path": "" },
+    { "code": "ru", "path": "ru/" }
+  ]
+}

@@ -1,4 +1,5 @@
-/* Dash onboarding guide: screen and print styles */
+/* Dash onboarding guide: screen and print styles.
+   Language-specific strings (labels, print headers) are injected per page by scripts/build.mjs. */
 
 @font-face {
   font-family: "Golos Text";
@@ -27,6 +28,21 @@
   font-weight: 400 800;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Golos Text";
+  src: url("../fonts/golos-text-latin-ext.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
@@ -143,17 +159,7 @@ dfn {
   text-decoration: none;
   letter-spacing: .01em;
 }
-.topbar-brand .mark {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, var(--brand), #0a4f86);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  font-weight: 800;
-}
+.topbar-brand .mark { width: 28px; height: 28px; display: block; flex: none; }
 .topbar-progress {
   position: absolute;
   left: 0;
@@ -164,6 +170,37 @@ dfn {
   transition: width .1s linear;
 }
 .topbar-spacer { flex: 1; }
+
+/* Language switcher */
+.lang-switch { position: relative; }
+.lang-switch > summary { list-style: none; gap: 6px; padding: 0 12px; }
+.lang-switch > summary::-webkit-details-marker { display: none; }
+.lang-switch > summary span { font-size: 13.5px; letter-spacing: .04em; }
+.lang-switch ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 170px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(10, 31, 51, .14);
+  z-index: 70;
+}
+.lang-switch li { margin: 0; }
+.lang-switch a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 15px;
+}
+.lang-switch a:hover { background: var(--soft); color: var(--ink); }
+.lang-switch a[aria-current="page"] { color: var(--brand-ink); font-weight: 650; background: var(--brand-soft); }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -222,6 +259,7 @@ dfn {
   align-items: center;
 }
 .cover-main { min-width: 0; }
+.cover-logo { display: block; width: 56px; height: 56px; margin-bottom: 26px; }
 .kicker {
   display: inline-block;
   font-size: 12.5px;
@@ -451,7 +489,7 @@ td.mono, th.mono { font-family: var(--mono); font-size: 13.5px; white-space: now
 .callout-title { font-weight: 700; margin-bottom: .35em; }
 .callout.faq { background: var(--faq-bg); }
 .callout.faq::before { content: "?"; background: var(--faq); }
-.callout.faq .callout-title::before { content: "Частый вопрос: "; color: var(--faq); }
+.callout.faq .callout-title::before { content: var(--label-faq, ""); color: var(--faq); }
 .callout.warn { background: var(--warn-bg); }
 .callout.warn::before { content: "!"; background: var(--warn); }
 .callout.danger { background: var(--danger-bg); }
@@ -837,10 +875,10 @@ html.og-mode .cover-layers { display: grid; }
 @page {
   size: A4;
   margin: 19mm 17mm 18mm;
-  @top-left { content: "DASH / ПОЛНЫЙ ОНБОРДИНГ"; font-family: "Golos Text", sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; color: #0a67a5; vertical-align: bottom; padding-bottom: 4mm; }
-  @top-right { content: "ТЕОРИЯ И ПРАКТИКА"; font-family: "Golos Text", sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; color: #738394; vertical-align: bottom; padding-bottom: 4mm; }
-  @bottom-left { content: "Dash: полное руководство для начинающих"; font-family: "Golos Text", sans-serif; font-size: 7.5pt; color: #738394; vertical-align: top; padding-top: 4mm; }
-  @bottom-right { content: "стр. " counter(page); font-family: "Golos Text", sans-serif; font-size: 7.5pt; font-weight: 700; color: #46586a; vertical-align: top; padding-top: 4mm; }
+  @top-left { font-family: "Golos Text", sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; color: #0a67a5; vertical-align: bottom; padding-bottom: 4mm; }
+  @top-right { font-family: "Golos Text", sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; color: #738394; vertical-align: bottom; padding-bottom: 4mm; }
+  @bottom-left { font-family: "Golos Text", sans-serif; font-size: 7.5pt; color: #738394; vertical-align: top; padding-top: 4mm; }
+  @bottom-right { font-family: "Golos Text", sans-serif; font-size: 7.5pt; font-weight: 700; color: #46586a; vertical-align: top; padding-top: 4mm; }
 }
 @page cover {
   margin: 0;
@@ -867,6 +905,9 @@ html.og-mode .cover-layers { display: grid; }
   .cover-lead { font-size: 14pt; max-width: 30em; }
   .cover-layers { display: grid; position: static; width: auto; max-width: 120mm; margin-top: 16mm; }
   .cover-meta { position: absolute; left: 20mm; right: 20mm; bottom: 20mm; margin: 0; font-size: 10pt; }
+  .cover-note { position: absolute; left: 20mm; right: 20mm; bottom: 9mm; margin: 0; font-size: 7pt; line-height: 1.45; color: rgba(255, 255, 255, .55); }
+  .cover-note a { color: rgba(255, 255, 255, .75); }
+  .site-footer .brand-note { display: none; }
 
   .layout { display: block; max-width: none; padding: 0; }
   .content { max-width: none; padding: 0; }

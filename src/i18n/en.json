@@ -1,0 +1,47 @@
+{
+  "name": "English",
+  "locale": "en_US",
+  "dir": "ltr",
+  "font_preload": "golos-text-latin.woff2",
+  "meta": {
+    "title": "Dash: A Complete Beginner’s Guide",
+    "description": "Dash explained in plain language: blockchain basics, wallets, InstantSend, masternodes, evonodes, Dash Platform, DashPay and first steps. Edition of December 23, 2026.",
+    "og_description": "Dash explained in plain language: from “what is a blockchain” to your first payment, DashPay and Dash Platform."
+  },
+  "ui": {
+    "brand": "Dash: A Complete Beginner’s Guide",
+    "skip": "Skip to content",
+    "menu": "Open contents",
+    "contents": "Contents",
+    "language": "Language",
+    "pdf": "PDF",
+    "download_pdf": "Download PDF",
+    "start": "Start reading"
+  },
+  "cover": {
+    "kicker": "Dash / Full onboarding",
+    "title": "Dash: A Complete Beginner’s Guide",
+    "lead": "Theory and practice of the Dash ecosystem in plain language: from “what is a blockchain” to your first payment, DashPay and Dash Platform.",
+    "layer2": "Accounts, names, application data, tokens",
+    "layer1": "Payments, InstantSend, ChainLocks, treasury",
+    "bridge": "DASH ⇅ credits",
+    "edition_html": "<b>Edition</b> of December 23, 2026",
+    "parts_html": "<b>9 parts</b> and an appendix",
+    "audience_html": "<b>For:</b> people new to Dash"
+  },
+  "labels": {
+    "faq": "Frequently asked: "
+  },
+  "print": {
+    "header_left": "DASH / FULL ONBOARDING",
+    "header_right": "THEORY AND PRACTICE",
+    "footer_left": "Dash: A Complete Beginner’s Guide",
+    "page": "p. "
+  },
+  "footer": {
+    "sources_html": "<strong>Sources:</strong> Dash documentation (Core, Platform, Governance, Mining, Evo Tool), dashpay repositories, pool statistics and profitability calculators as of December 2026. Figures (fees, rewards, collateral, prices) change with network versions.",
+    "disclaimer_html": "This guide is for educational purposes and is not financial advice. Edition of December 23, 2026.",
+    "brand_html": "Independent educational guide, not an official Dash publication. The Dash logo comes from the <a href=\"https://www.dash.org/brand-guidelines\">official Dash brand assets</a> and is used under the <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> license. Dash is a trademark of its respective owner.",
+    "source_code": "Source on GitHub"
+  }
+}

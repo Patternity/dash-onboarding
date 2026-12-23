@@ -1,14 +1,16 @@
-# Dash onboarding guide (Russian)
+# Dash onboarding guide
 
-A beginner's guide to the Dash ecosystem, written in Russian for readers with
-no technical background. It covers blockchain basics, wallets and keys, Dash
-Core (InstantSend, ChainLocks, CoinJoin), mining, masternodes and evonodes,
-Dash Platform (Identity, credits, DPNS names, data contracts, tokens), DashPay,
+A beginner's guide to the Dash ecosystem for readers with no technical
+background. It covers blockchain basics, wallets and keys, Dash Core
+(InstantSend, ChainLocks, CoinJoin), mining, masternodes and evonodes, Dash
+Platform (Identity, credits, DPNS names, data contracts, tokens), DashPay,
 governance and Dash Evo Tool, followed by a step-by-step practical start and a
 glossary.
 
-- Web version: https://patternity.github.io/dash-onboarding/
-- PDF: [downloads/dash-onboarding-ru.pdf](downloads/dash-onboarding-ru.pdf)
+| Language | Web | PDF |
+|----------|-----|-----|
+| English (default) | https://patternity.github.io/dash-onboarding/ | [dash-onboarding-en.pdf](downloads/dash-onboarding-en.pdf) |
+| Russian | https://patternity.github.io/dash-onboarding/ru/ | [dash-onboarding-ru.pdf](downloads/dash-onboarding-ru.pdf) |
 
 Edition: 2026-12-23. Figures such as rewards, fees, collateral and software
 versions reflect the network state on that date.
@@ -32,30 +34,47 @@ versions reflect the network state on that date.
 ## Repository layout
 
 ```
-index.html                  the guide (single page, source of truth)
+src/languages.json          languages, URL paths, site and repository URLs
+src/layout.html             page template shared by all languages
+src/i18n/<code>.json        interface strings per language
+src/content/<code>.html     text of the guide per language
 assets/css/style.css        screen and print styles
-assets/js/main.js           sidebar contents, scroll tracking, mobile menu
+assets/js/main.js           sidebar contents, scroll tracking, menus
 assets/fonts/               self-hosted fonts and their licenses
-assets/og-cover.png         link preview image (generated)
-downloads/                  PDF version (generated)
-scripts/build.sh            regenerates the PDF and the preview image
+assets/brand/               official Dash logo files and icons derived from them
+scripts/build.mjs           build script
+
+index.html, ru/index.html   generated pages (do not edit by hand)
+downloads/                  generated PDFs
+assets/og/                  generated link preview images
 ```
 
 ## Building
 
-The PDF and the preview image are rendered from `index.html` with headless
-Google Chrome or Chromium:
+Requires Node.js 18 or later and Google Chrome or Chromium for the PDFs and
+preview images.
 
 ```sh
-./scripts/build.sh
-# or with a different browser binary
-CHROME=chromium ./scripts/build.sh
+node scripts/build.mjs               # pages, PDFs and preview images
+node scripts/build.mjs --html-only   # pages only
+CHROME=chromium node scripts/build.mjs
 ```
 
-Run the build after every change to `index.html` or the styles, and commit the
-regenerated files together with the change.
+Commit the regenerated files together with every change to `src/` or
+`assets/`.
 
-## Fonts
+## Translations
 
-Golos Text and JetBrains Mono are distributed under the SIL Open Font License
-1.1. The license texts are in `assets/fonts/`.
+See [TRANSLATING.md](TRANSLATING.md). A new language needs one interface
+strings file, one content file and an entry in `src/languages.json`.
+
+## Third-party assets
+
+- The Dash logo files in `assets/brand/` come from the official Dash brand
+  assets (https://www.dash.org/brand-guidelines) and are used under the
+  Creative Commons Attribution 4.0 International license. The PNG icons are
+  rasterized from `dash-d-rounded-square.svg`. Dash is a trademark of its
+  respective owner. This guide is independent and is not an official Dash
+  publication.
+- Golos Text and JetBrains Mono are distributed under the SIL Open Font
+  License 1.1. The license texts are in `assets/fonts/`.
