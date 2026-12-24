@@ -14,6 +14,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { sectionHashes, outdatedSections } from "./sections.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const htmlOnly = process.argv.includes("--html-only");
@@ -57,8 +58,10 @@ function render(template, vars, where) {
 const cssString = (value) => JSON.stringify(value);
 
 function languageCss(t) {
+  // font_stack lets a language whose script the bundled fonts lack fall back to suitable system fonts.
+  const font = t.font_stack ? ` --font: ${t.font_stack};` : "";
   return [
-    `:root { --label-faq: ${cssString(t.labels.faq)}; }`,
+    `:root { --label-faq: ${cssString(t.labels.faq)};${font} }`,
     "@page {",
     `  @top-left { content: ${cssString(t.print.header_left)}; }`,
     `  @top-right { content: ${cssString(t.print.header_right)}; }`,
@@ -145,12 +148,47 @@ for (const lang of languages) {
 }
 if (structureMismatch) process.exit(1);
 
+// Sections changed in the default language since each translation was last updated
+// (src/translations.json, maintained with `npm run translations`).
+const translationState = await readJson("src/translations.json");
+const referenceHashes = sectionHashes(reference.content);
+
 for (const lang of languages) {
   const depth = lang.path.split("/").filter(Boolean).length;
   const base = "../".repeat(depth);
   const outDir = out(lang.path);
   const pdfName = `dashabc-${lang.code}.pdf`;
   const t = prepareStrings(lang.strings);
+
+  // Notices about the state of a translation. {issues_url}, {reference_url} and
+  // {section_url} in these strings are filled in here.
+  const referenceUrl = base + reference.path || "./";
+  const fill = (text, extra = {}) =>
+    text.replace(/\{(\w+)\}/g, (m, k) => ({ issues_url: `${config.repo_url}/issues`, reference_url: referenceUrl, ...extra })[k] ?? m);
+  const needString = (key) => {
+    const value = t.translation?.[key];
+    if (!value) throw new Error(`src/i18n/${lang.code}.json: translation.${key} is required`);
+    return value;
+  };
+  let content = lang.content.trim();
+  let translationNotice = "";
+  if (lang.code !== reference.code) {
+    if (lang.draft) {
+      const draft = fill(needString("draft_html"));
+      // On screen the notice sits on the cover; in the PDF it opens page 2, where it does not crowd the cover layout.
+      translationNotice = `<p class="cover-translation" role="note">${draft}</p>`;
+      content = `<p class="translation-note print-only">${draft}</p>\n${content}`;
+    }
+    const outdated = outdatedSections(referenceHashes, translationState[lang.code]);
+    if (outdated.length) {
+      console.warn(`warn   ${lang.code}: outdated against ${reference.code}: ${outdated.join(", ")}`);
+      const note = needString("outdated_html");
+      for (const id of outdated) {
+        content = content.replace(new RegExp(`(<section\\b[^>]*\\bid="${id}"[^>]*>)`), (open) =>
+          `${open}\n<p class="translation-note" role="note">${fill(note, { section_url: `${referenceUrl}#${id}` })}</p>`);
+      }
+    }
+  }
 
   const switcherItems = languages
     .map((other) => {
@@ -198,7 +236,11 @@ for (const lang of languages) {
     author_meta: authorMeta,
     analytics_goatcounter: escapeHtml(goatcounter),
     lang_css: languageCss(lang.strings),
-    content: lang.content.trim(),
+    font_preload: lang.strings.font_preload
+      ? `<link rel="preload" href="${base}assets/fonts/${escapeHtml(lang.strings.font_preload)}" as="font" type="font/woff2" crossorigin>`
+      : "",
+    translation_notice: translationNotice,
+    content,
   };
 
   const page = render(layout, vars, `src/layout.html (${lang.code})`);
