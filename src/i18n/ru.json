@@ -4,12 +4,12 @@
   "dir": "ltr",
   "font_preload": "golos-text-cyrillic.woff2",
   "meta": {
-    "title": "Dash: полное руководство для начинающих",
-    "description": "Теория и практика экосистемы Dash простым языком: блокчейн, кошелёк, InstantSend, мастерноды, evonodes, Dash Platform, DashPay и первые шаги. Редакция от 23 декабря 2026 года.",
+    "title": "Азбука Dash: полное руководство для начинающих",
+    "description": "Азбука Dash: теория и практика экосистемы Dash простым языком: блокчейн, кошелёк, InstantSend, мастерноды, evonodes, Dash Platform, DashPay и первые шаги. Редакция от 23 декабря 2026 года.",
     "og_description": "Теория и практика экосистемы Dash простым языком: от вопроса «что такое блокчейн» до первого платежа, DashPay и Dash Platform."
   },
   "ui": {
-    "brand": "Dash: полное руководство для начинающих",
+    "brand": "Азбука Dash",
     "skip": "К содержанию",
     "menu": "Открыть содержание",
     "contents": "Содержание",
@@ -19,8 +19,8 @@
     "start": "Начать чтение"
   },
   "cover": {
-    "kicker": "Dash / полный онбординг",
-    "title": "Dash: полное руководство для начинающих",
+    "kicker": "dashabc.page / теория и практика",
+    "title": "Азбука Dash: полное руководство для начинающих",
     "lead": "Теория и практика экосистемы Dash простым языком: от вопроса «что такое блокчейн» до первого платежа, DashPay и Dash Platform.",
     "layer2": "Аккаунты, имена, данные приложений, токены",
     "layer1": "Платежи, InstantSend, ChainLocks, казна",
@@ -33,15 +33,15 @@
     "faq": "Частый вопрос: "
   },
   "print": {
-    "header_left": "DASH / ПОЛНЫЙ ОНБОРДИНГ",
-    "header_right": "ТЕОРИЯ И ПРАКТИКА",
-    "footer_left": "Dash: полное руководство для начинающих",
+    "header_left": "АЗБУКА DASH / ТЕОРИЯ И ПРАКТИКА",
+    "header_right": "DASHABC.PAGE",
+    "footer_left": "Азбука Dash: полное руководство для начинающих",
     "page": "стр. "
   },
   "footer": {
     "sources_html": "<strong>Источники:</strong> документация Dash (Core, Platform, Governance, Mining, Evo Tool), репозитории dashpay, статистика пулов и калькуляторы доходности на декабрь 2026 года. Цифры (комиссии, награды, залоги, цены) меняются с версиями сети.",
     "disclaimer_html": "Материал носит образовательный характер и не является финансовой рекомендацией. Редакция от 23 декабря 2026 года.",
-    "license_html": "Текст и иллюстрации: <a href=\"https://creativecommons.org/licenses/by/4.0/deed.ru\">CC BY 4.0</a>, VittoriaRaww и LexxXell (Patternity). Руководство можно копировать, переводить и адаптировать, в том числе в коммерческих целях, если указать авторов и дать ссылку на лицензию. Код сайта: <a href=\"https://github.com/Patternity/dash-onboarding/blob/master/LICENSE\">MIT</a>.",
+    "license_html": "Текст и иллюстрации: <a href=\"https://creativecommons.org/licenses/by/4.0/deed.ru\">CC BY 4.0</a>, VittoriaRaww и LexxXell (Patternity). Руководство можно копировать, переводить и адаптировать, в том числе в коммерческих целях, если указать авторов и дать ссылку на лицензию. Код сайта: <a href=\"https://github.com/Patternity/dashabc/blob/master/LICENSE\">MIT</a>.",
     "brand_html": "Независимое образовательное руководство, не официальное издание Dash. Логотип Dash взят из <a href=\"https://www.dash.org/brand-guidelines\">официальных материалов бренда Dash</a> и используется по лицензии <a href=\"https://creativecommons.org/licenses/by/4.0/deed.ru\">CC BY 4.0</a>; маленькие персонажи на странице нарисованы на его основе. Dash — товарный знак соответствующего правообладателя.",
     "source_code": "Исходный код на GitHub"
   },

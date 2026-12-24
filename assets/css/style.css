@@ -1,4 +1,4 @@
-/* Dash onboarding guide: screen and print styles.
+/* DashABC (Азбука Dash): screen and print styles.
    Language-specific strings (labels, print headers) are injected per page by scripts/build.mjs. */
 
 @font-face {
@@ -158,6 +158,7 @@ dfn {
   color: var(--ink);
   text-decoration: none;
   letter-spacing: .01em;
+  white-space: nowrap;
 }
 .topbar-brand .mark { width: 28px; height: 28px; display: block; flex: none; }
 .topbar-progress {
@@ -855,10 +856,19 @@ figcaption b { color: var(--ink); }
   .content { max-width: none; }
 }
 
+/* On phones the topbar PDF button keeps only its icon so the brand name fits;
+   the name itself is hidden only on the narrowest screens. */
+@media (max-width: 440px) {
+  .topbar-pdf { padding-inline: 10px; }
+  .topbar-pdf-label { display: none; }
+}
+@media (max-width: 369px) {
+  .topbar-brand .full { display: none; }
+}
+
 @media (max-width: 720px) {
   body { font-size: 16px; }
   .topbar { padding: 0 14px; gap: 10px; }
-  .topbar-brand .full { display: none; }
   .cover-inner { padding: 56px 18px 64px; }
   .layout { padding: 0 18px; }
   .node-cards, .routes { grid-template-columns: minmax(0, 1fr); }

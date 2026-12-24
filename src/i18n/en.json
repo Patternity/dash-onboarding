@@ -4,12 +4,12 @@
   "dir": "ltr",
   "font_preload": "golos-text-latin.woff2",
   "meta": {
-    "title": "Dash: A Complete Beginner’s Guide",
-    "description": "Dash explained in plain language: blockchain basics, wallets, InstantSend, masternodes, evonodes, Dash Platform, DashPay and first steps. Edition of December 23, 2026.",
+    "title": "DashABC: A Complete Beginner’s Guide to Dash",
+    "description": "DashABC explains Dash in plain language: blockchain basics, wallets, InstantSend, masternodes, evonodes, Dash Platform, DashPay and first steps. Edition of December 23, 2026.",
     "og_description": "Dash explained in plain language: from “what is a blockchain” to your first payment, DashPay and Dash Platform."
   },
   "ui": {
-    "brand": "Dash: A Complete Beginner’s Guide",
+    "brand": "DashABC",
     "skip": "Skip to content",
     "menu": "Open contents",
     "contents": "Contents",
@@ -19,8 +19,8 @@
     "start": "Start reading"
   },
   "cover": {
-    "kicker": "Dash / Full onboarding",
-    "title": "Dash: A Complete Beginner’s Guide",
+    "kicker": "dashabc.page / Theory and practice",
+    "title": "DashABC: A Complete Beginner’s Guide",
     "lead": "Theory and practice of the Dash ecosystem in plain language: from “what is a blockchain” to your first payment, DashPay and Dash Platform.",
     "layer2": "Accounts, names, application data, tokens",
     "layer1": "Payments, InstantSend, ChainLocks, treasury",
@@ -33,15 +33,15 @@
     "faq": "Frequently asked: "
   },
   "print": {
-    "header_left": "DASH / FULL ONBOARDING",
-    "header_right": "THEORY AND PRACTICE",
-    "footer_left": "Dash: A Complete Beginner’s Guide",
+    "header_left": "DASHABC / THEORY AND PRACTICE",
+    "header_right": "DASHABC.PAGE",
+    "footer_left": "DashABC: A Complete Beginner’s Guide",
     "page": "p. "
   },
   "footer": {
     "sources_html": "<strong>Sources:</strong> Dash documentation (Core, Platform, Governance, Mining, Evo Tool), dashpay repositories, pool statistics and profitability calculators as of December 2026. Figures (fees, rewards, collateral, prices) change with network versions.",
     "disclaimer_html": "This guide is for educational purposes and is not financial advice. Edition of December 23, 2026.",
-    "license_html": "Text and illustrations: <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, VittoriaRaww and LexxXell (Patternity). You may copy, translate and adapt the guide, including for commercial use, as long as you credit the authors and link to the license. Site code: <a href=\"https://github.com/Patternity/dash-onboarding/blob/master/LICENSE\">MIT</a>.",
+    "license_html": "Text and illustrations: <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, VittoriaRaww and LexxXell (Patternity). You may copy, translate and adapt the guide, including for commercial use, as long as you credit the authors and link to the license. Site code: <a href=\"https://github.com/Patternity/dashabc/blob/master/LICENSE\">MIT</a>.",
     "brand_html": "Independent educational guide, not an official Dash publication. The Dash logo comes from the <a href=\"https://www.dash.org/brand-guidelines\">official Dash brand assets</a> and is used under the <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> license; the small micro-Dash characters on the page are adapted from it. Dash is a trademark of its respective owner.",
     "source_code": "Source on GitHub"
   },
