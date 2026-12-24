@@ -9,8 +9,8 @@ glossary.
 
 | Language | Web | PDF |
 |----------|-----|-----|
-| English (default) | https://patternity.github.io/dash-onboarding/ | [dash-onboarding-en.pdf](https://patternity.github.io/dash-onboarding/downloads/dash-onboarding-en.pdf) |
-| Russian | https://patternity.github.io/dash-onboarding/ru/ | [dash-onboarding-ru.pdf](https://patternity.github.io/dash-onboarding/downloads/dash-onboarding-ru.pdf) |
+| English (default) | https://dashabc.page/ | [dash-onboarding-en.pdf](https://dashabc.page/downloads/dash-onboarding-en.pdf) |
+| Russian | https://dashabc.page/ru/ | [dash-onboarding-ru.pdf](https://dashabc.page/downloads/dash-onboarding-ru.pdf) |
 
 ## Credits
 
@@ -146,7 +146,7 @@ commercial use, if you credit the authors, link to the license and say what
 you changed. Suggested attribution:
 
 > "Dash: A Complete Beginner's Guide" by VittoriaRaww and LexxXell (Patternity),
-> https://patternity.github.io/dash-onboarding/, licensed under CC BY 4.0.
+> https://dashabc.page/, licensed under CC BY 4.0.
 
 ## Third-party assets
 
