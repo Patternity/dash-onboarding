@@ -97,7 +97,9 @@ They stay off when the reader prefers reduced motion and do not appear in the
 PDF or the preview image.
 
 - Engine: [MicroMascot](https://github.com/Patternity/MicroMascot)
-  `@patternity/micromascot@0.2.0` from npm. The version in `package.json` must
+  `@patternity/micromascot@0.2.0` from npm, tarball SHA-256
+  `c7c1a4324642cf65369b0fd3fced66bed6290c0955415e22322195e87857e697`.
+  The version in `package.json` must
   match the vendor path imported by `assets/js/microbots.js`; the build checks
   this.
 - Characters, places and timing: `assets/js/microbots.js` (`CONFIG`).
