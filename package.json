@@ -8,6 +8,6 @@
     "build:html": "node scripts/build.mjs --html-only"
   },
   "devDependencies": {
-    "@patternity/micromascot": "0.1.0"
+    "@patternity/micromascot": "0.2.0"
   }
 }

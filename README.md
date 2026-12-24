@@ -79,7 +79,7 @@ python3 -m http.server 8000 --directory dist   # open http://127.0.0.1:8000/
 ```
 
 The build copies MicroMascot from `node_modules` into
-`dist/assets/vendor/micromascot-0.1.0/`, because the site has no bundler, and
+`dist/assets/vendor/micromascot-<version>/`, because the site has no bundler, and
 adds content hashes to the stylesheet and script URLs so browsers never pair
 new pages with cached old styles. Serve `dist/` over HTTP: browsers do not run
 the micro-Dash module from `file://` pages.
@@ -89,16 +89,23 @@ the micro-Dash module from `file://` pages.
 Small Dash logos with arms and legs occasionally visit decorative spaces:
 the gaps above the dividers between parts (preferred), the rail above the
 edition line on the cover, the space above the cover heading and the trailing
-edge of the cover's Download PDF button. They never cover text or controls,
-ignore the pointer, pause while scrolling and stay off when the reader prefers
-reduced motion. They do not appear in the PDF or the preview image.
+edge of the cover's Download PDF button. They never cover text or controls
+and stay with the page while it scrolls. When the pointer comes close they
+leave with one of four exits (running off into the distance, dissolving,
+diving under the page or popping), and half of the strolls end the same way.
+They stay off when the reader prefers reduced motion and do not appear in the
+PDF or the preview image.
 
 - Engine: [MicroMascot](https://github.com/Patternity/MicroMascot)
-  `@patternity/micromascot@0.1.0` from npm, tarball SHA-256
-  `d5dd588bc5a20175c8bd8f18f2242aa05993a23604d28063a41563d99033c1a6`.
+  `@patternity/micromascot@0.2.0` from npm, tarball SHA-256
+  `c7c1a4324642cf65369b0fd3fced66bed6290c0955415e22322195e87857e697`.
+  The version in `package.json` must
+  match the vendor path imported by `assets/js/microbots.js`; the build checks
+  this.
 - Characters, places and timing: `assets/js/microbots.js` (`CONFIG`).
-- Preview: open the page with `?microbots=preview` to trigger each visit
-  from a small panel instead of waiting for the scheduler.
+- Preview: open the page with `?microbots=preview` to trigger each visit and
+  each exit from a small panel instead of waiting for the scheduler. Engine
+  errors are logged to the console in this mode.
 
 The cover grid follows the mouse and keeps drifting after it leaves. It is a
 port of the EngiScrolls engineering grid and is disabled for touch input and
@@ -152,6 +159,6 @@ you changed. Suggested attribution:
 - The micro-Dash characters are drawn from the same Dash logo paths with
   added arms and legs.
 - MicroMascot is distributed under the MIT license; the license text is in
-  `dist/assets/vendor/micromascot-0.1.0/` of the built site.
+  `dist/assets/vendor/micromascot-<version>/` of the built site.
 - Golos Text and JetBrains Mono are distributed under the SIL Open Font
   License 1.1. The license texts are in `assets/fonts/`.

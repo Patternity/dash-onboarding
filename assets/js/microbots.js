@@ -3,7 +3,8 @@
 // copied into assets/vendor by scripts/build.mjs).
 import {
   MascotEngine, runner, peekaboo, headingVisitor, buttonHideout, headingEdge,
-} from "../vendor/micromascot-0.1.0/index.js";
+  retreat, dissolve, dive, pop,
+} from "../vendor/micromascot-0.2.0/index.js";
 
 const CONFIG = {
   spawnInterval: [7000, 20000], // ms between visits; frequent, so the gaps between parts come alive
@@ -16,6 +17,17 @@ const CONFIG = {
   peekHoldMs: 700,
   visitHoldMs: 560,
   dividerWeight: 4, // visits between parts are preferred over the cover
+  strollExitChance: 0.5, // share of strolls that end with an exit instead of walking off
+};
+
+const COLORS = { "mdash-night": "#3aa9f0", "mdash-day": "#008de4" };
+// One of these plays whenever a micro-Dash leaves early (pointer, layout change)
+// or ends a stroll on the spot.
+const EXITS = {
+  retreat: retreat(),
+  dissolve: dissolve({ color: ({ mascot }) => COLORS[mascot] }),
+  dive: dive({ color: ({ mascot }) => COLORS[mascot] }),
+  pop: pop({ color: ({ mascot }) => COLORS[mascot] }),
 };
 
 const params = new URLSearchParams(window.location.search);
@@ -73,19 +85,37 @@ function only(behavior, mascot, habitats, weight = 1) {
   };
 }
 
-// Walks in, stops somewhere in the middle, waves, walks on.
-function stroll({ duration }) {
+// Walks in, stops somewhere in the middle, waves, then walks on or leaves with an exit.
+function stroll({ duration, exitChance }) {
   return {
     habitats: ["horizontal-path"],
-    async run({ area, size, move, pose, wait }) {
+    async run({ area, size, move, pose, wait, exit }) {
       const y = area.height - size.height;
       const stop = Math.round(area.width * (0.3 + Math.random() * 0.4));
       pose("walk");
       await move([{ x: -size.width, y }, { x: stop, y }], { duration: duration * 0.55, facing: "right" });
       pose("wave");
       await wait(800);
+      if (Math.random() < exitChance) {
+        await exit();
+        return;
+      }
       pose("walk");
       await move([{ x: stop, y }, { x: area.width, y }], { duration: duration * 0.55, facing: "right" });
+    },
+  };
+}
+
+// Preview only: walks to the middle and leaves with the given exit.
+function exitShowcase(name, { duration }) {
+  return {
+    habitats: ["horizontal-path"],
+    async run({ area, size, move, pose, wait, exit }) {
+      const y = area.height - size.height;
+      pose("walk");
+      await move([{ x: -size.width, y }, { x: Math.round(area.width / 2), y }], { duration: duration * 0.55, facing: "right" });
+      await wait(250);
+      await exit(name);
     },
   };
 }
@@ -107,7 +137,11 @@ function createEngine() {
     spawnInterval: CONFIG.spawnInterval,
     maxActiveEvents: CONFIG.maxActiveEvents,
     pointerRadius: CONFIG.pointerRadius,
+    scroll: "follow", // stay with the page while it scrolls instead of vanishing
+    // Surface engine errors in the preview panel mode; stay silent for readers.
+    onError: params.get("microbots") === "preview" ? (error) => console.error("MicroMascot:", error) : undefined,
   });
+  for (const [id, exit] of Object.entries(EXITS)) engine.registerExit(id, exit);
   engine.registerMascot("mdash-night", microDash("#3aa9f0", CONFIG.heroSize));
   engine.registerMascot("mdash-day", microDash("#008de4", CONFIG.contentSize));
 
@@ -156,7 +190,7 @@ function createEngine() {
   dividers.forEach((section, i) => {
     engine.registerHabitat({
       id: dividerIds[i], element: section, type: "horizontal-path",
-      behaviors: ["gap-run", "gap-stroll", "gap-moonwalk"],
+      behaviors: ["gap-run", "gap-stroll", "gap-moonwalk", ...Object.keys(EXITS).map((id) => `gap-exit-${id}`)],
     });
   });
 
@@ -164,14 +198,23 @@ function createEngine() {
   engine.registerBehavior("cover-peek", only(peekaboo({ hold: CONFIG.peekHoldMs }), "mdash-night", coverHabitats));
   engine.registerBehavior("cover-visit", only(headingVisitor({ hold: CONFIG.visitHoldMs }), "mdash-night", coverHabitats));
   engine.registerBehavior("gap-run", only(runner({ duration: CONFIG.dividerRunMs }), "mdash-day", dividerIds, CONFIG.dividerWeight));
-  engine.registerBehavior("gap-stroll", only(stroll({ duration: CONFIG.dividerRunMs * 1.6 }), "mdash-day", dividerIds, CONFIG.dividerWeight));
+  engine.registerBehavior("gap-stroll", only(stroll({ duration: CONFIG.dividerRunMs * 1.6, exitChance: CONFIG.strollExitChance }), "mdash-day", dividerIds, CONFIG.dividerWeight));
   engine.registerBehavior("gap-moonwalk", only(moonwalk({ duration: CONFIG.dividerRunMs }), "mdash-day", dividerIds, CONFIG.dividerWeight));
 
-  return { engine, dividerIds };
+  // Exit showcases run only from the preview panel, never from the schedule.
+  const showcase = { exit: null };
+  for (const id of Object.keys(EXITS)) {
+    engine.registerBehavior(`gap-exit-${id}`, {
+      ...exitShowcase(id, { duration: CONFIG.dividerRunMs * 1.6 }),
+      eligible: ({ selection, habitat }) => showcase.exit === id && selection.mascot === "mdash-day" && dividerIds.includes(habitat.id),
+    });
+  }
+
+  return { engine, dividerIds, showcase };
 }
 
 // ?microbots=preview shows a small panel that triggers each visit on demand.
-function mountPreview(engine, dividerIds) {
+function mountPreview(engine, dividerIds, showcase) {
   const panel = document.createElement("div");
   panel.className = "mdash-preview";
   panel.setAttribute("role", "region");
@@ -195,13 +238,16 @@ function mountPreview(engine, dividerIds) {
     ["Gap: run", () => ({ habitat: nearestGap(), behavior: "gap-run" })],
     ["Gap: stroll", () => ({ habitat: nearestGap(), behavior: "gap-stroll" })],
     ["Gap: moonwalk", () => ({ habitat: nearestGap(), behavior: "gap-moonwalk" })],
+    ...Object.keys(EXITS).map((id) => [`Exit: ${id}`, () => ({ habitat: nearestGap(), behavior: `gap-exit-${id}` }), id]),
   ];
-  for (const [label, request] of actions) {
+  for (const [label, request, exit] of actions) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = label;
     button.addEventListener("click", async () => {
+      showcase.exit = exit ?? null;
       const event = engine.trigger(request());
+      showcase.exit = null;
       status.textContent = event ? "playing…" : "not visible here";
       if (event) {
         const outcome = await event.finished;
@@ -215,8 +261,8 @@ function mountPreview(engine, dividerIds) {
 }
 
 if (!disabled) {
-  const { engine, dividerIds } = createEngine();
-  if (params.get("microbots") === "preview") mountPreview(engine, dividerIds);
+  const { engine, dividerIds, showcase } = createEngine();
+  if (params.get("microbots") === "preview") mountPreview(engine, dividerIds, showcase);
   else engine.start();
   window.addEventListener("pagehide", (event) => { if (!event.persisted) engine.destroy(); });
 }
