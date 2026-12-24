@@ -86,9 +86,13 @@ for (const dir of ["css", "js", "fonts", "brand"]) {
 await writeFile(out(".nojekyll"), "");
 console.log(`assets ${shown(out("assets"))}`);
 
-// MicroMascot is installed from npm at a pinned version (see package.json and
+// MicroMascot is installed from npm at the version pinned in package.json (and
 // package-lock.json) and copied into the site, which has no bundler.
-const MICROMASCOT_VERSION = "0.1.0";
+const MICROMASCOT_VERSION = JSON.parse(await readFile(path.join(root, "package.json"), "utf8")).devDependencies["@patternity/micromascot"];
+const microbotsImport = `../vendor/micromascot-${MICROMASCOT_VERSION}/index.js`;
+if (!(await readFile(path.join(root, "assets/js/microbots.js"), "utf8")).includes(`"${microbotsImport}"`)) {
+  throw new Error(`assets/js/microbots.js must import "${microbotsImport}" to match the MicroMascot version in package.json.`);
+}
 const packageDir = path.join(root, "node_modules/@patternity/micromascot");
 const exists = (p) => access(p).then(() => true, () => false);
 if (!(await exists(packageDir))) throw new Error("MicroMascot is missing. Run npm ci before building.");
