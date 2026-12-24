@@ -1,16 +1,16 @@
-# Dash onboarding guide
+# DashABC (Азбука Dash)
 
-A beginner's guide to the Dash ecosystem for readers with no technical
-background. It covers blockchain basics, wallets and keys, Dash Core
-(InstantSend, ChainLocks, CoinJoin), mining, masternodes and evonodes, Dash
-Platform (Identity, credits, DPNS names, data contracts, tokens), DashPay,
-governance and Dash Evo Tool, followed by a step-by-step practical start and a
-glossary.
+DashABC, in Russian Азбука Dash, is a beginner's guide to the Dash ecosystem
+for readers with no technical background. It covers blockchain basics, wallets
+and keys, Dash Core (InstantSend, ChainLocks, CoinJoin), mining, masternodes
+and evonodes, Dash Platform (Identity, credits, DPNS names, data contracts,
+tokens), DashPay, governance and Dash Evo Tool, followed by a step-by-step
+practical start and a glossary.
 
 | Language | Web | PDF |
 |----------|-----|-----|
-| English (default) | https://dashabc.page/ | [dash-onboarding-en.pdf](https://dashabc.page/downloads/dash-onboarding-en.pdf) |
-| Russian | https://dashabc.page/ru/ | [dash-onboarding-ru.pdf](https://dashabc.page/downloads/dash-onboarding-ru.pdf) |
+| English (default) | https://dashabc.page/ | [dashabc-en.pdf](https://dashabc.page/downloads/dashabc-en.pdf) |
+| Russian | https://dashabc.page/ru/ | [dashabc-ru.pdf](https://dashabc.page/downloads/dashabc-ru.pdf) |
 
 ## Credits
 
@@ -145,7 +145,7 @@ You may copy, translate, adapt and republish the guide, including for
 commercial use, if you credit the authors, link to the license and say what
 you changed. Suggested attribution:
 
-> "Dash: A Complete Beginner's Guide" by VittoriaRaww and LexxXell (Patternity),
+> "DashABC: A Complete Beginner's Guide" by VittoriaRaww and LexxXell (Patternity),
 > https://dashabc.page/, licensed under CC BY 4.0.
 
 ## Third-party assets

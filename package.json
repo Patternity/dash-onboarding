@@ -1,7 +1,7 @@
 {
-  "name": "dash-onboarding",
+  "name": "dashabc",
   "private": true,
-  "description": "Dash onboarding guide: static site and PDF build",
+  "description": "DashABC (Азбука Dash), a beginner's guide to Dash: static site and PDF build",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",

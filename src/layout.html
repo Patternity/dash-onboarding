@@ -39,9 +39,9 @@
   <a class="topbar-brand" href="#top"><img class="mark" src="{{base}}assets/brand/blue-d.svg" alt="Dash" width="28" height="28"><span class="full">{{t.ui.brand}}</span></a>
   <span class="topbar-spacer"></span>
   {{lang_switcher}}
-  <a class="btn btn-ghost" href="{{pdf_href}}" download data-goatcounter-click="pdf-{{lang}}">
+  <a class="btn btn-ghost topbar-pdf" href="{{pdf_href}}" download data-goatcounter-click="pdf-{{lang}}" aria-label="{{t.ui.download_pdf}}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>
-    {{t.ui.pdf}}
+    <span class="topbar-pdf-label">{{t.ui.pdf}}</span>
   </a>
   <span class="topbar-progress" aria-hidden="true"></span>
 </header>

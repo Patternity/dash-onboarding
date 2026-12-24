@@ -149,7 +149,7 @@ for (const lang of languages) {
   const depth = lang.path.split("/").filter(Boolean).length;
   const base = "../".repeat(depth);
   const outDir = out(lang.path);
-  const pdfName = `dash-onboarding-${lang.code}.pdf`;
+  const pdfName = `dashabc-${lang.code}.pdf`;
   const t = prepareStrings(lang.strings);
 
   const switcherItems = languages
