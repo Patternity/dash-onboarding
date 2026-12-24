@@ -23,7 +23,7 @@
 <link rel="icon" href="{{base}}assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="{{base}}assets/brand/dash-d-rounded-square.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{base}}assets/brand/apple-touch-icon.png">
-<link rel="preload" href="{{base}}assets/fonts/{{t.font_preload}}" as="font" type="font/woff2" crossorigin>
+{{font_preload}}
 <link rel="stylesheet" href="{{base}}assets/css/style.css?v={{asset_version.css}}">
 <style>
 {{lang_css}}
@@ -62,6 +62,7 @@
           {{t.ui.download_pdf}}
         </a>
       </div>
+      {{translation_notice}}
     </div>
     <div class="cover-layers" aria-hidden="true">
       <div class="cover-layer"><small>Layer 2</small><strong>Dash Platform</strong><span>{{t.cover.layer2}}</span></div>

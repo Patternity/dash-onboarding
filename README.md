@@ -11,6 +11,16 @@ practical start and a glossary.
 |----------|-----|-----|
 | English (default) | https://dashabc.page/ | [dashabc-en.pdf](https://dashabc.page/downloads/dashabc-en.pdf) |
 | Russian | https://dashabc.page/ru/ | [dashabc-ru.pdf](https://dashabc.page/downloads/dashabc-ru.pdf) |
+| Spanish (draft) | https://dashabc.page/es/ | [dashabc-es.pdf](https://dashabc.page/downloads/dashabc-es.pdf) |
+| Portuguese, Brazil (draft) | https://dashabc.page/pt-br/ | [dashabc-pt-BR.pdf](https://dashabc.page/downloads/dashabc-pt-BR.pdf) |
+| German (draft) | https://dashabc.page/de/ | [dashabc-de.pdf](https://dashabc.page/downloads/dashabc-de.pdf) |
+| French (draft) | https://dashabc.page/fr/ | [dashabc-fr.pdf](https://dashabc.page/downloads/dashabc-fr.pdf) |
+| Italian (draft) | https://dashabc.page/it/ | [dashabc-it.pdf](https://dashabc.page/downloads/dashabc-it.pdf) |
+| Ukrainian (draft) | https://dashabc.page/uk/ | [dashabc-uk.pdf](https://dashabc.page/downloads/dashabc-uk.pdf) |
+
+Draft translations were made with AI assistance and have not yet been
+reviewed by native speakers; their pages say so. Corrections are welcome as
+issues or pull requests.
 
 ## Credits
 
@@ -39,7 +49,8 @@ versions reflect the network state on that date.
 ## Repository layout
 
 ```
-src/languages.json          languages, URL paths, site and repository URLs, credits, analytics
+src/languages.json          languages, URL paths, draft status, site and repository URLs, credits, analytics
+src/translations.json       English section fingerprints each translation was last updated against
 src/layout.html             page template shared by all languages
 src/i18n/<code>.json        interface strings per language
 src/content/<code>.html     text of the guide per language
@@ -49,6 +60,8 @@ assets/fonts/               self-hosted fonts and their licenses
 assets/brand/               official Dash logo files and icons derived from them
 assets/js/microbots.js      micro-Dash visitors (MicroMascot integration)
 scripts/build.mjs           build script
+scripts/translations.mjs    translation status and marking a translation up to date
+scripts/sections.mjs        section fingerprints shared by both scripts
 package.json                pinned build dependency (MicroMascot)
 .github/workflows/pages.yml build on pull requests, publish from master
 LICENSE                     MIT license for the site code
@@ -115,6 +128,8 @@ reduced motion.
 
 See [TRANSLATING.md](TRANSLATING.md). A new language needs one interface
 strings file, one content file and an entry in `src/languages.json`.
+`npm run translations` lists every translation and the sections whose
+English original changed since it was last updated.
 
 ## Analytics
 

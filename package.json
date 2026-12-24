@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "build:html": "node scripts/build.mjs --html-only"
+    "build:html": "node scripts/build.mjs --html-only",
+    "translations": "node scripts/translations.mjs",
+    "translations:mark": "node scripts/translations.mjs mark"
   },
   "devDependencies": {
     "@patternity/micromascot": "0.2.0"

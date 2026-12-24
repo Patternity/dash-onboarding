@@ -1,0 +1,56 @@
+{
+  "name": "Español",
+  "locale": "es_LA",
+  "dir": "ltr",
+  "font_preload": "golos-text-latin.woff2",
+  "meta": {
+    "title": "DashABC: guía completa de Dash para principiantes",
+    "description": "DashABC explica Dash en lenguaje sencillo: qué es una blockchain, billeteras, InstantSend, masternodes, evonodes, Dash Platform, DashPay y primeros pasos. Edición del 23 de diciembre de 2026.",
+    "og_description": "Dash explicado en lenguaje sencillo: desde “qué es una blockchain” hasta tu primer pago, DashPay y Dash Platform."
+  },
+  "ui": {
+    "brand": "DashABC",
+    "skip": "Ir al contenido",
+    "menu": "Abrir el índice",
+    "contents": "Índice",
+    "language": "Idioma",
+    "pdf": "PDF",
+    "download_pdf": "Descargar PDF",
+    "start": "Empezar a leer"
+  },
+  "cover": {
+    "kicker": "dashabc.page / Teoría y práctica",
+    "title": "DashABC: guía completa para principiantes",
+    "lead": "Teoría y práctica del ecosistema Dash en lenguaje sencillo: desde “qué es una blockchain” hasta tu primer pago, DashPay y Dash Platform.",
+    "layer2": "Cuentas, nombres, datos de aplicaciones, tokens",
+    "layer1": "Pagos, InstantSend, ChainLocks, tesorería",
+    "bridge": "DASH ⇅ créditos",
+    "edition_html": "<b>Edición</b> del 23 de diciembre de 2026",
+    "parts_html": "<b>9 partes</b> y un anexo",
+    "audience_html": "<b>Para:</b> quienes empiezan con Dash"
+  },
+  "labels": {
+    "faq": "Pregunta frecuente: "
+  },
+  "print": {
+    "header_left": "DASHABC / TEORÍA Y PRÁCTICA",
+    "header_right": "DASHABC.PAGE",
+    "footer_left": "DashABC: guía completa para principiantes",
+    "page": "p. "
+  },
+  "footer": {
+    "sources_html": "<strong>Fuentes:</strong> documentación de Dash (Core, Platform, Governance, Mining, Evo Tool), repositorios de dashpay, estadísticas de pools y calculadoras de rentabilidad a diciembre de 2026. Las cifras (comisiones, recompensas, colaterales, precios) cambian con las versiones de la red.",
+    "disclaimer_html": "Esta guía tiene fines educativos y no es asesoramiento financiero. Edición del 23 de diciembre de 2026.",
+    "license_html": "Texto e ilustraciones: <a href=\"https://creativecommons.org/licenses/by/4.0/deed.es\">CC BY 4.0</a>, VittoriaRaww y LexxXell (Patternity). Puedes copiar, traducir y adaptar la guía, también con fines comerciales, siempre que cites a los autores y enlaces la licencia. Código del sitio: <a href=\"https://github.com/Patternity/dashabc/blob/master/LICENSE\">MIT</a>.",
+    "brand_html": "Guía educativa independiente, no es una publicación oficial de Dash. El logotipo de Dash proviene de los <a href=\"https://www.dash.org/brand-guidelines\">recursos oficiales de la marca Dash</a> y se usa bajo la licencia <a href=\"https://creativecommons.org/licenses/by/4.0/deed.es\">CC BY 4.0</a>; los pequeños personajes micro-Dash de la página se basan en él. Dash es una marca de su respectivo titular.",
+    "source_code": "Código fuente en GitHub"
+  },
+  "credits": {
+    "author_design": "Autora y diseño",
+    "review_site": "Revisión, consultoría y sitio web"
+  },
+  "translation": {
+    "draft_html": "<strong>Borrador de traducción.</strong> Esta versión se tradujo con ayuda de IA y todavía no la ha revisado un hablante nativo. Si encuentras un error, <a href=\"{issues_url}\">abre un issue en GitHub</a>. La referencia es la <a href=\"{reference_url}\">versión en inglés</a>.",
+    "outdated_html": "El original en inglés de esta sección cambió después de la traducción, así que este texto puede estar desactualizado. <a href=\"{section_url}\">Versión actual en inglés</a>."
+  }
+}

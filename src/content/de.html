@@ -1,0 +1,957 @@
+<!-- German content of the guide (AI-assisted draft). Structure and ids must match src/content/en.html. -->
+<!-- ============================ INTRO ============================ -->
+<section class="part" id="intro" data-toc="Einführung und Übersicht" data-num="0">
+  <div class="part-head">
+    <span class="kicker">Einführung</span>
+    <h2>So nutzen Sie diesen Leitfaden</h2>
+    <p class="part-lead">Drei Lesewege, das Inhaltsverzeichnis und eine Übersicht des Ökosystems auf einer Seite.</p>
+  </div>
+
+  <div class="routes">
+    <div class="route">
+      <span class="tag tag-all">Für alle</span>
+      <h4>Alltagsnutzer</h4>
+      <p>Wallet, Zahlungen, Sicherheit, DashPay. Aus Teil 6 brauchen Sie die Abschnitte über Identity, Credits und Namen: DashPay baut darauf auf.</p>
+      <div class="parts">Teile 1, 2, 6*, 7, 8</div>
+    </div>
+    <div class="route">
+      <span class="tag tag-deep">Vertiefung</span>
+      <h4>Das Produkt verstehen</h4>
+      <p>Wie Blöcke entstehen, wer wofür belohnt wird, wie Platform funktioniert.</p>
+      <div class="parts">Teile 3–6</div>
+    </div>
+    <div class="route">
+      <span class="tag tag-nodes">Für Nodes</span>
+      <h4>Node-Betreiber</h4>
+      <p>Einen Evonode betreiben. Für die alltägliche Nutzung von Dash nicht nötig.</p>
+      <div class="parts">Teile 4, 5 und der Anhang</div>
+    </div>
+  </div>
+
+  <p>Hervorgehobene Kästen <strong>Häufige Frage</strong> sammeln die Fragen, die an dieser Stelle meist aufkommen. Kästen <strong>Für Neugierige</strong> können Sie überspringen: Sie gehen tiefer, sind in der Praxis aber nicht nötig. Jeder neue Begriff wird dort erklärt, wo er zum ersten Mal vorkommt, und alle Begriffe stehen im <a href="#part-9">Glossar</a>. Abschnitte aus Teil 6 mit der Markierung <span class="tag tag-all" style="margin:0;top:0">für alle wichtig</span> gehören zum Weg für Alltagsnutzer.</p>
+
+  <ul class="contents">
+    <li><a href="#part-1"><span class="n">Teil 1</span><span class="ttl">Grundlagen<span class="sub">Blockchain, Coin, Wallet, Schlüssel, UTXO</span></span><span class="tag tag-all">Für alle</span></a></li>
+    <li><a href="#part-2"><span class="n">Teil 2</span><span class="ttl">Dash Core<span class="sub">Nodes, Transaktionen, InstantSend, ChainLocks, CoinJoin</span></span><span class="tag tag-all">Für alle</span></a></li>
+    <li><a href="#part-3"><span class="n">Teil 3</span><span class="ttl">Mining<span class="sub">Wie Blöcke entstehen und wie Miner verdienen</span></span><span class="tag tag-deep">Vertiefung</span></a></li>
+    <li><a href="#part-4"><span class="n">Teil 4</span><span class="ttl">Masternodes und Quoren<span class="sub">Die zweite Ebene des Netzwerks, Belohnungen und Schlüssel</span></span><span class="tag tag-deep">Vertiefung</span></a></li>
+    <li><a href="#part-5"><span class="n">Teil 5</span><span class="ttl">Evonodes, Validatoren und Platform-Gebühren<span class="sub">Der Node-Typ, der Dash Platform betreibt</span></span><span class="tag tag-deep">Vertiefung</span></a></li>
+    <li><a href="#part-6"><span class="n">Teil 6</span><span class="ttl">Dash Platform<span class="sub">Identity, Credits, Namen, Verträge, dApps, Token</span></span><span class="tag tag-all">Teilweise</span></a></li>
+    <li><a href="#part-7"><span class="n">Teil 7</span><span class="ttl">DashPay, Governance und Dash Evo Tool<span class="sub">Zahlen per Name, Finanzierungsentscheidungen, Praxis</span></span><span class="tag tag-all">Für alle</span></a></li>
+    <li><a href="#part-8"><span class="n">Teil 8</span><span class="ttl">Praxis<span class="sub">Schritt für Schritt mit Dash starten</span></span><span class="tag tag-all">Für alle</span></a></li>
+    <li><a href="#part-9"><span class="n">Teil 9</span><span class="ttl">Glossar<span class="sub">Alle Begriffe in alphabetischer Reihenfolge</span></span></a></li>
+    <li><a href="#appendix"><span class="n">Anh.</span><span class="ttl">Evonode einrichten<span class="sub">Nur für Node-Betreiber</span></span><span class="tag tag-nodes">Für Nodes</span></a></li>
+  </ul>
+
+  <h3 data-toc="Übersicht des Ökosystems">Das Ökosystem in einem Absatz</h3>
+  <p>Dash ist digitales Geld, das in einem Netzwerk aus Tausenden unabhängigen Computern läuft. <dfn>Dash Core</dfn> (die erste Ebene, Layer 1) kümmert sich um das Geld: Zahlungen, sofortige Bestätigung und den Schutz der Transaktionshistorie. <dfn>Dash Platform</dfn> (die zweite Ebene, Layer 2) kümmert sich um Konten, Namen, Anwendungsdaten und Token. Betrieben wird das Netzwerk von <dfn>Minern</dfn>, die Blöcke erzeugen, und von <dfn>Masternodes</dfn>: Servern, deren Betreiber eine Sicherheitsleistung (Collateral) hinterlegt haben. Masternodes erbringen Netzwerkdienste wie InstantSend (Zahlungsbestätigung in wenigen Sekunden) und stimmen über das Budget ab. Eine besondere Art von Masternode, der <dfn>Evonode</dfn>, betreibt zusätzlich Platform.</p>
+
+  <figure>
+    <div class="layers">
+      <div class="layer l2">
+        <div class="layer-head"><small>Layer 2</small><strong>Dash Platform</strong></div>
+        <ul class="chips"><li>Konten (Identity)</li><li>Namen</li><li>Anwendungsdaten</li><li>Token</li><li>DashPay</li></ul>
+        <div class="layer-foot"><span>Betrieben von: <b>Evonodes</b></span><span>Bezahlt in: <b>Credits</b></span></div>
+      </div>
+      <div class="layer-bridge">
+        <span><span class="arrow">↑</span> DASH wird in Credits umgewandelt</span>
+        <span><span class="arrow">↓</span> Credits werden in DASH zurückgetauscht</span>
+      </div>
+      <div class="layer l1">
+        <div class="layer-head"><small>Layer 1</small><strong>Dash Core</strong></div>
+        <ul class="chips"><li>Zahlungen</li><li>InstantSend</li><li>ChainLocks</li><li>CoinJoin</li><li>Treasury</li></ul>
+        <div class="layer-foot"><span>Betrieben von: <b>Minern und Masternodes</b></span><span>Bezahlt in: <b>DASH</b></span></div>
+      </div>
+    </div>
+    <figcaption><b>Übersicht.</b> Die zwei Ebenen von Dash. Core kümmert sich um Geld, Platform um Konten und Daten. Die Teile 2 und 6 beschreiben jede Ebene im Detail.</figcaption>
+  </figure>
+
+  <h3>Was ein Node, ein Masternode und ein Evonode voraussetzen</h3>
+  <figure>
+    <div class="node-cards">
+      <div class="node-card">
+        <h4>Node</h4>
+        <p><span class="k">Was es ist</span>Jeder Computer mit einer Kopie der Blockchain.</p>
+        <p><span class="k">Was er braucht</span>Einen Computer, eine Internetverbindung und Speicherplatz.</p>
+        <p><span class="k">Belohnung</span>Keine.</p>
+        <span class="stake">Collateral: keines</span>
+      </div>
+      <div class="node-card mn">
+        <h4>Masternode</h4>
+        <p><span class="k">Was es ist</span>Ein leistungsstarker Server mit fester Internetadresse (öffentliche IP), der Netzwerkdienste erbringt.</p>
+        <p><span class="k">Was er braucht</span>Einen Server und ein Collateral.</p>
+        <p><span class="k">Belohnung</span>Einen Anteil an der Blockbelohnung von Core.</p>
+        <span class="stake">Collateral: 1000 DASH</span>
+      </div>
+      <div class="node-card evo">
+        <h4>Evonode</h4>
+        <p><span class="k">Was es ist</span>Eine eigene Art von Masternode, die zusätzlich Platform betreibt.</p>
+        <p><span class="k">Was er braucht</span>Einen leistungsstärkeren Server und ein Collateral.</p>
+        <p><span class="k">Belohnung</span>Einen Anteil an den Core-Belohnungen plus Platform-Gebühren.</p>
+        <span class="stake">Collateral: 4000 DASH</span>
+      </div>
+    </div>
+    <figcaption><b>Abb. 1.</b> Drei getrennte Möglichkeiten. Ein Evonode braucht nicht 1000 + 4000 DASH, sondern ein einziges Collateral von genau 4000 DASH. Das <dfn>Collateral</dfn> sind eigene Coins des Betreibers: Sie bleiben auf seiner Adresse, dürfen aber nicht bewegt werden, solange der Node läuft.</figcaption>
+  </figure>
+
+  <aside class="callout faq">
+    <p class="callout-title">Wie unterscheidet sich Dash von Bitcoin?</p>
+    <p>Dash wurde als Zahlungswährung entworfen. Das Netzwerk hat zwei Ebenen (Miner und Masternodes), InstantSend funktioniert automatisch, und CoinJoin (das Mischen von Coins für mehr Privatsphäre) ist optional. Über Geld hinaus bietet Dash mit Platform Namen, Daten und Token. Bitcoin gilt eher als Wertspeicher und Mittel für große Überweisungen.</p>
+  </aside>
+</section>
+
+<!-- ============================ PART 1 ============================ -->
+<section class="part" id="part-1" data-toc="Grundlagen" data-num="1">
+  <div class="part-head">
+    <span class="part-num">01</span>
+    <span class="kicker">Teil 1 / Grundlagen</span>
+    <h2>Blockchain und Krypto von Grund auf</h2>
+    <p class="part-lead">Alles, was Sie vor der ersten Zahlung wissen sollten.</p>
+  </div>
+
+  <h3>Was eine Blockchain ist</h3>
+  <p>Bei einer normalen Bank liegen die Informationen über Ihr Geld auf dem Server der Bank, und Sie vertrauen darauf, dass die Bank die Einträge korrekt führt. In einer Blockchain führt nicht ein einzelnes Unternehmen die Einträge, sondern ein Netzwerk unabhängiger Computer, die gemeinsamen Regeln folgen. Jeder Computer speichert eine Kopie eines gemeinsamen Kassenbuchs. Die Seiten dieses Buchs heißen <dfn>Blöcke</dfn>, und das Buch selbst ist die <dfn>Blockchain</dfn>: eine Kette von Blöcken. Jeder neue Block ist mit dem vorherigen durch Kryptografie verknüpft – mathematische Verfahren zum Schutz von Daten –, sodass ein alter Eintrag nicht unbemerkt geändert werden kann.</p>
+
+  <h3>Was eine Kryptowährung und DASH sind</h3>
+  <p>Eine <dfn>Kryptowährung</dfn> ist digitales Geld, das in einem solchen Netzwerk existiert. <dfn>DASH</dfn> ist der Name des Coins im Dash-Netzwerk. Der Coin ist teilbar: Die kleinste Einheit ist der <dfn>Duff</dfn>, ein Hundertmillionstel DASH (1&nbsp;DASH = 100.000.000&nbsp;Duffs). Das funktioniert wie Euro und Cent, nur viel feiner.</p>
+
+  <h3>Was eine Wallet ist</h3>
+  <p>Das Wichtigste vorweg: <strong>Eine Wallet speichert kein Geld</strong>. Ihre Coins sind in der Blockchain verzeichnet. Die Wallet speichert <dfn>Schlüssel</dfn> – geheime Daten, mit denen Sie die Coins kontrollieren (siehe unten). Deshalb ist das Anlegen einer Wallet kostenlos: Sie erhalten einfach einen Satz Schlüssel. Bezahlen müssen Sie nur Netzwerkgebühren für Transaktionen.</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>Wallet-Typ</th><th>Was es ist</th><th>Geeignet für</th></tr></thead>
+    <tbody>
+      <tr><th>Mobil (Dash Wallet)</th><td>Eine App auf dem Smartphone; die Schlüssel bleiben auf dem Gerät</td><td>Alltägliche Zahlungen</td></tr>
+      <tr><th>Desktop</th><td>Ein Programm auf dem Computer. Dash Core ist ein Full Node: Er speichert die ganze Blockchain und prüft alles selbst. Leichte Wallets (Dash Electrum, Dash Desktop Wallet) laden nicht die ganze Blockchain herunter</td><td>Arbeit am Computer; der Full Node ist für Fortgeschrittene</td></tr>
+      <tr><th>Browser-Erweiterung</th><td>Eine Wallet im Browser für Websites und dezentrale Anwendungen (dApps, siehe Teil 6), etwa Dash Extension</td><td>Arbeit mit Web-Anwendungen</td></tr>
+      <tr><th>Hardware</th><td>Ein separates Gerät; die Schlüssel verlassen es nie</td><td>Große Beträge und langfristige Aufbewahrung</td></tr>
+      <tr><th>Börsenkonto</th><td>Das Geld verwahrt die Börse, nicht Sie</td><td>Kaufen und Verkaufen, nicht Aufbewahren</td></tr>
+    </tbody>
+  </table></div>
+  <p>Die Funktionen unterscheiden sich von Wallet zu Wallet. Nicht jede Wallet kann zum Beispiel Coins für mehr Privatsphäre mischen (CoinJoin), DASH über Partner kaufen oder mit Platform arbeiten. Das ist normal: Verschiedene Wallets erfüllen verschiedene Zwecke. Konkrete Wallets und ihre Funktionen finden Sie in <a href="#wallets">Teil 8</a>.</p>
+
+  <h3 data-toc="Seed-Phrase, Schlüssel, Adresse">Die vier Schlüsselbegriffe: Seed-Phrase, Schlüssel, Adresse</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Begriff</th><th>Einfach erklärt</th><th>Darf man ihn teilen?</th></tr></thead>
+    <tbody>
+      <tr><th>Seed-Phrase</th><td>12 oder 24 Wörter, aus denen alle Schlüssel erzeugt werden. Das wichtigste Geheimnis und die Sicherung der Wallet</td><td class="no">Niemals</td></tr>
+      <tr><th>Privater Schlüssel</th><td>Eine geheime Zahl, mit der die Wallet Transaktionen signiert. Wie ein persönliches Siegel</td><td class="no">Niemals</td></tr>
+      <tr><th>Öffentlicher Schlüssel</th><td>Wird aus dem privaten Schlüssel abgeleitet. Dient zum Prüfen einer Signatur. Der private Schlüssel lässt sich daraus nicht zurückgewinnen</td><td class="yes">Ja</td></tr>
+      <tr><th>Adresse</th><td>Zahlungsdaten zum Empfangen von Geld, wie eine Kontonummer. Wird aus dem öffentlichen Schlüssel abgeleitet. Eine normale Dash-Adresse beginnt mit dem Buchstaben <code>X</code> (manchmal <code>7</code>), im Testnetz mit <code>y</code></td><td class="yes">Ja</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="specimens">
+    <p class="specimens-title">So sieht es aus</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Seed-Phrase</span><span class="badge never">niemals teilen</span></div>
+      <code class="specimen-value seed"><span><i>1</i>rail</span><span><i>2</i>guide</span><span><i>3</i>purity</span><span><i>4</i><b class="mask">•••••</b></span><span><i>5</i><b class="mask">•••••</b></span><span><i>6</i><b class="mask">•••••</b></span><span><i>7</i><b class="mask">•••••</b></span><span><i>8</i><b class="mask">•••••</b></span><span><i>9</i><b class="mask">•••••</b></span><span><i>10</i><b class="mask">•••••</b></span><span><i>11</i><b class="mask">•••••</b></span><span><i>12</i><b class="mask">•••••</b></span></code>
+      <div class="specimen-note">12 oder 24 gewöhnliche englische Wörter. Hier sind nur drei sichtbar; der Rest ist verborgen, wie es sich für ein Geheimnis gehört.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Privater Schlüssel</span><span class="badge never">niemals teilen</span></div>
+      <code class="specimen-value"><span class="hl">X</span>GRi<span class="mask">••••••••••••••••••••••••••••••••••••••••••••••••</span></code>
+      <div class="specimen-note">52 Zeichen, beginnt wie eine Adresse mit X, ist aber anderthalbmal so lang. Wallets zeigen ihn normalerweise gar nicht an.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Öffentlicher Schlüssel</span><span class="badge ok">darf geteilt werden</span></div>
+      <code class="specimen-value"><span class="hl">03</span>16359bf7ce179cc6af1cbd28239ebe1cc67e0be4aa120cc4e3f22cdcf8ebd769</code>
+      <div class="specimen-note">66 Zeichen: Ziffern und die Buchstaben a–f, beginnt mit 02 oder 03.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Adresse</span><span class="badge ok">darf geteilt werden</span></div>
+      <code class="specimen-value"><span class="hl">X</span>hirGtkHH2LiAnsN5zaskYmCFEEx62kA8S</code>
+      <div class="specimen-note">34 Zeichen, beginnt mit X (manchmal 7). Im Testnetz beginnt sie mit y: <code>yTMTHqpiiZznWXnuequGnaBYXWjKbZWkqS</code>. Adressen enthalten nie die Ziffer 0 oder die leicht verwechselbaren Buchstaben O, I und kleines l.</div>
+    </div>
+    <p class="specimens-foot">Alle Zeichenfolgen hier sind Beispiele. Die Adressen sind absichtlich beschädigt: Eine Wallet lehnt sie ab, sodass kein Geld versehentlich dorthin geschickt werden kann. Geheime Zeichenfolgen sind verborgen.</p>
+  </div>
+
+  <p><strong>Was, wenn das Smartphone verloren geht?</strong> Wenn Sie Ihre Seed-Phrase noch haben, installieren Sie eine kompatible Wallet auf einem neuen Gerät und stellen sie mit der Seed-Phrase wieder her. Wenn Sie beim Anlegen der Wallet eine <dfn>Passphrase</dfn> festgelegt haben – ein optionales zusätzliches Wort oder eine Phrase zur Seed-Phrase –, brauchen Sie auch diese: Mit einer anderen Passphrase öffnen dieselben Wörter eine völlig andere, leere Wallet. Ihre Schlüssel und Adressen werden wiederhergestellt, und Sie haben wieder Zugriff auf das Guthaben. Wenn Sie die zur Wiederherstellung nötigen Daten verlieren und keine anderen Sicherungen oder privaten Schlüssel haben, ist der Zugriff auf das Guthaben verloren. Ein Support kann ihn nicht wiederherstellen.</p>
+  <p>Dieses Schema heißt <dfn>HD-Wallet</dfn> (hierarchisch-deterministisch): Aus einer einzigen Seed-Phrase wird nach festen Regeln ein ganzer Baum von Schlüsseln erzeugt.</p>
+
+  <aside class="callout faq">
+    <p class="callout-title">Was passiert, wenn ich die Wallet-App lösche?</p>
+    <p>Wenn die Seed-Phrase gesichert ist, geht nichts verloren: Das Geld und Ihre <dfn>Identity</dfn> (Ihr Konto auf Dash Platform, siehe Teil 6) liegen in der Blockchain, und die App ist nur ein Werkzeug für den Zugriff. Ohne die Seed-Phrase ist der Zugriff verloren.</p>
+  </aside>
+
+  <aside class="callout danger">
+    <p class="callout-title">Die goldene Regel</p>
+    <p>Niemand – kein Support, kein „Admin“, kein Chatbot, keine Website – sollte jemals nach Ihrer Seed-Phrase oder Ihrem privaten Schlüssel fragen. Wer sie bekommt, hat die volle Kontrolle über das Geld. Bewahren Sie die Phrase auf Papier an einem sicheren Ort auf, nicht in Fotos, Notizen oder der Cloud.</p>
+  </aside>
+
+  <details class="deep">
+    <summary>Ableitung: Wie aus einer Phrase viele Schlüssel werden <small>Für Neugierige</small></summary>
+    <div class="deep-body">
+      <p><dfn>Ableitung</dfn> (Derivation) bedeutet, aus einer Seed-Phrase viele verschiedene Schlüssel zu erzeugen. Stellen Sie sich die Seed-Phrase als Wurzel eines Baums vor, jeder Schlüssel sitzt auf einem eigenen Zweig. Ein <dfn>Ableitungspfad</dfn>, ähnlich einem Dateipfad in Computerordnern, zeigt auf einen bestimmten Schlüssel. Dieselbe Phrase und derselbe Pfad ergeben immer denselben Schlüssel, daher genügt die Phrase allein zur Wiederherstellung.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Ableitungspfad</th><th>Zweck</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">m/44'/5'/0'/0/0</td><td>Erster Zahlungsschlüssel (DASH-Adresse)</td></tr>
+          <tr><td class="mono">m/44'/5'/0'/0/1</td><td>Zweiter Zahlungsschlüssel</td></tr>
+          <tr><td class="mono">m/9'/5'/5'/0'/0'/0'/0'</td><td>Identity Nr. 0, Schlüssel Nr. 0</td></tr>
+          <tr><td class="mono">m/9'/5'/5'/0'/0'/0'/1'</td><td>Identity Nr. 0, Schlüssel Nr. 1</td></tr>
+          <tr><td class="mono">m/9'/5'/5'/0'/0'/1'/0'</td><td>Identity Nr. 1, Schlüssel Nr. 0</td></tr>
+          <tr><td class="mono">m/9'/5'/3'/1'/0</td><td>Abstimmungsschlüssel des Masternodes (nur Node-Betreiber brauchen ihn)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Die Zahl 5 im Pfad steht für den Coin Dash. Der Apostroph kennzeichnet eine <dfn>gehärtete Ableitung</dfn> (hardened), die die Schlüsselkette gegen bestimmte Arten von Lecks schützt.</p>
+    </div>
+  </details>
+
+  <h3>UTXO: Woraus ein Guthaben wirklich besteht</h3>
+  <p>Ein <dfn>UTXO</dfn> (unspent transaction output, nicht ausgegebener Transaktionsausgang) ist ein einzelner „Geldschein“ in der Blockchain. Ein Guthaben in der Blockchain von Dash Core ist keine einzelne Zahl auf einem Konto, sondern die Summe aller nicht ausgegebenen Ausgänge, die zu Ihren Schlüsseln gehören.</p>
+  <p><strong>Vergleich: Bargeld.</strong> In Ihrem Portemonnaie stecken ein 50er und ein 20er. Sie kaufen etwas für 60: Sie geben den 50er und den 20er, und der Verkäufer gibt Ihnen 10 zurück. Dash funktioniert genauso: Eine Transaktion nimmt einen oder mehrere UTXOs als <dfn>Eingänge</dfn>, gibt sie vollständig aus und erzeugt neue UTXOs als <dfn>Ausgänge</dfn>: einen für den Empfänger und einen als Wechselgeld für Sie. Ausgegebene „Scheine“ verschwinden, neue entstehen.</p>
+
+  <figure>
+    <div class="utxo">
+      <div class="utxo-col">
+        <small>Vorher: Ihre UTXOs</small>
+        <div class="coins"><span class="coin spent">50<em>DASH</em></span><span class="coin spent">20<em>DASH</em></span></div>
+      </div>
+      <div class="utxo-arrow">→<small>Zahlung 60</small></div>
+      <div class="utxo-col">
+        <small>Nachher: neue UTXOs</small>
+        <div class="coins"><span class="coin to">60<em>an den Empfänger</em></span><span class="coin change">≈10<em>Wechselgeld für Sie</em></span><span class="coin fee">wenig<em>Netzwerkgebühr</em></span></div>
+      </div>
+    </div>
+    <figcaption><b>Abb. 2.</b> Beide „Scheine“ (70 DASH) werden vollständig ausgegeben. Der Empfänger erhält 60, und Sie bekommen knapp 10 als Wechselgeld zurück, abzüglich einer kleinen Netzwerkgebühr.</figcaption>
+  </figure>
+
+  <ul>
+    <li>Die Gebühr hängt von der Größe der Transaktion in Bytes ab, also von der Zahl der Eingänge, nicht vom Betrag.</li>
+    <li>Die Wallet wählt die Eingänge für Sie aus; darum müssen Sie sich nicht kümmern.</li>
+    <li>Auch das Collateral eines Masternodes ist ein einzelner UTXO mit exakter Größe (1000 oder 4000 DASH).</li>
+    <li>Auf Dash Platform funktionieren Guthaben anders: Ein Guthaben ist eine einfache Zahl von <dfn>Credits</dfn> (den Zahlungseinheiten von Platform, siehe Teil 6) auf einer Identity, wie ein Kontostand. Das UTXO-Konzept gilt also für Core.</li>
+  </ul>
+
+  <h3>Transaktionen, Bestätigungen und Gebühren</h3>
+  <p>Eine <dfn>Transaktion</dfn> ist eine Nachricht an das Netzwerk – „diese Coins gehen an diese Adresse“ –, signiert mit Ihrem privaten Schlüssel. Das Netzwerk prüft die Signatur und dass die Coins noch nicht ausgegeben wurden. Eine <dfn>Bestätigung</dfn> ist die Aufnahme der Transaktion in einen Block; jeder weitere Block fügt eine Bestätigung hinzu und macht eine Umkehr praktisch unmöglich. Die Verarbeitung kostet eine kleine <dfn>Gebühr</dfn>, die die Wallet vor der Bestätigung anzeigt. Bei einer normalen Überweisung ist sie winzig: meist weniger als 0,00001&nbsp;DASH, ein Bruchteil eines Cents.</p>
+  <p>Jede Transaktion hat eine Kennung, die <dfn>TXID</dfn>: 64 Zeichen aus Ziffern und den Buchstaben a–f. Damit finden Sie die Transaktion in einem <dfn>Block-Explorer</dfn>, einer Website, die den Inhalt der Blockchain zeigt: Bestätigungen, Beträge, Adressen. Viele Wallets öffnen den Explorer direkt aus dem Zahlungsverlauf.</p>
+  <div class="specimens">
+    <p class="specimens-title">So sieht es aus</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">TXID</span><span class="badge ok">darf geteilt werden</span></div>
+      <code class="specimen-value">e8305b15d7d08d59144114aa7cc3c34e3a7ff739eba9b31f494902ec5bb7335e</code>
+      <div class="specimen-note">Eine echte Transaktion aus Block Nr. 2.593.702. Es ist die erste Transaktion des Blocks, die die Belohnung an den Miner und einen Masternode auszahlt.</div>
+    </div>
+  </div>
+
+  <aside class="callout faq">
+    <p class="callout-title">Was, wenn ich Geld an die falsche Adresse schicke?</p>
+    <p>Eine Transaktion lässt sich nicht rückgängig machen: In der Blockchain gibt es keinen Kundendienst, der das Geld zurückholen könnte. Prüfen Sie die Adresse vor dem Senden und schicken Sie beim ersten Mal einen kleinen Betrag. Eine Dash-Adresse beginnt mit <code>X</code> oder <code>7</code>: Beginnt sie anders, vergewissern Sie sich, dass es eine Dash-Adresse ist und keine einer anderen Kryptowährung.</p>
+  </aside>
+</section>
+
+<!-- ============================ PART 2 ============================ -->
+<section class="part" id="part-2" data-toc="Dash Core" data-num="2">
+  <div class="part-head">
+    <span class="part-num">02</span>
+    <span class="kicker">Teil 2 / Dash Core</span>
+    <h2>Dash Core: das Geld und sein Schutz</h2>
+    <p class="part-lead">Die erste Ebene des Netzwerks: wie eine Zahlung abläuft und wer sie prüft.</p>
+  </div>
+
+  <h3>Was ein Node ist</h3>
+  <p>Ein <dfn>Node</dfn> (Knoten) ist jeder Computer, der mit dem Dash-Netzwerk verbunden ist, Daten speichert und die Regeln durchsetzt. Ein <dfn>Full Node</dfn> speichert die gesamte Blockkette und prüft jede Transaktion selbst, ohne jemandem zu vertrauen. Eine <dfn>Light Wallet</dfn> (zum Beispiel auf dem Smartphone) verbindet sich meist mit den Nodes anderer und fragt dort Informationen ab, aber Signatur und Schlüssel bleiben bei Ihnen.</p>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>Typ</th><th>Collateral</th><th>Was er tut</th><th>Belohnung</th></tr></thead>
+    <tbody>
+      <tr><th>Full Node</th><td>Keines</td><td>Speichert und prüft die Blockchain, leitet Daten weiter</td><td>Keine</td></tr>
+      <tr><th>Miner</th><td>Keines (braucht Hardware)</td><td>Erzeugt Blöcke durch Lösen einer Rechenaufgabe</td><td>Teil der Blockbelohnung</td></tr>
+      <tr><th>Masternode</th><td>1000 DASH</td><td>Full Node + Dienste: InstantSend, ChainLocks, CoinJoin (siehe unten), Abstimmungen</td><td>Teil der Blockbelohnung</td></tr>
+      <tr><th>Evonode</th><td>4000 DASH</td><td>Masternode höherer Stufe + betreibt Dash Platform</td><td>Core-Belohnung und Platform-Gebühren</td></tr>
+    </tbody>
+  </table></div>
+
+  <aside class="callout">
+    <p class="callout-title">Wie Nodes, Masternodes und Evonodes zusammenhängen</p>
+    <p>Ein Evonode ist eine besondere Art von Masternode, und ein Masternode ist eine besondere Art von Node. Aber nicht jeder Node ist ein Masternode: Ein Node braucht kein Collateral, ein Masternode braucht 1000 DASH und ein Evonode 4000 DASH.</p>
+  </aside>
+
+  <h3>Wie eine Zahlung abläuft</h3>
+  <ol class="timeline">
+    <li><span class="t">0 s</span><div class="d"><strong>Signieren</strong>Sie geben Adresse und Betrag ein. Die Wallet wählt UTXOs aus, berechnet die Gebühr und signiert die Transaktion mit Ihrem privaten Schlüssel.</div></li>
+    <li><span class="t">&lt; 1 s</span><div class="d"><strong>Verbreiten</strong>Die Transaktion geht ins Netzwerk und verbreitet sich über die Nodes.</div></li>
+    <li><span class="t hot">≈ 2 s</span><div class="d"><strong>InstantSend</strong>Ein <dfn>Quorum</dfn> – eine Gruppe von Masternodes, die das Netzwerk per Algorithmus für gemeinsame Prüfungen auswählt (siehe Teil 4) – prüft, dass die Eingänge nicht ausgegeben sind, und setzt eine InstantSend-Sperre. Ab diesem Moment ist die Zahlung verlässlich.</div></li>
+    <li><span class="t">≈ 2,5 min</span><div class="d"><strong>Block</strong>Ein Miner nimmt die Transaktion in einen Block auf. Etwa alle 2,5 Minuten entsteht ein Block.</div></li>
+    <li><span class="t lock">nach dem Block</span><div class="d"><strong>ChainLock</strong>Das Quorum signiert den Block. Das ist ein ChainLock: Die Historie ist festgeschrieben.</div></li>
+  </ol>
+  <p>Eine Internetverbindung ist nötig: Ohne Verbindung zum Netzwerk kann eine Wallet weder eine Transaktion senden noch eine eingehende sehen.</p>
+
+  <h3>InstantSend</h3>
+  <p><dfn>InstantSend</dfn> ist der Dienst für sofortige Bestätigung. Ein Quorum aus Masternodes prüft, dass die Coins nicht ausgegeben sind, und sperrt die Eingänge der Transaktion. Danach lassen sich dieselben Coins nicht noch einmal ausgeben, sodass der Empfänger die Zahlung fast sofort, nach etwa 2 Sekunden, als verlässlich betrachten kann. Der Block mit der Transaktion folgt später.</p>
+  <p>Seit Dash Core 0.14 funktioniert InstantSend automatisch für fast jede Transaktion. Deshalb haben moderne Wallets keine eigene Option oder Checkbox für InstantSend, und es ist keine Zusatzgebühr nötig. Wenn Sie eine alte Anleitung mit Checkbox und Sondergebühr sehen, bezieht sie sich auf eine veraltete Version.</p>
+
+  <aside class="callout faq">
+    <p class="callout-title">Wenn InstantSend so schnell ist, warum kann eine normale Transaktion Minuten warten?</p>
+    <p>Das sind zwei verschiedene Zeitpunkte. Die Bestätigung in einem Block wartet, bis ein Miner den Block erzeugt (im Schnitt 2,5 Minuten). Die Verlässlichkeit der Zahlung ist nach etwa 2 Sekunden da, sobald das Quorum die InstantSend-Sperre gesetzt hat. InstantSend ist also nicht veraltet, sondern einfach automatisch geworden: In puncto Verlässlichkeit ist die Zahlung praktisch sofort da und landet später in einem Block. Manche Wallets zeigen „ausstehend“ bis zum Block an, auch wenn die Sperre schon gesetzt ist. Das ist eine Eigenheit der Oberfläche, nicht des Netzwerks.</p>
+  </aside>
+
+  <h3>ChainLocks</h3>
+  <p>Ein <dfn>ChainLock</dfn> schützt die gesamte Blockkette. Ein Quorum aus Masternodes signiert den ersten Block, den es auf der aktuellen Höhe sieht, und die Nodes akzeptieren keine konkurrierenden Blöcke mehr. Das macht einen <dfn>51-%-Angriff</dfn> unmöglich: einen Angriff, bei dem Miner mit viel Rechenleistung versuchen, die jüngste Historie umzuschreiben. Nötig ist die Signatur von mindestens 240 der 400 Mitglieder des Quorums.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>InstantSend</th><th>ChainLock</th></tr></thead>
+    <tbody>
+      <tr><th>Was es schützt</th><td>Eine bestimmte Transaktion</td><td>Den ganzen Block</td></tr>
+      <tr><th>Wogegen</th><td>Doppelausgabe</td><td>Umschreiben der Kette</td></tr>
+      <tr><th>Wann</th><td>Innerhalb von Sekunden</td><td>Nachdem der Block erschienen ist</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>CoinJoin</h3>
+  <p>Standardmäßig ist die Dash-Blockchain transparent: Jeder kann Adressen und Beträge sehen. <dfn>CoinJoin</dfn> ist eine optionale Mischfunktion. Coins vieler Nutzer werden in einer gemeinsamen Transaktion zusammengeführt, was es einem Außenstehenden erschwert, Sender und Empfänger zu verknüpfen.</p>
+  <ul>
+    <li>Die Wallet teilt die Coins in standardisierte <dfn>Stückelungen</dfn> auf, wie Geldscheine mit festem Wert, und mischt sie über mehrere Runden. Standardmäßig werden vier Runden empfohlen; erlaubt sind 2 bis 16.</li>
+    <li>Ein Masternode koordiniert das Mischen, kann die Coins aber nicht stehlen.</li>
+    <li>CoinJoin läuft nicht von selbst im Hintergrund: Sie müssen es in einer Wallet einschalten, die es unterstützt. Das Mischen dauert und wird im Voraus erledigt, vor einer Zahlung.</li>
+    <li>Eine Zahlung aus gemischten Mitteln wird auf eine ganze Stückelung aufgerundet (laut Dokumentation um bis zu 0,001 DASH).</li>
+    <li>Nicht jede Wallet hat CoinJoin. Fehlt die Funktion in Ihrer Wallet oder Erweiterung, laufen Überweisungen als normale Transaktionen.</li>
+  </ul>
+
+  <aside class="callout faq">
+    <p class="callout-title">Ist Dash also anonym?</p>
+    <p>Nein. Standardmäßig ist Dash nicht anonym, die Blockchain ist transparent. CoinJoin und der <dfn>Shielded Pool</dfn> auf Platform (ein privater Pool, der Beträge und Beteiligte von Überweisungen verbirgt; siehe Teil 6) erhöhen die Privatsphäre, sind aber optional und garantieren keine vollständige Anonymität.</p>
+  </aside>
+
+  <h3>Blockbelohnung und Treasury</h3>
+  <p>Mit jedem Block gibt das Netzwerk neue Coins aus: die <dfn>Blockbelohnung</dfn>. Sie wird aufgeteilt: etwa 20&nbsp;% gehen an die Miner, 20&nbsp;% an das Entwicklungsbudget (die <dfn>Treasury</dfn>, aus der das Netzwerk per Abstimmung Projekte finanziert; siehe Teil 7) und 60&nbsp;% an die Masternodes. Die Belohnung selbst sinkt schrittweise, um etwa 7,14&nbsp;% alle 210.240 Blöcke (rund 383 Tage). Etwa alle 2,5 Minuten entsteht ein Block. Ältere Materialien nennen einen Treasury-Anteil von 10&nbsp;%, die aktuelle Dokumentation spricht von 20&nbsp;%.</p>
+
+  <figure id="fig-reward">
+    <div class="seg-bar" role="img" aria-label="Blockbelohnung, Dezember 2026: Miner 20 % (etwa 0,41 DASH), Treasury 20 % (etwa 0,41 DASH), Masternodes 60 % (etwa 1,23 DASH)">
+      <div class="seg s1" style="flex: 20" title="Miner: 20 %, ≈ 0,41 DASH">20&nbsp;%</div>
+      <div class="seg s2" style="flex: 20" title="Treasury: 20 %, ≈ 0,41 DASH">20&nbsp;%</div>
+      <div class="seg s3" style="flex: 60" title="Masternodes: 60 %, ≈ 1,23 DASH">60&nbsp;%</div>
+    </div>
+    <ul class="legend">
+      <li><i style="background: var(--series-1)"></i>Miner <span class="v">≈ 0,41 DASH</span></li>
+      <li><i style="background: var(--series-2)"></i>Treasury <span class="v">≈ 0,41 DASH</span></li>
+      <li><i style="background: var(--series-3)"></i>Masternodes <span class="v">≈ 1,23 DASH</span></li>
+    </ul>
+    <figcaption><b>Abb. 3.</b> So wird die Blockbelohnung aufgeteilt. Beträge für Dezember 2026, als die volle Belohnung etwa 2,05 DASH pro Block beträgt.</figcaption>
+  </figure>
+</section>
+
+<!-- ============================ PART 3 ============================ -->
+<section class="part" id="part-3" data-toc="Mining" data-num="3">
+  <div class="part-head">
+    <span class="part-num">03</span>
+    <span class="kicker">Teil 3 / Mining</span>
+    <h2>Dash minen</h2>
+    <p class="part-lead">Wie Blöcke entstehen und wie Miner verdienen.</p>
+  </div>
+
+  <h3>Wozu Mining nötig ist</h3>
+  <p>Jemand muss Überweisungen in Blöcken sammeln und das Netzwerk vor Betrug schützen. Bei Dash übernehmen das die Miner. <dfn>Mining</dfn> ist bezahlte Arbeit: Computer lösen eine Rechenaufgabe (<dfn>Proof of Work</dfn>, Arbeitsnachweis), und wer sie zuerst löst, fügt den Block hinzu und erhält die Belohnung in neu ausgegebenen Coins. Die Aufgabe ist schwer zu lösen, aber leicht zu prüfen, sodass alle anderen sofort sehen, dass die Arbeit ehrlich erledigt wurde.</p>
+
+  <h3>Hash, Hashrate und Schwierigkeit</h3>
+  <ul>
+    <li>Ein <dfn>Hash</dfn> ist ein „digitaler Fingerabdruck“ von Daten. Ändert man einen einzigen Buchstaben, ändert sich der Fingerabdruck vollständig, und aus dem Fingerabdruck lassen sich die Daten nicht zurückgewinnen.</li>
+    <li>Ein Miner probiert Zufallszahlen aus und berechnet den Hash, bis er das geforderte Ergebnis erhält. Die Zahl lässt sich nicht vorhersagen, es ist also Ausprobieren.</li>
+    <li>Die <dfn>Hashrate</dfn> ist die Geschwindigkeit dieser Suche: wie viele Hashes ein Miner pro Sekunde berechnet. 1&nbsp;GH/s sind eine Milliarde, 1&nbsp;TH/s eine Billion und 1&nbsp;PH/s eine Billiarde Hashes pro Sekunde.</li>
+    <li>Die <dfn>Schwierigkeit</dfn> gibt an, wie streng die Bedingung ist. Kommen mehr Miner hinzu, erhöht das Netzwerk die Schwierigkeit automatisch, und die Blöcke kommen weiterhin etwa alle 2,5 Minuten.</li>
+  </ul>
+
+  <div class="specimens">
+    <p class="specimens-title">So sieht es aus</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Hash von Block Nr. 2.593.702</span></div>
+      <code class="specimen-value"><span class="hl">00000000000000</span>102e508c01e6256dc6f88d770c3a52c19075074b9a08dd533f</code>
+      <div class="specimen-note">Ein echter Block vom 23. Dezember 2026, gefunden vom Pool ViaBTC. Die vierzehn führenden Nullen sind das „geforderte Ergebnis“: Der Hash muss kleiner sein als eine vom Netzwerk festgelegte Zahl. Um einen solchen Hash zu finden, probieren Miner eine riesige Zahl von Varianten aus.</div>
+    </div>
+  </div>
+
+  <aside class="callout">
+    <p class="callout-title">Beispiel: Dezember 2026</p>
+    <p>Laut Pool-Statistiken vom 11. bis 12. Dezember fand das Netzwerk 544 Blöcke an einem Tag, also etwa alle 2,6 Minuten einen Block. Die Hashrate des Netzwerks wurde auf etwa 3,45&nbsp;PH/s geschätzt.</p>
+  </aside>
+
+  <h3>Der X11-Algorithmus und ASICs</h3>
+  <p>Dash verwendet den Algorithmus <dfn>X11</dfn>, eine Kette aus elf Hashfunktionen. Heute wird mit <dfn>ASIC</dfn>-Geräten gemint: Spezialmaschinen, die nur eine Aufgabe erledigen können, diese aber hundertfach schneller und effizienter als ein gewöhnlicher Computer. Ein X11-ASIC lässt sich nicht für Bitcoin verwenden und umgekehrt. Dash mit Prozessoren oder Grafikkarten zu minen lohnt sich schon lange nicht mehr.</p>
+
+  <h3>Die Belohnung des Miners</h3>
+  <p>Im Dezember 2026 beträgt die volle Blockbelohnung etwa 2,05 DASH. Der Miner erhält etwa 0,41 DASH (20&nbsp;%), die Masternodes etwa 1,23 DASH (60&nbsp;%) und die Treasury etwa 0,41 DASH (20&nbsp;%); siehe <a href="#fig-reward">Abb. 3</a>. Zusätzlich erhält der Miner 25&nbsp;% der Transaktionsgebühren im Block. Die Belohnung sinkt jedes Jahr um etwa 7,14&nbsp;%.</p>
+
+  <h3>Allein oder im Pool</h3>
+  <p>Ein einzelner ASIC ist ein winziger Bruchteil der Netzwerk-Hashrate, daher wäre es Glückssache, allein einen Block zu finden, und könnte Jahre dauern. Deshalb schließen sich Miner zu <dfn>Pools</dfn> zusammen: Sie suchen gemeinsam nach Blöcken und teilen die Belohnung nach ihrem Beitrag. Der Beitrag wird in <dfn>Shares</dfn> gemessen: kleinen Arbeitspaketen, die ein Miner als Nachweis seines Einsatzes an den Pool schickt. Pools verlangen eine Gebühr, meist zwischen einem Bruchteil eines Prozents und wenigen Prozent.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Auszahlungsmodell</th><th>So funktioniert es</th></tr></thead>
+    <tbody>
+      <tr><th>PPS</th><td>Ein fester Betrag für jeden eingereichten Share. Stabiler, höhere Gebühr</td></tr>
+      <tr><th>PPLNS</th><td>Die Auszahlung hängt von den gefundenen Blöcken ab. Das Einkommen schwankt</td></tr>
+      <tr><th>PROP / SOLO</th><td>Proportionale Aufteilung oder Solo-Mining über einen Pool</td></tr>
+    </tbody>
+  </table></div>
+  <p>Die offizielle Dokumentation nennt AntPool, F2Pool, Mining Pool Hub, NiceHash, ViaBTC und zpool.ca. Nach Daten vom 12. Dezember 2026 sind die größten nach gefundenen Blöcken ViaBTC (etwa 35&nbsp;% pro Tag) und AntPool (etwa 13&nbsp;%). Es gibt auch das dezentrale P2Pool, dessen offizielle Software aber nicht mehr gepflegt wird. Prüfen Sie Bedingungen und Gebühren auf der Website des jeweiligen Pools.</p>
+
+  <h3>Lohnt sich Mining?</h3>
+  <p>Das Einkommen hängt von der Hashrate Ihres Geräts, der Netzwerkschwierigkeit, dem DASH-Kurs und den Stromkosten ab. Eine einfache Formel für die Kosten: Leistung (kW) × 24 Stunden × Tarif. Ein Gerät mit 2,85&nbsp;kW verbraucht 68,4&nbsp;kWh pro Tag; bei 0,10 USD pro kWh sind das 6,84 USD pro Tag. Verschiedenen Rechnern zufolge ist ein Gewinn bei Tarifen unter etwa 0,06–0,09 USD pro kWh möglich, und eine Untersuchung kam zu dem Ergebnis, dass Dash-Mining zu europäischen Haushaltstarifen mit keinem gängigen Modell rentabel ist.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Risiko</th><th>So verringern Sie es</th></tr></thead>
+    <tbody>
+      <tr><th>Betrug (Cloud-Mining mit garantiertem Gewinn, gefälschte Pools)</th><td>Trauen Sie keinen Versprechen festen Einkommens; prüfen Sie die Adresse der Website</td></tr>
+      <tr><th>Verlust der Seed-Phrase</th><td>Bewahren Sie sie auf Papier an zwei Orten auf</td></tr>
+      <tr><th>Überhitzung, Lärm und Brand</th><td>Belüftung, ein separater Raum, hochwertige Kabel</td></tr>
+      <tr><th>Fallender Kurs und steigende Schwierigkeit</th><td>Berechnen Sie die Amortisation mit aktuellen Daten und Sicherheitsreserve</td></tr>
+      <tr><th>Gesetze und Steuern</th><td>Klären Sie die Regeln Ihres Landes mit einer Fachperson</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>So starten Sie mit dem Mining, Schritt für Schritt</h3>
+  <aside class="callout warn">
+    <p class="callout-title">Bevor Sie Hardware kaufen</p>
+    <p>Zu Haushaltsstromtarifen ist Dash-Mining in der Regel nicht rentabel (siehe die Rechnung oben). Die folgenden Schritte ergeben nur Sinn, wenn Sie die Amortisation mit aktuellen Daten und einer Sicherheitsreserve berechnet haben.</p>
+  </aside>
+  <ol>
+    <li>Installieren Sie eine Dash-Wallet, notieren Sie die Seed-Phrase und erstellen Sie eine Auszahlungsadresse.</li>
+    <li>Kaufen Sie einen X11-ASIC (zum Beispiel ein Modell der Klasse Bitmain Antminer D9: etwa 1,77&nbsp;TH/s bei rund 2850&nbsp;W).</li>
+    <li>Schließen Sie den Miner an den Strom und per Netzwerkkabel an den Router an. Achten Sie darauf, dass die Elektrik die Last verträgt.</li>
+    <li>Finden Sie die IP-Adresse des Miners in Ihrem Heimnetz (mit dem kostenlosen Angry IP Scanner oder in der Geräteliste des Routers) und öffnen Sie sie im Browser.</li>
+    <li>Ändern Sie das Standardpasswort und tragen Sie dann die Serveradresse des Pools (Stratum URL), den Worker-Namen und das Passwort ein.</li>
+    <li>Geben Sie in den Pool-Einstellungen Ihre Dash-Adresse und die Auszahlungsschwelle an.</li>
+    <li>Nach 10–15 Minuten erscheint der Miner im Dashboard des Pools. Behalten Sie Hashrate und Temperatur im Blick.</li>
+  </ol>
+</section>
+
+<!-- ============================ PART 4 ============================ -->
+<section class="part" id="part-4" data-toc="Masternodes und Quoren" data-num="4">
+  <div class="part-head">
+    <span class="part-num">04</span>
+    <span class="kicker">Teil 4 / Masternodes</span>
+    <h2>Masternodes und Quoren</h2>
+    <p class="part-lead">Die zweite Ebene des Dash-Netzwerks.</p>
+  </div>
+
+  <h3>Was ein Masternode ist</h3>
+  <p>Ein <dfn>Masternode</dfn> ist ein leistungsstarker Server mit fester Internetadresse (einer öffentlichen IP-Adresse), auf dem eine vollständige Kopie der Dash-Blockchain und zusätzliche Software laufen. Um einen Masternode zu betreiben, muss der Betreiber ein Collateral von 1000 DASH hinterlegen. Seit dem Upgrade Dash Core 24, das im Hauptnetz bereits aktiv ist, können 2 bis 8 Beteiligte das Collateral eines normalen Masternodes gemeinsam aufbringen. Für Evonodes ist das noch nicht möglich. Das Collateral wird an niemanden geschickt: Die Coins bleiben auf der Adresse des Betreibers. Sie können jederzeit ausgegeben werden, aber dann verliert der Node seinen Status und erhält keine Belohnungen mehr.</p>
+  <p>Masternodes stellen InstantSend, ChainLocks und CoinJoin bereit und stimmen über Treasury-Proposals ab. Im Gegenzug zahlt ihnen das Netzwerk einen Teil jeder Blockbelohnung. Dieses Prinzip heißt <dfn>Proof of Service (PoSe)</dfn>, Dienstnachweis.</p>
+
+  <h3>Quoren (LLMQ)</h3>
+  <p>Das Netzwerk ruft nicht für jede Entscheidung alle Masternodes zusammen. Stattdessen nutzt es <dfn>Quoren</dfn> (long-living masternode quorums, <dfn>LLMQ</dfn>): temporäre Gruppen von Masternodes, die nach einem bekannten Algorithmus ausgewählt werden und für einen festgelegten Zeitraum arbeiten.</p>
+  <p><strong>Vergleich: ein Parlament.</strong> Das gesamte Masternode-Netzwerk ist wie ein Parlament, seine Abgeordneten sind einzelne Masternodes. Damit nicht für jede Entscheidung das ganze Parlament tagen muss, werden temporäre Ausschüsse gebildet. Über ihre Besetzung entscheiden nicht die Abgeordneten selbst, sondern ein Algorithmus, der sie regelmäßig neu mischt. Jeder Ausschuss hat einen „Sprecher“, aber das ist keine Person: Seine Stimme existiert nur, wenn genügend Ausschussmitglieder einer Entscheidung zustimmen. Bei 50 Mitgliedern und einer Schwelle von 60&nbsp;% müssen zum Beispiel mindestens 30 zustimmen. Nach einiger Zeit ändert sich die Besetzung, und ein neuer Sprecher entsteht.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Im Vergleich</th><th>Bei Dash</th></tr></thead>
+    <tbody>
+      <tr><th>Parlament</th><td>Das gesamte Masternode-Netzwerk</td></tr>
+      <tr><th>Abgeordnete</th><td>Einzelne Masternodes</td></tr>
+      <tr><th>Ausschuss</th><td>Quorum (LLMQ)</td></tr>
+      <tr><th>Bildung des gemeinsamen Sprechers</th><td>DKG (verteilte Schlüsselerzeugung: Erzeugen des gemeinsamen Schlüssels der Gruppe)</td></tr>
+      <tr><th>Die Stimme des Sprechers</th><td>BLS-Schwellenwertsignatur</td></tr>
+      <tr><th>Neubesetzung</th><td>Quorum-Rotation</td></tr>
+    </tbody>
+  </table></div>
+  <p><dfn>BLS</dfn> ist eine Art digitaler Signatur, mit der sich die Signaturen vieler Beteiligter zu einer einzigen zusammenfassen lassen. „Schwellenwert“ bedeutet, dass die gemeinsame Signatur erst entsteht, wenn genügend Beteiligte zustimmen. Kein einzelnes Quorum-Mitglied kann im Namen der ganzen Gruppe signieren, daher kann niemand allein ein Ergebnis fälschen.</p>
+
+  <aside class="callout faq">
+    <p class="callout-title">Muss ich den Masternodes vertrauen?</p>
+    <p>Nein. Sie können kein fremdes Geld ausgeben, denn dafür ist der private Schlüssel nötig. Ihre Aufgabe sind Dienste und Prüfungen, und Entscheidungen fallen nur, wenn genügend Quorum-Mitglieder zustimmen.</p>
+  </aside>
+
+  <h3>Belohnungen und Strafen</h3>
+  <p>Die Auszahlungen folgen festen Regeln: In jedem Block erhält ein Masternode die Belohnung, reihum. Ein bestimmter Node wird also nicht in jedem Block bezahlt, sondern alle paar Tage. Laut Dokumentation liegt die ungefähre Rendite eines normalen Nodes bei etwa 7&nbsp;% pro Jahr auf das Collateral, sie sinkt aber mit der Blockbelohnung und hängt vom Wechselkurs ab.</p>
+  <p>Arbeitet ein Node schlecht (nimmt er nicht an den Quorum-Abläufen teil), steigt sein Strafwert, der <dfn>PoSe Score</dfn>. Erreicht er das Limit, erhält der Node einen <dfn>PoSe Ban</dfn>: Die Auszahlungen stoppen. Der Betreiber repariert den Server und sendet eine spezielle Service-Transaktion, <dfn>ProUpServTx</dfn>, um den Node zurückzuholen.</p>
+
+  <h3>Rollen und Schlüssel eines Masternodes</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Schlüssel / Adresse</th><th>Rolle</th></tr></thead>
+    <tbody>
+      <tr><th>Collateral</th><td>Die Adresse mit dem Collateral von 1000 DASH (4000 bei einem Evonode)</td></tr>
+      <tr><th>Owner key</th><td>Der Schlüssel des Eigentümers: steuert den Node</td></tr>
+      <tr><th>Operator key (BLS)</th><td>Der Arbeitsschlüssel des Servers. Sein privater Teil liegt auf dem Server</td></tr>
+      <tr><th>Voting key</th><td>Der Abstimmungsschlüssel. Er kann delegiert werden</td></tr>
+      <tr><th>Payout address</th><td>Die Adresse, auf der die Belohnungen des Eigentümers eingehen</td></tr>
+    </tbody>
+  </table></div>
+  <p>Diese Trennung erlaubt es dem Eigentümer, den Server einem <dfn>Hosting-Operator</dfn> anzuvertrauen (einer Firma oder Person, die den Server für den Eigentümer betreibt): Der Operator erhält einen vereinbarten Anteil der Belohnung, kann das Collateral aber nicht ausgeben. Der Node wird mit einer speziellen Registrierungstransaktion, <dfn>ProRegTx</dfn>, in der Blockchain von Dash Core registriert.</p>
+  <div class="specimens">
+    <p class="specimens-title">So sieht es aus</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">proTxHash</span><span class="badge ok">darf geteilt werden</span></div>
+      <code class="specimen-value">85385d240115b598e777b8ae0397651eb7a955306157e1ee617f8bda47701df0</code>
+      <div class="specimen-note">64 Zeichen, wie eine TXID: Es ist die Kennung der ProRegTx-Transaktion, mit der der Node registriert wurde.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Öffentlicher BLS-Schlüssel des Operators</span><span class="badge ok">darf geteilt werden</span></div>
+      <code class="specimen-value">b59d51f6be30b924be60f46577ad4177047a56b1405f205b3c49f3811a3d4182343b0db0071ba1b862689a533cdb705c</code>
+      <div class="specimen-note">96 Zeichen: Ziffern und die Buchstaben a–f. Er ist Teil der Node-Registrierung und für alle sichtbar.</div>
+    </div>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Privater BLS-Schlüssel des Operators</span><span class="badge never">niemals teilen</span></div>
+      <code class="specimen-value">63ec<span class="mask">••••••••••••••••••••••••••••••••••••••••••••••••••••••••••••</span></code>
+      <div class="specimen-note">64 Zeichen, optisch nicht von einer TXID zu unterscheiden. Er liegt nur auf dem Server des Nodes.</div>
+    </div>
+    <p class="specimens-foot">Alle Zeichenfolgen hier sind Beispiele; die geheime ist verborgen.</p>
+  </div>
+
+  <h3 data-toc="Brauchen Nutzer einen Node?">Braucht ein Alltagsnutzer einen eigenen Node?</h3>
+  <p>Nein. Zahlungen, DashPay und Platform erfordern keinen Node. Ein Node ist eine Investition und technische Arbeit für alle, die bereit sind, 1000 oder 4000 DASH zu halten und einen Server zu pflegen. Deshalb steht die ausführliche Einrichtung im <a href="#appendix">Anhang</a> am Ende des Leitfadens, und der Hauptteil dreht sich um Wallet, Zahlungen, DashPay und Platform.</p>
+</section>
+
+<!-- ============================ PART 5 ============================ -->
+<section class="part" id="part-5" data-toc="Evonodes und Validatoren" data-num="5">
+  <div class="part-head">
+    <span class="part-num">05</span>
+    <span class="kicker">Teil 5 / Evonodes</span>
+    <h2>Evonodes, Validatoren und Platform-Gebühren</h2>
+    <p class="part-lead">Der Node-Typ, der Dash Platform betreibt.</p>
+  </div>
+
+  <h3>Was ein Evonode ist</h3>
+  <p>Ein <dfn>Evonode</dfn> (Evolution-Masternode; früher HPMN, High-Performance-Masternode) ist eine besondere Art von Masternode mit höheren Anforderungen: ein einziges Collateral von 4000 DASH (nicht zusätzlich zu 1000 DASH) und leistungsstärkere Hardware. Er erfüllt alle Aufgaben eines normalen Masternodes und betreibt zusätzlich die Dienste von Dash Platform. Nur Evonodes bilden das <dfn>Validator-Set</dfn>: die Gruppe von Nodes, die Platform-Blöcke erzeugt und bestätigt.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Parameter</th><th>Masternode</th><th>Evonode</th></tr></thead>
+    <tbody>
+      <tr><th>Collateral</th><td>1000 DASH</td><td>4000 DASH</td></tr>
+      <tr><th>Betreibt</th><td>Dash Core</td><td>Dash Core + Platform</td></tr>
+      <tr><th>Platform-Validator</th><td>Nein</td><td>Ja</td></tr>
+      <tr><th>Platform-Gebühren</th><td>Erhält keine</td><td>Erhält 100&nbsp;%</td></tr>
+      <tr><th>Platform-Auszahlungen</th><td>Keine</td><td>Pro Epoche (alle ~9 Tage)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Sowohl Masternodes als auch Evonodes stimmen über die Treasury ab. Die Stimme eines Evonodes zählt vierfach.</p>
+
+  <h3 data-toc="Validatoren">Was ein Validator ist und wie das Set gebildet wird</h3>
+  <p>Ein <dfn>Validator</dfn> ist ein Teilnehmer, der über jeden neuen Block abstimmt. Auf Core erzeugen Miner die Blöcke; auf Platform bestätigt sie das Validator-Set, eine Gruppe von Evonodes. Ihre Rolle ähnelt der von Minern, aber eine Abstimmung ersetzt den Rechenwettlauf. Die Regeln dieser Abstimmung legt <dfn>Tenderdash</dfn> fest, der Konsensmechanismus von Platform: die Art, wie sich unabhängige Server auf den nächsten Block einigen. Es ist eine für Dash angepasste Version der bekannten Engine Tendermint.</p>
+  <ul>
+    <li>Das Validator-Set ist an ein LLMQ-Quorum gebunden: Seine Mitglieder wählt nicht der Eigentümer oder der Node selbst, sondern das Netzwerk, mit dem DKG-Algorithmus über eine deterministische Node-Liste.</li>
+    <li>Das Set wechselt regelmäßig (Rotation), damit keine Gruppe das Netzwerk lange kontrolliert.</li>
+    <li>Alle Validatoren haben dasselbe Stimmgewicht (100 in Tenderdash).</li>
+    <li>Ein Block wird mit Zustimmung von mehr als zwei Dritteln der Stimmen angenommen, und das Ergebnis ist eine einzige gemeinsame Schwellenwertsignatur.</li>
+    <li>Tenderdash funktioniert weiter, selbst wenn bis zu ein Drittel der Validatoren ausfällt oder unehrlich handelt.</li>
+  </ul>
+
+  <aside class="callout">
+    <p class="callout-title">Was „ein Evonode bildet einen Validator“ bedeutet</p>
+    <p>Ein Evonode erzeugt nicht von sich aus einen Validator. Der Eigentümer registriert und startet den Node, und das Netzwerk entscheidet, welchem Validator-Set er beitritt. Im Set schlägt der Node Platform-Blöcke vor und bestätigt sie.</p>
+  </aside>
+
+  <h3 data-toc="Platform-Gebühren">Platform-Gebühren und warum Evonodes 100&nbsp;% erhalten</h3>
+  <p>Für jede Aktion auf Platform (eine Identity erstellen, ein Dokument speichern, einen Token übertragen) zahlt der Nutzer eine Gebühr in Credits, den Zahlungseinheiten von Platform (1&nbsp;DASH = 100 Milliarden Credits; siehe Teil 6). Die Gebühr besteht aus einer Verarbeitungs- und einer Speichergebühr. Auf Core werden Transaktionsgebühren aufgeteilt: 25&nbsp;% gehen an den Miner und 75&nbsp;% an die Masternodes. Auf Platform erledigen die Evonodes die Arbeit: Sie prüfen Operationen, speichern Daten und bestätigen Blöcke. Daher geht die gesamte Platform-Gebühr (100&nbsp;%) als Bezahlung für diese Arbeit an sie. Die Entwicklung finanziert das Netzwerk aus separaten Anteilen der Core-Blockbelohnung.</p>
+  <p>Ausgezahlt wird pro <dfn>Epoche</dfn>: Eine Epoche dauert 9,125 Tage (etwa 40 pro Jahr). Am Ende einer Epoche werden die fälligen Gebühren unter den Evonodes im Verhältnis zur Zahl der von ihnen vorgeschlagenen Blöcke verteilt. Die Gebühr für dauerhafte Datenspeicherung wird nicht auf einmal ausgezahlt, sondern schrittweise über 50 Jahre. Löscht ein Nutzer Daten früher, wird ein Teil der Gebühr erstattet. Die Belohnung kommt als Credits auf der Identity des Nodes an (ihre ID entspricht dem <dfn>proTxHash</dfn>, der Kennung der Registrierungstransaktion des Nodes) und kann dann in DASH ausgezahlt werden.</p>
+  <p>Zusätzlich fließt ein Teil der Core-Blockbelohnung (37,5&nbsp;% des Masternode-Anteils) in den Platform-Pool. Das Einkommen eines Evonodes hängt von der Nutzung von Platform ab: Je mehr Gebühren die Nutzer zahlen, desto größer der Pool.</p>
+</section>
+
+<!-- ============================ PART 6 ============================ -->
+<section class="part" id="part-6" data-toc="Dash Platform" data-num="6">
+  <div class="part-head">
+    <span class="part-num">06</span>
+    <span class="kicker">Teil 6 / Dash Platform</span>
+    <h2>Dash Platform</h2>
+    <p class="part-lead">Konten, Namen, Anwendungsdaten und Token ohne zentralen Server.</p>
+  </div>
+
+  <h3>Was Platform ist</h3>
+  <p>Dash Platform (Layer 2, auch Evolution genannt) ist die zweite Ebene des Dash-Netzwerks, mit eigener Blockchain und dem Konsens Tenderdash. Sie ist eng mit Core verbunden: Core dient dazu, Evonodes zu registrieren, Validator-Quoren zu bilden und die Mittel zu halten, die Platform decken. Geld wechselt zwischen den Ebenen über spezielle Transaktionen: Ein <dfn>Asset Lock</dfn> sperrt DASH auf Core und gibt dafür Credits auf Platform aus, ein <dfn>Asset Unlock</dfn> tauscht Credits zurück in DASH. Alle Anwendungsoperationen auf Platform laufen getrennt und belasten die Zahlungs-Blockchain von Core nicht.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Core (Layer 1)</th><th>Platform (Layer 2)</th></tr></thead>
+    <tbody>
+      <tr><th>Zweck</th><td>Zahlungen, InstantSend, ChainLocks, Treasury</td><td>Namen, Identity, Anwendungsdaten, Token</td></tr>
+      <tr><th>Betrieben von</th><td>Minern und Masternodes</td><td>Evonodes</td></tr>
+      <tr><th>Zahlungseinheit</th><td>DASH</td><td>Credits</td></tr>
+      <tr><th>Guthabenmodell</th><td>UTXO („Geldscheine“)</td><td>Guthaben auf einer Identity</td></tr>
+      <tr><th>Privatsphäre</th><td>Transparent; CoinJoin optional</td><td>Shielded Pool (optional)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Woraus Platform besteht</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Komponente</th><th>Rolle</th></tr></thead>
+    <tbody>
+      <tr><th>Evonodes</th><td>Server, die Platform betreiben, Operationen prüfen und Blöcke erzeugen</td></tr>
+      <tr><th>Tenderdash</th><td>Der Konsensmechanismus: wie sich unabhängige Server einigen</td></tr>
+      <tr><th>Drive</th><td>Das System zum Speichern, Verwalten und Abfragen von Daten</td></tr>
+      <tr><th>DAPI</th><td>Dezentrale API (eine Schnittstelle für Programme): Anwendungen sprechen mit dem Netzwerk ohne einen einzelnen zentralen Server</td></tr>
+      <tr><th>DPP (Dash Platform Protocol)</th><td>Die Regeln: welche Daten und Operationen erlaubt sind</td></tr>
+      <tr><th>SDKs und Clients</th><td>Werkzeuge für Programmierer (SDKs) und Anwendungen für die Arbeit mit dem Netzwerk</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 data-toc="Identity">Identity: Ihr Konto im Netzwerk <span class="tag tag-all">für alle wichtig</span></h3>
+  <p>Eine <dfn>Identity</dfn> ist ein Nutzerkonto, das im Netzwerk existiert und nicht auf dem Server einer Anwendung. Sie hat eine eindeutige Identity ID, registrierte öffentliche Schlüssel mit unterschiedlichen Zwecken und Zugriffsstufen sowie ein Credit-Guthaben. Ein Benutzername wird separat registriert und mit der Identity verknüpft. Anders als eine Adresse wird eine Identity nicht aus einem Schlüssel abgeleitet; sie muss daher registriert werden, und die Registrierung kostet Credits.</p>
+  <p><strong>So wird eine Identity registriert.</strong> DASH wird auf Core mit einer Asset-Lock-Transaktion gesperrt, ein Nachweis der Sperre (InstantSend oder ChainLock) wird eingeholt, und eine Operation zur Identity-Erstellung mit einem Satz öffentlicher Schlüssel geht an Platform. Der gesperrte Betrag abzüglich Gebühren wird zum Credit-Guthaben. Schlüssel lassen sich hinzufügen und deaktivieren, und jeder kann das Guthaben aufladen, auch eine Anwendung im Namen des Nutzers.</p>
+  <div class="specimens">
+    <p class="specimens-title">So sieht es aus</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Identity ID</span><span class="badge ok">darf geteilt werden</span></div>
+      <code class="specimen-value">6j3bU79jC17AhwibkL9pRnH5VBmpH6uSYnR83j41pv1f</code>
+      <div class="specimen-note">43–44 Buchstaben und Ziffern, ohne festes erstes Zeichen. Wie bei Adressen gibt es kein 0, O, I oder l.</div>
+    </div>
+  </div>
+  <aside class="callout faq">
+    <p class="callout-title">Braucht ein Alltagsnutzer eine Identity?</p>
+    <p>Für normale DASH-Zahlungen nicht. Für DashPay, Namen, dApps und Token schon. Sie erstellen sie einmal und laden sie mit Credits auf.</p>
+  </aside>
+
+  <h3 data-toc="Credits">Credits und warum die Zahlen so groß sind <span class="tag tag-all">für alle wichtig</span></h3>
+  <p><dfn>Credits</dfn> sind die Zahlungseinheit auf Platform. Ihr Kurs ist fest: 1&nbsp;DASH = 100.000.000.000 (einhundert Milliarden) Credits, und 1&nbsp;Duff = 1000 Credits. Credits gibt es, weil Operationen auf Platform sehr günstig sind: Ein Byte Daten zu speichern oder eine einfache Aktion auszuführen kostet einen Bruchteil eines Cents. In DASH wären das lange Zahlen wie 0,000000004&nbsp;DASH. Ganze Zahlen von Credits sind bequemer. Ein Guthaben von 1.500.000.000 Credits entspricht zum Beispiel 0,015&nbsp;DASH.</p>
+  <aside class="callout good">
+    <p class="callout-title">Spielt das eine Rolle?</p>
+    <p>Für Nutzer nicht: Credits und DASH sind durch einen festen Kurs verbunden, wie Cent und Euro. Wichtig ist, die Einheiten in der Oberfläche zu unterscheiden und dem Nutzer den Preis immer vorab in einer vertrauten Einheit zu zeigen (zum Beispiel „etwa 0,0001 DASH“).</p>
+  </aside>
+
+  <h3 data-toc="Namen (DPNS)">Benutzernamen (DPNS) <span class="tag tag-all">für alle wichtig</span></h3>
+  <p><dfn>DPNS</dfn> (Dash Platform Name Service) ist der Namensdienst. Damit lässt sich eine lange Zeichenfolge durch einen kurzen Namen ersetzen. Ein Name sieht aus wie <code>alice.dash</code>: Die Endung <code>.dash</code> wird automatisch angehängt. Ein Name ist optional, aber praktisch: In DashPay können Sie per Name bezahlen. Eine Identity kann mehrere Namen haben. Normale Namen werden sofort registriert.</p>
+  <p><dfn>Premium-Namen</dfn> sind Namen mit 3 bis 19 Zeichen, die nur lateinische Buchstaben, die Ziffern 0 und 1 sowie Bindestriche enthalten. Über sie stimmen Masternodes und Evonodes zwei Wochen lang ab. Ein Name mit einer anderen Ziffer ist ein normaler Name. Die Gebühr für einen Premium-Namen beträgt 0,1 DASH. Hat ein Name 250 Bewerber, verdoppelt sich die Gebühr für die nächsten und danach erneut für je weitere 50.</p>
+  <p>Ein Namenseintrag kann nicht geändert, der Name aber übertragen, verkauft oder gelöscht werden. Nach dem Löschen kann ihn jeder registrieren. Ein Premium-Name kann nicht gelöscht, sondern nur dauerhaft stillgelegt werden (ein <dfn>Tombstone</dfn>, „Grabstein“).</p>
+
+  <h3 data-toc="Datenverträge und Dokumente">Datenverträge und Dokumente: wie eine Anwendung Daten speichert</h3>
+  <p>Ein <dfn>Datenvertrag</dfn> (Data Contract) ist das Datenschema einer Anwendung: welche Eintragstypen es gibt und welche Felder und Regeln sie haben. Er ähnelt der Struktur einer Datenbank. Ein <dfn>Dokument</dfn> ist ein einzelner Eintrag: ein Profil, ein Kontakt, eine Nachricht, ein Beitrag. Eine Anwendung registriert zuerst ihren Vertrag und speichert dann Dokumente. Das Netzwerk akzeptiert ein Dokument nur, wenn es dem Schema entspricht.</p>
+  <div class="specimens">
+    <p class="specimens-title">So sieht es aus</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">ID des DPNS-Namensvertrags</span><span class="badge ok">darf geteilt werden</span></div>
+      <code class="specimen-value">GWRSAVFMjXx8HpQFaNJMqBV7MBgMK4br5UESsB4S31Ec</code>
+      <div class="specimen-note">Eine echte ID. Verträge und Dokumente verwenden dasselbe Format wie Identity IDs.</div>
+    </div>
+  </div>
+  <ul>
+    <li>Ein Vertrag gehört der Identity, die ihn erstellt hat, und nur diese Identity kann ihn aktualisieren.</li>
+    <li>Aktualisierungen müssen abwärtskompatibel sein (neue Dokumenttypen oder optionale Felder hinzufügen).</li>
+    <li>Die Regeln lassen sich nicht stillschweigend ändern – das ist der Unterschied zu einer gewöhnlichen Datenbank auf dem Server eines Unternehmens.</li>
+    <li>Platform 5.0 hat Anwendungsgebühren eingeführt: Ein Teil der für eine Aktion an einem Dokument gezahlten Credits geht an den Vertragseigentümer und ein Teil an Moderatoren (Teilnehmer, denen der Vertrag die Verwaltung von Einträgen erlaubt). Die Beträge sind im Vertrag festgelegt.</li>
+  </ul>
+
+  <aside class="callout faq">
+    <p class="callout-title">Ist ein Datenvertrag dasselbe wie ein Smart Contract auf Ethereum?</p>
+    <p>Nein, auch wenn die Namen ähnlich klingen. Auf Ethereum ist ein Smart Contract ein Programm: Er liegt in der Blockchain, jeder Node führt seinen Code aus, und er kann Coins nach eigenen Regeln halten und senden. Ein Datenvertrag auf Dash Platform führt keinen Code aus. Er beschreibt nur, welche Einträge eine Anwendung speichern darf und welche Regeln sie erfüllen müssen, und Evonodes prüfen jede Operation daran. Die Logik der Anwendung läuft in der Anwendung selbst, während Platform die Daten speichert und sie mit einem kryptografischen Nachweis zurückgibt, dass sie wirklich im Netzwerk verzeichnet sind. Token entstehen genauso: durch Auswahl fertiger Regeln in einem Vertrag, ohne ein Programm zu schreiben. Daher kennt Platform keine Gebühr für Codeausführung („Gas“): Credits bezahlen die Datenspeicherung und die Verarbeitung von Operationen.</p>
+  </aside>
+
+  <h3 data-toc="dApps">dApps: wie dezentrale Anwendungen funktionieren</h3>
+  <p>Eine <dfn>dApp</dfn> (dezentrale Anwendung) ist eine Anwendung ohne eigenen Server, der Ihre Daten hält. Das kann eine gewöhnliche Website oder Smartphone-App sein, die ihre Informationen und Regeln auf Platform statt in der geschlossenen Datenbank eines Unternehmens ablegt. Die Oberfläche kann beliebig sein, aber Daten und Konten leben im Netzwerk.</p>
+  <ol>
+    <li>Die Anwendung verbindet sich über DAPI und ein SDK mit dem Netzwerk.</li>
+    <li>Der Entwickler registriert einen Datenvertrag mit dem Datenschema.</li>
+    <li>Der Nutzer meldet sich nicht mit einem Passwort an, sondern mit einer Signatur des Schlüssels seiner Identity (über eine Wallet oder Erweiterung).</li>
+    <li>Jede Aktion (einen Beitrag erstellen, etwas liken, einen Token übertragen) ist eine signierte Operation, ein <dfn>Zustandsübergang</dfn> (State Transition). Evonodes prüfen sie und schreiben sie in einen Block.</li>
+    <li>Die Daten liegen im Netzwerk, sodass eine andere Anwendung mit demselben Vertrag dieselben Profile und Einträge lesen kann.</li>
+    <li>Die Gebühren zahlt der Nutzer, der Entwickler oder die Anwendung mit eigenen Token.</li>
+  </ol>
+  <p>Der wichtigste Unterschied für Nutzer: Eine Anwendung kann Ihnen Ihre Identity nicht wegnehmen. Ist im Vertrag der Anwendung aber Moderation aktiviert, können Moderatoren Sie in dieser Anwendung sperren und Ihre Einträge löschen. Eine solche Sperre gilt nicht für andere Anwendungen. Außerdem kann eine Anwendung Ihr „Passwort nicht zurücksetzen“: Den Zugriff bestimmen Ihre Schlüssel und Ihre Seed-Phrase.</p>
+
+  <h3 data-toc="Token">Token: was Ausgeben und Übertragen von Token bedeutet</h3>
+  <p>Ein <dfn>Token</dfn> ist eine digitale Recheneinheit auf einer Blockchain, die einen Wert, eine Ressource oder ein Recht darstellt: Treuepunkte, eine Spielwährung, eine Mitgliedschaft, ein Stimmrecht. Mit Dash Platform können Sie eigene Token erstellen, und das Netzwerk selbst setzt die Regeln für Ausgabe, Verteilung, Übertragung, Vernichtung und Nutzung durch, ohne zentralen Server. Ein Token ist weder DASH noch eine eigene Blockchain: Er lebt innerhalb von Platform nach den Regeln seines Erstellers, und Aktionen damit werden in Credits bezahlt.</p>
+  <ul>
+    <li><strong>Mint</strong> (Ausgabe): neue Token nach den Regeln des Vertrags erzeugen.</li>
+    <li><strong>Transfer</strong> (Übertragung): Token an eine andere Identity senden.</li>
+    <li><strong>Burn</strong> (Vernichtung): Token dauerhaft zerstören.</li>
+    <li><strong>Freeze</strong> (Einfrieren): die Token einer bestimmten Identity sperren, falls der Vertrag es erlaubt.</li>
+    <li><strong>Distribution</strong> (Verteilung): ein Zeitplan für die Ausgabe von Token (einmalig oder wiederkehrend).</li>
+    <li><strong>Groups</strong> (Gruppen): Aktionen, die die Zustimmung mehrerer Teilnehmer erfordern.</li>
+  </ul>
+  <p>Version 5.0 brachte private Token-Pools, nicht übertragbare Token (zum Beispiel für Reputation) und Verteilungen, die auf eine pro Identity begrenzt sind.</p>
+
+  <h3>Platform-Adressen und Privatsphäre</h3>
+  <p>Seit Protokollversion 11 hat Platform <dfn>Platform-Adressen</dfn>: Mit ihnen lassen sich Credits halten und übertragen, ohne eine Identity anzulegen. Eine Adresse wird im Format bech32m geschrieben (mit eingebautem Schutz gegen Tippfehler), mit dem Präfix <code>dash</code> im Hauptnetz oder <code>tdash</code> in Testnetzen. Platform hat außerdem einen Shielded Pool auf Basis von <dfn>Orchard</dfn> erhalten, einer für die Kryptowährung Zcash entwickelten Technologie: Er verbirgt Beträge, Absender und Empfänger. Die Nutzung ist optional.</p>
+  <div class="specimens">
+    <p class="specimens-title">So sieht es aus</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Platform-Adresse</span><span class="badge ok">darf geteilt werden</span></div>
+      <code class="specimen-value"><span class="hl">dash1</span>kpxj59xcx80kwagujjfzzlcvhk5j5zy8rvgjtvcq</code>
+      <div class="specimen-note">Beginnt mit dash1, im Testnetz mit tdash1: <code>tdash1kpxj59xcx80kwagujjfzzlcvhk5j5zy8rvc4cjfq</code>. Nur Kleinbuchstaben.</div>
+    </div>
+    <p class="specimens-foot">Ein Beispiel: Die Adresse ist absichtlich beschädigt, sodass eine Wallet sie ablehnt.</p>
+  </div>
+</section>
+
+<!-- ============================ PART 7 ============================ -->
+<section class="part" id="part-7" data-toc="DashPay, Governance, Evo Tool" data-num="7">
+  <div class="part-head">
+    <span class="part-num">07</span>
+    <span class="kicker">Teil 7 / Produkte</span>
+    <h2>DashPay, Governance und Evo Tool</h2>
+    <p class="part-lead">Das wichtigste Nutzerprodukt, die Steuerung des Netzwerks und ein Werkzeug zum Üben.</p>
+  </div>
+
+  <aside class="callout">
+    <p class="callout-title">Bevor Sie diesen Teil lesen</p>
+    <p>DashPay läuft auf Dash Platform. Dafür brauchen Sie eine Identity (ein Konto im Netzwerk), ein paar Credits darauf (die Zahlungseinheiten von Platform) und einen Namen wie <code>alice.dash</code>. All das wird in <a href="#part-6">Teil 6</a> kurz erklärt, in den Abschnitten mit der Markierung „für alle wichtig“.</p>
+  </aside>
+
+  <h3>DashPay: an Menschen zahlen, nicht an Adressen</h3>
+  <p><dfn>DashPay</dfn> ist ein Datenvertrag auf Platform, der zweiseitige Zahlungskanäle zwischen Identities herstellt. Statt einer Adresse finden Sie eine Person über ihren Namen, und die Wallet leitet die Zahlungsadressen selbst ab. Der Vertrag enthält drei Dokumenttypen: <code>profile</code> (ein Anzeigename bis 25 Zeichen, eine Nachricht bis 140 Zeichen, ein Avatar), <code>contactRequest</code> (eine Kontaktanfrage mit verschlüsseltem Schlüssel) und <code>contactInfo</code> (Ihre privaten, verschlüsselten Notizen zu einem Kontakt).</p>
+  <ol>
+    <li>Bob erstellt eine Identity und einen Namen.</li>
+    <li>Bob findet Carol über ihren Namen und sendet eine Kontaktanfrage mit einem verschlüsselten <dfn>erweiterten öffentlichen Schlüssel</dfn>: einem Schlüssel, aus dem Carols Wallet neue Adressen für Zahlungen an Bob ableiten kann.</li>
+    <li>Carol nimmt an, indem sie Bob ihre eigene Anfrage mit einem Schlüssel schickt.</li>
+    <li>Jetzt sind beide Kontakte und zahlen einander, ohne Adressen auszutauschen. Außenstehende sehen nicht, wer wen bezahlt, aber eine normale Kontaktanfrage ist öffentlich: Jeder sieht, wer sie an wen geschickt hat. Platform 5.1 hat private Anfragen eingeführt, die auch das verbergen.</li>
+  </ol>
+  <div class="specimens">
+    <p class="specimens-title">So sieht es aus</p>
+    <div class="specimen">
+      <div class="specimen-head"><span class="specimen-name">Erweiterter öffentlicher Schlüssel</span><span class="badge care">mit Vorsicht teilen</span></div>
+      <code class="specimen-value"><span class="hl">xpub</span>6CDaXeWvvrcZBK1Cop1CAqGMX4kbWhU4vgSmEPMdqwHwycFpiGMYeyrRfbpewbWtWu1WZc6ZVQMnWNsQjkfkNf6McqHzqfGYwuW1fNqXP3M</code>
+      <div class="specimen-note">111 Zeichen, beginnt mit xpub. Daraus lassen sich viele Adressen ableiten, deshalb gibt DashPay einen solchen Schlüssel nur an einen bestimmten Kontakt weiter, und nur verschlüsselt. Zeigen Sie den erweiterten öffentlichen Schlüssel Ihrer Wallet keinen Fremden: Er verrät alle Ihre Adressen und Zahlungen.</div>
+    </div>
+    <p class="specimens-foot">Ein für diesen Leitfaden erzeugtes Beispiel.</p>
+  </div>
+  <p>Eine Kontaktanfrage lässt sich weder löschen noch ändern, und ein Profil speichert den Avatar als externen Link mit Hashes zur Echtheitsprüfung.</p>
+
+  <h3 data-toc="Governance">Governance: wie Dash entscheidet, was finanziert wird</h3>
+  <p>Die Teilnehmer des Netzwerks stimmen über Entwicklungsvorschläge (Proposals) ab, die aus der Treasury bezahlt werden. Jeder kann ein Proposal einreichen und zahlt dafür 1 DASH, die verbrannt wird (Schutz gegen Spam). Nach dem Einreichen lässt sich ein Proposal nicht mehr ändern. Abstimmen dürfen Masternodes: Ein Masternode hat eine Stimme, ein Evonode vier. Zur Wahl stehen Ja, Nein und Enthaltung.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Parameter</th><th>Wert</th></tr></thead>
+    <tbody>
+      <tr><th>Anteil der Blockbelohnung für das Budget</th><td>20&nbsp;%</td></tr>
+      <tr><th>Zeitraum zwischen Superblocks (Auszahlung)</th><td>16.616 Blöcke, etwa 30,29 Tage</td></tr>
+      <tr><th>Abstimmungsfrist</th><td>1662 Blöcke (etwa 3 Tage) vor dem Superblock</td></tr>
+      <tr><th>Zustimmungsschwelle</th><td>Netto-Ja-Stimmen von mindestens 10&nbsp;% der möglichen Stimmen, im Mainnet mindestens 10 Stimmen</td></tr>
+      <tr><th>Auszahlungsreihenfolge</th><td>Nach Ja minus Nein, solange das Budget reicht</td></tr>
+    </tbody>
+  </table></div>
+  <p>Ein <dfn>Superblock</dfn> ist ein Block, der etwa einmal im Monat das Budget an genehmigte Proposals auszahlt. Der Weg eines Proposals: Diskussion mit der Community, Vorbereitung mit dem Dash-Core-Befehl <code>gobject prepare</code> und Zahlung von 1 DASH, Warten auf 6 Bestätigungen, Einreichen mit <code>gobject submit</code>, Abstimmung und Auszahlung im Superblock. Derselbe Mechanismus wird für Abstimmungen über umstrittene DPNS-Namen genutzt: Jeder Node stimmt mit seinem Abstimmungsschlüssel ab und kann seine Stimme höchstens viermal ändern.</p>
+
+  <h3 data-toc="Dash Evo Tool">Dash Evo Tool: Üben im Testnetz</h3>
+  <p><dfn>Dash Evo Tool</dfn> ist eine Desktop-Anwendung für die Arbeit mit Platform. Sie unterstützt Mainnet (das Hauptnetz mit echtem Geld), Testnet (das Testnetz), Devnet (Entwicklernetze) und ein lokales Netz. Damit können Sie eine Identity erstellen, Credits aufladen, einen Namen registrieren, über einen umstrittenen Namen abstimmen, mit Token arbeiten, DashPay nutzen (Profil, Kontakte, Zahlungen), Verträge und Dokumente ansehen und als Evonode-Betreiber Credits auszahlen.</p>
+  <p><dfn>Testnet</dfn> ist ein Testnetz mit „Spielgeld“. Es ist zum Lernen und Entwickeln gedacht: Fehler kosten dort nichts, daher ist es der beste Ort für den Einstieg.</p>
+  <ul>
+    <li>Pakete gibt es für Linux, macOS und Windows. Unter Windows ist Microsoft Visual C++ Redistributable nötig.</li>
+    <li>Die stabile Version 0.9.3 braucht einen vollständigen Dash-Core-Node, und DashPay funktioniert darin noch nicht. DashPay und Flatpak-Pakete gibt es in den Vorabversionen 1.0. Sie können Fehler enthalten, nutzen Sie sie daher nur im Testnet.</li>
+    <li>Um eine Identity zu erstellen, wählen Sie eine Finanzierungsart, senden den angeforderten Betrag und warten, während der Status die Phasen durchläuft: Warten auf Mittel, Warten auf den Asset-Lock-Nachweis von Core, Warten auf die Bestätigung durch Platform.</li>
+  </ul>
+</section>
+
+<!-- ============================ PART 8 ============================ -->
+<section class="part" id="part-8" data-toc="Praxis" data-num="8">
+  <div class="part-head">
+    <span class="part-num">08</span>
+    <span class="kicker">Teil 8 / Praxis</span>
+    <h2>Mit Dash starten</h2>
+    <p class="part-lead">Ein Schritt-für-Schritt-Weg für Einsteiger.</p>
+  </div>
+
+  <h3 id="wallets">Schritt 1. Eine Wallet wählen</h3>
+  <p>Wählen Sie die Wallet passend zur Aufgabe. Alle Wallets unten sind nicht-verwahrend (non-custodial): Die Schlüssel bleiben bei Ihnen, nicht bei einem Unternehmen. Alle Software-Wallets in der Tabelle sind kostenlos und unterstützen die Wiederherstellung per Seed-Phrase sowie InstantSend.</p>
+  <div class="table-wrap"><table class="wallets">
+    <thead><tr><th>Wallet</th><th>Geeignet für</th><th>Über Zahlungen hinaus</th><th>Bezugsquelle</th></tr></thead>
+    <tbody>
+      <tr><th>Dash Wallet<br><small>iOS, Android · Dash Core Group</small></th><td>Alltägliche Zahlungen per Smartphone, Zahlungen per QR-Code</td><td>CoinJoin, Benutzernamen</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>Dash Core<br><small>Windows, macOS, Linux · Dash Core Group</small></th><td>Ein Full Node, der das ganze Netzwerk selbst prüft. Für Fortgeschrittene und Masternode-Betreiber</td><td>CoinJoin, Budget-Abstimmung, Masternode-Verwaltung</td><td><a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>Dash Electrum<br><small>Windows, macOS, Linux · pshenmic</small></th><td>Eine leichte Desktop-Wallet, die nicht die ganze Blockchain herunterlädt</td><td>CoinJoin</td><td><a href="https://dash-electrum.org/">dash-electrum.org</a></td></tr>
+      <tr><th>Dash Desktop Wallet<br><small>Windows, macOS, Linux · pshenmic</small></th><td>Zahlungen und Platform in einer Desktop-App</td><td>Identity, Benutzernamen, DashPay, Platform-Adressen, abgeschirmte Überweisungen</td><td><a href="https://dash-desktop.org/">dash-desktop.org</a></td></tr>
+      <tr><th>Dash Extension<br><small>Chrome · pshenmic</small></th><td>Eine Browser-Wallet für Websites und dApps auf Platform</td><td>Identity und Benutzernamen, Credits und Token, Platform-Adressen, abgeschirmte Überweisungen. Zeigt genau an, was eine Website verlangt, bevor Sie signieren</td><td><a href="https://chromewebstore.google.com/detail/dash-extension/odmphbcnlldggfhcpdjgnlhbehoicdnf">Chrome Web Store</a></td></tr>
+      <tr><th>Hardware-Wallets<br><small>Ledger, KeepKey, Tangem und andere</small></th><td>Große Beträge und langfristige Aufbewahrung</td><td>Die Schlüssel verlassen das Gerät nie</td><td>Websites der Hersteller; Liste auf <a href="https://www.dash.org/wallets/">dash.org/wallets</a></td></tr>
+      <tr><th>Multi-Coin-Wallets<br><small>Exodus, Trust Wallet, Edge und andere</small></th><td>Wenn Sie schon andere Kryptowährungen halten</td><td>Dash-Funktionen (CoinJoin, Identity, Benutzernamen) sind meist eingeschränkt oder fehlen</td><td>Websites der Entwickler</td></tr>
+    </tbody>
+  </table></div>
+  <p class="disclosure"><strong>Offenlegung.</strong> <a href="https://github.com/LexxXell">LexxXell</a> (Review, Beratung und Website dieses Leitfadens) hat an der Entwicklung von Dash Extension und Dash Desktop Wallet mitgewirkt und in Dash Electrum Fehler behoben, neue Funktionen entwickelt und die Protokollunterstützung aktualisiert.</p>
+  <aside class="callout good">
+    <p class="callout-title">Womit Einsteiger beginnen sollten</p>
+    <p>Für Zahlungen per Smartphone: Dash Wallet. Um Platform am Computer auszuprobieren (Identity, Benutzernamen, DashPay): Dash Desktop Wallet oder Dash Extension. Für große Beträge: eine Hardware-Wallet.</p>
+  </aside>
+  <p>Laden Sie Wallets nur über Links auf offiziellen Websites herunter: Gefälschte Apps und nachgeahmte Websites sind eine verbreitete Betrugsmasche. Die vollständige, aktuelle Liste der Wallets finden Sie auf <a href="https://www.dash.org/wallets/">dash.org/wallets</a>.</p>
+
+  <h3>Schritt 2. Die Seed-Phrase sichern</h3>
+  <ul>
+    <li>Schreiben Sie die 12 oder 24 Wörter in der richtigen Reihenfolge auf Papier.</li>
+    <li>Bewahren Sie sie an zwei sicheren Orten auf. Fotografieren oder verschicken Sie sie nicht.</li>
+    <li>Wenn Sie eine Passphrase festgelegt haben, notieren Sie sie und bewahren Sie sie getrennt von der Seed-Phrase auf: Ohne sie lässt sich der Zugriff nicht wiederherstellen.</li>
+    <li>Testen Sie die Wiederherstellung mit einem kleinen Betrag, bevor Sie größere Summen aufbewahren.</li>
+  </ul>
+
+  <h3>Schritt 3. DASH kaufen</h3>
+  <p>Eine Wallet ist kein Laden. Sie verwahrt Schlüssel, sie verkauft keine Coins. DASH können Sie an einer Börse oder bei einem Dienst kaufen und dann an Ihre Adresse übertragen. Viele mobile Wallets binden Kaufdienste von Drittanbietern ein (die App Dash Wallet nannte Coinbase, Uphold und Topper; die Verfügbarkeit hängt von Ihrer Region ab und kann sich ändern). Auch dann verkauft der Dienst die Coins, nicht die Wallet. Hat Ihre Wallet oder Erweiterung diese Funktion nicht, ist das normal: Kaufen Sie an einer Börse und senden Sie die Coins an Ihre Wallet-Adresse. Das ist die allgemeine Logik von Dash: Netzwerk und Wallet sind Infrastruktur, und der Tausch gegen normales Geld läuft immer über einen Vermittler.</p>
+  <ol>
+    <li>Wählen Sie einen Dienst, registrieren Sie sich und durchlaufen Sie die Identitätsprüfung (<dfn>KYC</dfn>, know your customer), falls verlangt: Das ist eine gesetzliche Pflicht der Börse, keine Anforderung von Dash oder der Wallet.</li>
+    <li>Kaufen Sie DASH mit Ihrer üblichen Währung oder einer anderen Kryptowährung.</li>
+    <li>Öffnen Sie in Ihrer Wallet „Empfangen“ und kopieren Sie die Adresse.</li>
+    <li>Wählen Sie an der Börse „DASH auszahlen“, fügen Sie die Adresse ein und prüfen Sie das Netzwerk (Dash) und den Betrag. Genauso können Sie DASH zurück an die Börse senden: Sie hat eine Einzahlungsadresse.</li>
+    <li>Senden Sie beim ersten Mal einen kleinen Betrag und prüfen Sie, dass er ankommt. Dank InstantSend dauert das Sekunden.</li>
+  </ol>
+  <aside class="callout faq">
+    <p class="callout-title">Warum steigt und fällt der Kurs von DASH?</p>
+    <p>Den Kurs bestimmt der Markt: Angebot und Nachfrage. Das Netzwerk und seine Funktionen hängen nicht vom Kurs ab, aber die Kosten von Gebühren und Diensten in normalem Geld ändern sich mit dem Wechselkurs. Überweisungen lassen sich nicht rückgängig machen, investieren Sie also kein Geld, dessen Verlust Sie sich nicht leisten können. Die Regeln für den Kauf von Krypto unterscheiden sich von Land zu Land.</p>
+  </aside>
+
+  <h3>Schritt 4. Die erste Zahlung</h3>
+  <ol>
+    <li>Der Empfänger zeigt eine Adresse oder einen QR-Code.</li>
+    <li>Sie wählen „Senden“, scannen den Code und geben den Betrag ein.</li>
+    <li>Prüfen Sie die Adresse (mindestens die ersten und letzten Zeichen), den Betrag und die Gebühr und bestätigen Sie. Signiert wird innerhalb der Wallet.</li>
+    <li>Der Empfänger sieht die Zahlung fast sofort: Das ist die InstantSend-Sperre.</li>
+  </ol>
+
+  <h3>Schritt 5. Platform ausprobieren</h3>
+  <ol>
+    <li>Installieren Sie Dash Evo Tool, Dash Desktop Wallet oder Dash Extension und wechseln Sie ins Testnet.</li>
+    <li>Holen Sie sich Test-Coins von einem <dfn>Faucet</dfn>, einer Website, die Coins des Testnetzes kostenlos ausgibt. Die aktuelle Adresse finden Sie in der Dokumentation.</li>
+    <li>Erstellen Sie eine Identity und registrieren Sie einen Namen.</li>
+    <li>Probieren Sie DashPay aus: Legen Sie ein Profil an und senden Sie eine Kontaktanfrage. Dash Desktop Wallet hat DashPay bereits; in Dash Evo Tool brauchen Sie die Vorabversion 1.0.</li>
+    <li>Erstellen Sie in Dash Evo Tool einen einfachen Token mit den strengsten Einstellungen. Wenn Sie neugierig sind, öffnen Sie seinen Vertrag und sehen Sie sich an, wie die Regeln geschrieben sind.</li>
+  </ol>
+
+  <h3>Sicherheits-Checkliste</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Was</th><th>Warum</th></tr></thead>
+    <tbody>
+      <tr><th>Geben Sie Seed-Phrase und private Schlüssel nie preis</th><td>Sie geben vollen Zugriff auf das Geld</td></tr>
+      <tr><th>Prüfen Sie die Adresse vor dem Senden</th><td>Eine Überweisung lässt sich nicht rückgängig machen</td></tr>
+      <tr><th>Laden Sie Apps nur von offiziellen Seiten</th><td>Krypto zieht viele Fälschungen an</td></tr>
+      <tr><th>Nutzen Sie für große Beträge eine Hardware-Wallet</th><td>Die Schlüssel verlassen das Gerät nie</td></tr>
+      <tr><th>Ignorieren Sie „Support“ in Direktnachrichten</th><td>Echter Support fragt nie nach einer Seed-Phrase</td></tr>
+      <tr><th>Folgen Sie keinen Versprechen garantierter Gewinne</th><td>Das ist ein typisches Betrugsmerkmal</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 data-toc="Zeichenfolgen erkennen">Spickzettel: eine Zeichenfolge erkennen</h3>
+  <p>Wallets, Explorer und Anleitungen zeigen allerlei lange Zeichenfolgen. Ihr Aussehen verrät, womit Sie es zu tun haben und ob Sie sie gefahrlos teilen können. Beispiele für jede Zeichenfolge finden Sie in den passenden Teilen dieses Leitfadens.</p>
+  <div class="table-wrap"><table class="cheatsheet">
+    <thead><tr><th>So sieht es aus</th><th>Was es ist</th><th>Teilen?</th></tr></thead>
+    <tbody>
+      <tr><td>12 oder 24 englische Wörter</td><td>Seed-Phrase</td><td class="no">Niemals</td></tr>
+      <tr><td><code>X…</code> oder <code>7…</code>, 34 Zeichen</td><td>Dash-Adresse</td><td class="yes">Ja</td></tr>
+      <tr><td><code>y…</code>, 34 Zeichen</td><td>Testnetz-Adresse</td><td class="yes">Ja</td></tr>
+      <tr><td><code>X…</code>, 52 Zeichen</td><td>Privater Schlüssel (beginnt auch mit X, ist aber länger als eine Adresse)</td><td class="no">Niemals</td></tr>
+      <tr><td><code>02…</code> oder <code>03…</code>, 66 Zeichen 0–9, a–f</td><td>Öffentlicher Schlüssel</td><td class="yes">Ja</td></tr>
+      <tr><td><code>xpub…</code>, 111 Zeichen</td><td>Erweiterter öffentlicher Schlüssel</td><td>Mit Vorsicht: verrät alle Adressen</td></tr>
+      <tr><td><code>xprv…</code>, 111 Zeichen</td><td>Erweiterter privater Schlüssel</td><td class="no">Niemals</td></tr>
+      <tr><td>64 Zeichen 0–9, a–f</td><td>TXID, Block-Hash, proTxHash. Ein privater Schlüssel in Hexadezimalform sieht genauso aus</td><td>Ja bei TXID oder Hash. Niemals, wenn das Programm es privaten Schlüssel oder Geheimnis nennt</td></tr>
+      <tr><td>96 Zeichen 0–9, a–f</td><td>Öffentlicher BLS-Schlüssel des Operators</td><td class="yes">Ja</td></tr>
+      <tr><td>43–44 Buchstaben und Ziffern</td><td>Identity ID, Vertrags- oder Dokument-ID</td><td class="yes">Ja</td></tr>
+      <tr><td><code>dash1…</code> oder <code>tdash1…</code></td><td>Platform-Adresse</td><td class="yes">Ja</td></tr>
+      <tr><td><code>name.dash</code></td><td>DPNS-Name</td><td class="yes">Ja</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============================ PART 9 ============================ -->
+<section class="part" id="part-9" data-toc="Glossar" data-num="9">
+  <div class="part-head">
+    <span class="part-num">09</span>
+    <span class="kicker">Teil 9 / Glossar</span>
+    <h2>Glossar</h2>
+    <p class="part-lead">Die englischen Begriffe, wie sie in Wallets und Dokumentation vorkommen, alphabetisch und mit Übersetzung.</p>
+  </div>
+
+  <div class="glossary">
+    <div class="glossary-letter">A</div>
+    <dl class="glossary-entry" id="g-address"><dt>Address<span>Adresse</span></dt><dd>Zahlungsdaten zum Empfangen von Geld. Wird aus einem öffentlichen Schlüssel abgeleitet. Darf veröffentlicht werden. Im Hauptnetz beginnt sie mit X oder 7, im Testnetz mit y.</dd></dl>
+    <dl class="glossary-entry"><dt>Asset lock</dt><dd>Sperren von DASH auf Core, um Credits auf Platform zu erzeugen.</dd></dl>
+    <dl class="glossary-entry"><dt>Asset unlock</dt><dd>Rücktausch von Credits von Platform in DASH auf Core.</dd></dl>
+    <div class="glossary-letter">B</div>
+    <dl class="glossary-entry"><dt>Block</dt><dd>Eine Seite des gemeinsamen Kassenbuchs: eine Menge geprüfter Transaktionen.</dd></dl>
+    <dl class="glossary-entry"><dt>Block explorer<span>Block-Explorer</span></dt><dd>Eine Website, die den Inhalt der Blockchain zeigt: Blöcke, Transaktionen, Adressen.</dd></dl>
+    <dl class="glossary-entry"><dt>Blockchain</dt><dd>Eine Kette von Blöcken, gespeichert auf vielen Nodes.</dd></dl>
+    <dl class="glossary-entry"><dt>BLS</dt><dd>Ein Signaturtyp, mit dem sich die Signaturen von Beteiligten zu einer zusammenfassen lassen. Genutzt von Quoren und vom Operator-Schlüssel.</dd></dl>
+    <div class="glossary-letter">C</div>
+    <dl class="glossary-entry"><dt>ChainLock</dt><dd>Eine Quorum-Signatur, die einen Block festschreibt und vor dem Umschreiben der Historie schützt.</dd></dl>
+    <dl class="glossary-entry"><dt>CoinJoin</dt><dd>Optionales Mischen von Coins für mehr Privatsphäre.</dd></dl>
+    <dl class="glossary-entry"><dt>Collateral<span>Sicherheitsleistung</span></dt><dd>Gesperrte Coins (1000 DASH für einen Masternode oder 4000 DASH für einen Evonode), die für den Betrieb des Nodes nötig sind. Sie bleiben auf der Adresse des Eigentümers.</dd></dl>
+    <dl class="glossary-entry"><dt>Credits</dt><dd>Die Zahlungseinheit auf Platform. 1 DASH = 100 Milliarden Credits.</dd></dl>
+    <div class="glossary-letter">D</div>
+    <dl class="glossary-entry"><dt>DAPI</dt><dd>Dezentrale API für den Zugriff auf Core und Platform.</dd></dl>
+    <dl class="glossary-entry"><dt>dApp</dt><dd>Eine dezentrale Anwendung, die ihre Daten im Netzwerk speichert.</dd></dl>
+    <dl class="glossary-entry"><dt>Dashmate</dt><dd>Ein Docker-basiertes Werkzeug, das Dash Core und die Platform-Dienste auf einem Evonode-Server installiert und einrichtet.</dd></dl>
+    <dl class="glossary-entry"><dt>DashPay</dt><dd>Ein Vertrag und eine Wallet-Funktion, um Menschen per Name zu bezahlen, ohne Adressen auszutauschen.</dd></dl>
+    <dl class="glossary-entry"><dt>Data contract<span>Datenvertrag</span></dt><dd>Das Datenschema einer Anwendung auf Platform.</dd></dl>
+    <dl class="glossary-entry"><dt>Derivation path<span>Ableitungspfad</span></dt><dd>Die Position eines Schlüssels im Baum der aus einer Seed-Phrase abgeleiteten Schlüssel.</dd></dl>
+    <dl class="glossary-entry"><dt>DKG</dt><dd>Verteilte Schlüsselerzeugung: der Vorgang, bei dem der gemeinsame Schlüssel eines Quorums entsteht.</dd></dl>
+    <dl class="glossary-entry"><dt>DMT</dt><dd>Dash Masternode Tool: eine Anwendung zur Registrierung von Masternodes und Evonodes, praktisch zusammen mit einer Hardware-Wallet.</dd></dl>
+    <dl class="glossary-entry"><dt>Document<span>Dokument</span></dt><dd>Ein Anwendungseintrag auf Platform: ein Profil, eine Nachricht usw.</dd></dl>
+    <dl class="glossary-entry"><dt>DPNS</dt><dd>Der Namensdienst von Dash Platform. Namen sehen aus wie alice.dash.</dd></dl>
+    <dl class="glossary-entry"><dt>Duff</dt><dd>Die kleinste Einheit von DASH: ein Hundertmillionstel. 1 Duff = 1000 Credits.</dd></dl>
+    <div class="glossary-letter">E</div>
+    <dl class="glossary-entry"><dt>Epoch<span>Epoche</span></dt><dd>Der Auszahlungszeitraum von Platform: 9,125 Tage.</dd></dl>
+    <dl class="glossary-entry"><dt>Evonode</dt><dd>Eine besondere Art von Masternode mit einem Collateral von 4000 DASH, die Platform betreibt.</dd></dl>
+    <dl class="glossary-entry"><dt>Extended public key<span>erweiterter öffentlicher Schlüssel, xpub</span></dt><dd>Ein Schlüssel, aus dem viele Wallet-Adressen abgeleitet werden. Beginnt mit xpub; er verrät alle Adressen, also teilen Sie ihn mit Vorsicht.</dd></dl>
+    <div class="glossary-letter">F</div>
+    <dl class="glossary-entry"><dt>Faucet</dt><dd>Eine Website, die Coins des Testnetzes kostenlos ausgibt.</dd></dl>
+    <div class="glossary-letter">G</div>
+    <dl class="glossary-entry"><dt>Governance</dt><dd>Das Dash-System aus Proposals und Abstimmungen, das die Treasury verteilt.</dd></dl>
+    <div class="glossary-letter">H</div>
+    <dl class="glossary-entry"><dt>Hash</dt><dd>Ein digitaler Fingerabdruck von Daten mit fester Länge.</dd></dl>
+    <dl class="glossary-entry"><dt>Hashrate</dt><dd>Die Geschwindigkeit, mit der ein Miner oder das Netzwerk Hashes berechnet.</dd></dl>
+    <dl class="glossary-entry"><dt>HD wallet<span>HD-Wallet</span></dt><dd>Eine Wallet, die aus einer einzigen Seed-Phrase einen Baum von Schlüsseln aufbaut.</dd></dl>
+    <div class="glossary-letter">I</div>
+    <dl class="glossary-entry"><dt>Identity</dt><dd>Ein Nutzerkonto im Platform-Netzwerk.</dd></dl>
+    <dl class="glossary-entry"><dt>InstantSend</dt><dd>Eine automatische Quorum-Sperre einer Transaktion, die sie in etwa 2 Sekunden verlässlich macht.</dd></dl>
+    <div class="glossary-letter">K</div>
+    <dl class="glossary-entry"><dt>KYC</dt><dd>Know your customer: die Identitätsprüfung eines Kunden durch eine Börse.</dd></dl>
+    <div class="glossary-letter">L</div>
+    <dl class="glossary-entry"><dt>LLMQ</dt><dd>Long-living masternode quorum: eine temporäre Gruppe von Masternodes, die Netzwerkaktionen signiert.</dd></dl>
+    <div class="glossary-letter">M</div>
+    <dl class="glossary-entry"><dt>Mainnet / Testnet / Devnet</dt><dd>Das Hauptnetz mit echtem Geld, das Testnetz mit „Spielgeld“ und Entwicklernetze.</dd></dl>
+    <dl class="glossary-entry"><dt>Masternode</dt><dd>Ein Server mit einem Collateral von 1000 DASH, der Netzwerkdienste erbringt.</dd></dl>
+    <dl class="glossary-entry"><dt>Mining</dt><dd>Das Erzeugen von Blöcken durch Rechenarbeit gegen eine Belohnung.</dd></dl>
+    <dl class="glossary-entry"><dt>Mining pool<span>Mining-Pool</span></dt><dd>Eine Gruppe von Minern, die gemeinsam nach Blöcken suchen und die Belohnung nach Beitrag teilen.</dd></dl>
+    <div class="glossary-letter">N</div>
+    <dl class="glossary-entry"><dt>Node<span>Knoten</span></dt><dd>Ein Computer im Netzwerk, der eine Kopie der Daten hält.</dd></dl>
+    <div class="glossary-letter">O</div>
+    <dl class="glossary-entry"><dt>Orchard</dt><dd>Eine Verschlüsselungstechnologie aus Zcash, auf der der Shielded Pool von Platform aufbaut.</dd></dl>
+    <div class="glossary-letter">P</div>
+    <dl class="glossary-entry"><dt>Passphrase</dt><dd>Eine optionale Ergänzung zur Seed-Phrase. Ohne sie ist eine wiederhergestellte Wallet eine andere, leere Wallet.</dd></dl>
+    <dl class="glossary-entry"><dt>Platform address<span>Platform-Adresse</span></dt><dd>Eine Adresse, um Credits ohne Identity zu halten und zu übertragen. Beginnt mit dash (Hauptnetz) oder tdash (Testnetze).</dd></dl>
+    <dl class="glossary-entry"><dt>PoSe ban</dt><dd>Das Aussetzen der Auszahlungen an einen Masternode, der seine Aufgaben schlecht erfüllt.</dd></dl>
+    <dl class="glossary-entry"><dt>Premium name<span>Premium-Name</span></dt><dd>Ein DPNS-Name mit 3–19 Zeichen nur aus lateinischen Buchstaben, den Ziffern 0 und 1 und Bindestrichen. Über ihn stimmen die Nodes zwei Wochen lang ab.</dd></dl>
+    <dl class="glossary-entry"><dt>Private key<span>privater Schlüssel</span></dt><dd>Ein geheimer Schlüssel zum Signieren von Transaktionen.</dd></dl>
+    <dl class="glossary-entry"><dt>Proof of Service<span>PoSe</span></dt><dd>Das Prinzip, Masternodes für ihre Dienste zu bezahlen und sie dafür in die Pflicht zu nehmen.</dd></dl>
+    <dl class="glossary-entry"><dt>Proof of Work<span>Arbeitsnachweis</span></dt><dd>Der Schutz des Netzwerks durch Rechenarbeit.</dd></dl>
+    <dl class="glossary-entry"><dt>ProRegTx</dt><dd>Die Registrierungstransaktion eines Masternodes.</dd></dl>
+    <dl class="glossary-entry"><dt>proTxHash</dt><dd>Die Kennung der Registrierungstransaktion eines Nodes. Sie entspricht der ID der Identity des Nodes auf Platform.</dd></dl>
+    <dl class="glossary-entry"><dt>ProUpServTx</dt><dd>Eine Service-Transaktion, die die Serverdaten eines Masternodes aktualisiert und einen PoSe Ban aufhebt.</dd></dl>
+    <dl class="glossary-entry"><dt>Public key<span>öffentlicher Schlüssel</span></dt><dd>Ein Schlüssel zum Prüfen von Signaturen. Darf geteilt werden.</dd></dl>
+    <div class="glossary-letter">Q</div>
+    <dl class="glossary-entry"><dt>Quorum</dt><dd>Eine Gruppe von Teilnehmern, die eine Entscheidung signiert, wenn genügend von ihnen zustimmen.</dd></dl>
+    <div class="glossary-letter">S</div>
+    <dl class="glossary-entry"><dt>Seed phrase<span>Seed-Phrase</span></dt><dd>12 oder 24 Wörter, mit denen sich eine Wallet wiederherstellen lässt.</dd></dl>
+    <dl class="glossary-entry"><dt>Shielded pool</dt><dd>Ein privater Pool von Credits auf Platform, basierend auf Orchard.</dd></dl>
+    <dl class="glossary-entry"><dt>State transition<span>Zustandsübergang</span></dt><dd>Eine signierte Operation, die den Zustand von Platform ändert.</dd></dl>
+    <dl class="glossary-entry"><dt>Superblock</dt><dd>Ein Block, in dem das Budget für genehmigte Proposals ausgezahlt wird.</dd></dl>
+    <div class="glossary-letter">T</div>
+    <dl class="glossary-entry"><dt>Tenderdash</dt><dd>Der Konsensmechanismus von Platform, basierend auf Tendermint.</dd></dl>
+    <dl class="glossary-entry"><dt>Token</dt><dd>Eine digitale Recheneinheit auf Platform mit Regeln, die in einem Vertrag festgelegt sind.</dd></dl>
+    <dl class="glossary-entry"><dt>Tombstone</dt><dd>Die dauerhafte Stilllegung eines Premium-Namens.</dd></dl>
+    <dl class="glossary-entry"><dt>Transaction<span>Transaktion</span></dt><dd>Eine signierte Nachricht, die Mittel überträgt.</dd></dl>
+    <dl class="glossary-entry"><dt>TXID</dt><dd>Transaktionskennung: 64 Zeichen aus Ziffern und den Buchstaben a–f.</dd></dl>
+    <div class="glossary-letter">U</div>
+    <dl class="glossary-entry"><dt>UTXO</dt><dd>Nicht ausgegebener Transaktionsausgang: ein „Geldschein“ in der Core-Blockchain.</dd></dl>
+    <div class="glossary-letter">V</div>
+    <dl class="glossary-entry"><dt>Validator</dt><dd>Ein Teilnehmer, der über Platform-Blöcke abstimmt.</dd></dl>
+    <div class="glossary-letter">X</div>
+    <dl class="glossary-entry"><dt>X11 / ASIC</dt><dd>Der Mining-Algorithmus von Dash und das Spezialgerät dafür.</dd></dl>
+  </div>
+</section>
+
+<!-- ============================ APPENDIX ============================ -->
+<section class="part" id="appendix" data-toc="Evonode einrichten" data-num="A">
+  <div class="part-head">
+    <span class="part-num">A</span>
+    <span class="kicker">Anhang / Evonode</span>
+    <h2>Evonode einrichten</h2>
+    <p class="part-lead">Nur für Node-Betreiber und Entwickler.</p>
+  </div>
+
+  <p>Diese Anleitung richtet sich an alle, die selbst einen Evonode betreiben wollen. Für die Nutzung von Dash ist sie nicht nötig. Parameter (Ports, Versionen, Pakete) ändern sich, prüfen Sie die aktuellen Werte daher immer in der offiziellen Dokumentation Evonode Setup auf <a href="https://docs.dash.org/">docs.dash.org</a>. Manche Anleitungen im Internet sind veraltet: Heute führt der Hauptweg über Dash Masternode Tool für die Registrierung und dashmate für die Servereinrichtung.</p>
+
+  <h3>Was Sie brauchen</h3>
+  <ul>
+    <li>Ein Collateral von genau 4000 DASH als einzelner nicht ausgegebener Ausgang auf einer eigenen Adresse (nach dem Senden 15 Bestätigungen abwarten). Zusätzliche 1000 DASH sind nicht nötig.</li>
+    <li>Einen Linux-Server (am besten einen VPS, einen gemieteten virtuellen Server) mit öffentlicher IPv4-Adresse und offenen Ports 9999, 443, 26656 und 80.</li>
+    <li><dfn>Dash Masternode Tool (DMT)</dfn> für die Registrierung, am besten zusammen mit einer Hardware-Wallet.</li>
+    <li><dfn>Dashmate</dfn>, ein Werkzeug auf Basis von Docker (einem System, das Programme in isolierten Containern ausführt), das Dash Core und die Platform-Dienste installiert.</li>
+    <li>Ein SSL-Zertifikat für eine sichere Verbindung (empfohlen wird Let's Encrypt).</li>
+  </ul>
+
+  <h3>Schlüssel</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Schlüssel</th><th>Rolle</th></tr></thead>
+    <tbody>
+      <tr><th>Collateral</th><td>Die Adresse mit einem einzelnen Ausgang von 4000 DASH</td></tr>
+      <tr><th>Owner</th><td>Steuert den Node</td></tr>
+      <tr><th>Operator (BLS)</th><td>Der Serverschlüssel, der in dashmate eingetragen wird</td></tr>
+      <tr><th>Voting</th><td>Abstimmung</td></tr>
+      <tr><th>Platform Node key</th><td>Der Schlüssel für das P2P-Netz von Platform. Speichern Sie Platform Node ID und Schlüssel</td></tr>
+      <tr><th>Payout</th><td>Die Auszahlungsadresse (keine Hardware-Wallet-Adresse, wenn Sie Platform-Credits auszahlen müssen: DMT unterstützt das noch nicht)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Schritte</h3>
+  <ol>
+    <li>Bereiten Sie den Server vor und öffnen Sie die Ports.</li>
+    <li>Senden Sie genau 4000 DASH an eine neue Adresse und warten Sie 15 Bestätigungen ab.</li>
+    <li>Erzeugen Sie in DMT die Schlüssel (Owner, Operator, Voting, Platform Node), legen Sie die Platform-Ports fest und registrieren Sie den Node mit einer ProRegTx-Transaktion.</li>
+    <li>Installieren Sie dashmate, führen Sie <code>dashmate setup</code> aus und tragen Sie den BLS-Schlüssel und den Platform-Schlüssel ein.</li>
+    <li>Besorgen Sie ein SSL-Zertifikat und starten Sie den Node mit <code>dashmate start</code>.</li>
+    <li>Prüfen Sie den Status des Nodes und beobachten Sie seinen PoSe Score.</li>
+  </ol>
+  <p>Betreibt ein Hosting-Operator den Node, kann der Operator den BLS-Operatorschlüssel erzeugen, und der Eigentümer legt in der ProRegTx den Anteil des Operators an der Belohnung fest. Die Auszahlungsadresse des Operators wird mit einer separaten ProUpServTx-Transaktion festgelegt.</p>
+</section>
