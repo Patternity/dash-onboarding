@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Patternity/dash-platform-deploy/master/schema/config.schema.json",
+  "name": "dashabc",
+  "network": "mainnet",
+  "directory": "dist",
+  "build": "DASH_PLATFORM=1 node scripts/build.mjs --html-only",
+  "exclude": [
+    "/assets/og/*",
+    "/downloads/*.pdf"
+  ],
+  "elsewhere": [
+    {
+      "match": "/downloads/dashabc-en.pdf",
+      "places": [
+        "https://dashabc.page{path}"
+      ]
+    },
+    {
+      "match": "/downloads/dashabc-ru.pdf",
+      "places": [
+        "https://dashabc.page{path}"
+      ]
+    },
+    {
+      "match": "/downloads/dashabc-es.pdf",
+      "places": [
+        "https://dashabc.page{path}"
+      ]
+    },
+    {
+      "match": "/downloads/dashabc-pt-BR.pdf",
+      "places": [
+        "https://dashabc.page{path}"
+      ]
+    },
+    {
+      "match": "/downloads/dashabc-de.pdf",
+      "places": [
+        "https://dashabc.page{path}"
+      ]
+    },
+    {
+      "match": "/downloads/dashabc-fr.pdf",
+      "places": [
+        "https://dashabc.page{path}"
+      ]
+    },
+    {
+      "match": "/downloads/dashabc-it.pdf",
+      "places": [
+        "https://dashabc.page{path}"
+      ]
+    },
+    {
+      "match": "/downloads/dashabc-uk.pdf",
+      "places": [
+        "https://dashabc.page{path}"
+      ]
+    }
+  ],
+  "maxCost": "0.3"
+}

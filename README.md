@@ -190,3 +190,22 @@ page per language (`/faucet/`). Testnet DASH has no monetary value. Until
 `faucet.api_url` and `faucet.turnstile_site_key` are set in
 `src/languages.json`, the faucet page says it is not launched and the guide
 does not link to it. Setup and design: [faucet/README.md](faucet/README.md).
+
+## Dash Platform copy
+
+The same source is also published to Dash Platform as `dashabc.dash.site`, through
+`.github/workflows/dash-platform.yml` (on a published release, or by hand) and
+[dash-platform-deploy](https://github.com/Patternity/dash-platform-deploy). The two channels are
+independent: GitHub Pages keeps its own workflow, and dash.site reads the guide from Dash Platform
+in the visitor's browser, checking proofs and hashes, with no server of ours in between.
+
+- `DASH_PLATFORM=1 node scripts/build.mjs --html-only` builds the Platform copy: the pages without
+  PDFs and link-preview images, and PDF links that open the file (Chrome saves `download` links
+  without asking the dash.site verifier).
+- `dash-platform-deploy.json` keeps the PDFs off Platform: Platform stores their size and SHA-256,
+  and the browser fetches them from dashabc.page and checks them. Storing them would cost about
+  4 DASH every time they are rebuilt.
+- The pages, all languages included, are about 0.5 MB once compressed: a first publish costs
+  about 0.17 DASH; a change to one language re-uploads only that language.
+- The faucet page calls the faucet API, which must allow `https://dashabc.dash.site` (CORS and
+  the Turnstile widget's hostnames); see `faucet/wrangler.jsonc`.
