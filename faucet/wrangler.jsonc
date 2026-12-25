@@ -15,8 +15,8 @@
   "triggers": { "crons": ["*/5 * * * *"] },
   "observability": { "enabled": true },
   "vars": {
-    "ALLOWED_ORIGINS": "https://dashabc.page,https://dashabc.dash.site",
-    "TURNSTILE_HOSTNAMES": "dashabc.page,dashabc.dash.site",
+    "ALLOWED_ORIGINS": "https://dashabc.page,https://dashabc123.dash.site,https://dashabc.dash.site",
+    "TURNSTILE_HOSTNAMES": "dashabc.page,dashabc123.dash.site,dashabc.dash.site",
     "FAUCET_PAUSED": "false",
     "PAYOUT_DASH": "0.5",
     "FREE_DAILY_DASH": "10",

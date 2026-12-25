@@ -1,5 +1,5 @@
 name: Deploy to Dash Platform
-# Publishes the guide to Dash Platform as dashabc.dash.site when a release is published, or on
+# Publishes the guide to Dash Platform as dashabc123.dash.site when a release is published, or on
 # demand. GitHub Pages (dashabc.page) keeps its own workflow and does not depend on this one.
 #
 # The Platform copy keeps the PDFs off Platform: it stores their size and SHA-256, and visitors'
@@ -7,7 +7,8 @@ name: Deploy to Dash Platform
 # deploy of the same commit has finished, so dashabc.page already serves those exact PDFs.
 #
 # Secrets in the "dash-platform" environment: DASH_IDENTITY_ID and DASH_DEPLOY_KEY, a key from
-# "dash-platform-deploy key create": limited to Dash Sites, with its own budget and expiry.
+# setup-identity or "dash-platform-deploy key create": limited to Dash Sites, with its own budget
+# and expiry.
 on:
   release:
     types: [published]
