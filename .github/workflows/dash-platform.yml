@@ -41,7 +41,7 @@ jobs:
       - name: Check that no secret reached the site
         run: node scripts/check-secrets.mjs dist
       - name: Deploy to Dash Platform
-        uses: Patternity/dash-platform-deploy@b7d010ecc125fcd4b788add2073eb6e8dd207f1a # v0.1.0
+        uses: Patternity/dash-platform-deploy@c77f39334733f0549b54dc05122d9dce50d0da8c # v0.1.1
         with:
           identity-id: ${{ secrets.DASH_IDENTITY_ID }}
           private-key: ${{ secrets.DASH_DEPLOY_KEY }}
