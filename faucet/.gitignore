@@ -4,3 +4,4 @@ dist/
 .dev.vars
 hot-wallet.wif
 *.wif
+admin-token.txt

@@ -59,7 +59,7 @@
     }
   ],
   "faucet": {
-    "api_url": "",
-    "turnstile_site_key": ""
+    "api_url": "https://dashabc-faucet.lexxxell007.workers.dev",
+    "turnstile_site_key": "0x4AAAAAAHAkUM4vFxZJ6m__"
   }
 }
