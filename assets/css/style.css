@@ -1218,3 +1218,5 @@ table.wallets { table-layout: fixed; }
 .faucet-stats dt { color: var(--ink-2); font-size: .85rem; }
 .faucet-stats dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
 @media print { .faucet-cta, .topbar-faucet { display: none !important; } }
+/* The grid's display rule would otherwise override the hidden attribute when the API is unreachable */
+.faucet [hidden] { display: none !important; }

@@ -305,7 +305,11 @@ for (const lang of languages) {
     content,
   };
 
-  const page = render(layout, vars, `src/layout.html (${lang.code})`);
+  let page = render(layout, vars, `src/layout.html (${lang.code})`);
+  // DASH_PLATFORM=1 builds the copy published to Dash Platform. Chrome saves links that carry the
+  // download attribute without asking the dash.site service worker, so visitors would get its
+  // loading page instead of the PDF; there the links open the file instead.
+  if (process.env.DASH_PLATFORM === "1") page = page.replace(/(<a\b[^>]*?)\sdownload(?=[\s>])/g, "$1");
   await mkdir(outDir, { recursive: true });
   const pagePath = path.join(outDir, "index.html");
   await writeFile(pagePath, page);

@@ -1,0 +1,48 @@
+name: Deploy to Dash Platform
+# Publishes the guide to Dash Platform as dashabc.dash.site when a release is published, or on
+# demand. GitHub Pages (dashabc.page) keeps its own workflow and does not depend on this one.
+#
+# The Platform copy keeps the PDFs off Platform: it stores their size and SHA-256, and visitors'
+# browsers fetch them from dashabc.page and check them. The deploy therefore runs after the Pages
+# deploy of the same commit has finished, so dashabc.page already serves those exact PDFs.
+#
+# Secrets in the "dash-platform" environment: DASH_IDENTITY_ID and DASH_DEPLOY_KEY, a key from
+# "dash-platform-deploy key create": limited to Dash Sites, with its own budget and expiry.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Estimate only, do not pay
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: dash-platform
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: dash-platform
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build the Platform copy (pages without PDFs, links open the PDFs)
+        run: DASH_PLATFORM=1 node scripts/build.mjs --html-only
+      - name: Check that no secret reached the site
+        run: node scripts/check-secrets.mjs dist
+      - name: Deploy to Dash Platform
+        uses: Patternity/dash-platform-deploy@v1
+        with:
+          identity-id: ${{ secrets.DASH_IDENTITY_ID }}
+          private-key: ${{ secrets.DASH_DEPLOY_KEY }}
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry-run || 'false' }}
