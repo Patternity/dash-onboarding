@@ -193,11 +193,13 @@ does not link to it. Setup and design: [faucet/README.md](faucet/README.md).
 
 ## Dash Platform copy
 
-The same source is also published to Dash Platform as `dashabc.dash.site`, through
+The same source is also published to Dash Platform as `dashabc123.dash.site`, through
 `.github/workflows/dash-platform.yml` (on a published release, or by hand) and
 [dash-platform-deploy](https://github.com/Patternity/dash-platform-deploy). The two channels are
 independent: GitHub Pages keeps its own workflow, and dash.site reads the guide from Dash Platform
-in the visitor's browser, checking proofs and hashes, with no server of ours in between.
+in the visitor's browser, checking proofs and hashes, with no server of ours in between. The
+short name `dashabc` is contested and goes through a masternode vote; once it is ours, the
+`name` in `dash-platform-deploy.json` moves to it.
 
 - `DASH_PLATFORM=1 node scripts/build.mjs --html-only` builds the Platform copy: the pages without
   PDFs and link-preview images, and PDF links that open the file (Chrome saves `download` links
@@ -205,7 +207,10 @@ in the visitor's browser, checking proofs and hashes, with no server of ours in 
 - `dash-platform-deploy.json` keeps the PDFs off Platform: Platform stores their size and SHA-256,
   and the browser fetches them from dashabc.page and checks them. Storing them would cost about
   4 DASH every time they are rebuilt.
+- The identity, the names and the deploy key come from a one-time run of
+  [setup-identity](https://github.com/Patternity/dash-platform-deploy/tree/master/tools/setup-identity).
 - The pages, all languages included, are about 0.5 MB once compressed: a first publish costs
   about 0.17 DASH; a change to one language re-uploads only that language.
-- The faucet page calls the faucet API, which must allow `https://dashabc.dash.site` (CORS and
-  the Turnstile widget's hostnames); see `faucet/wrangler.jsonc`.
+- The faucet page calls the faucet API, which must allow `https://dashabc123.dash.site` and
+  `https://dashabc.dash.site` (CORS and the Turnstile widget's hostnames); see
+  `faucet/wrangler.jsonc`.

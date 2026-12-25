@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/Patternity/dash-platform-deploy/master/schema/config.schema.json",
-  "name": "dashabc",
+  "name": "dashabc123",
   "network": "mainnet",
   "directory": "dist",
   "build": "DASH_PLATFORM=1 node scripts/build.mjs --html-only",
