@@ -1,0 +1,8 @@
+# Local development only. Copy to .dev.vars (ignored by git).
+# Turnstile test secret that always passes; the matching test site key is 1x00000000000000000000AA.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# A testnet WIF created with `npm run wallet:new`. Never a mainnet key.
+HOT_WALLET_WIF=
+ADMIN_TOKEN=
+ALLOWED_ORIGINS=http://localhost:8080
+TURNSTILE_HOSTNAMES=

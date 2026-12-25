@@ -1,0 +1,34 @@
+name: Faucet watch
+# Hourly check of the Community Faucet. The run fails, and GitHub emails the
+# failure, when the hot wallet needs a refill (refillWarning), the faucet is
+# paused or degraded, or its status cannot be read. Set the repository variable
+# FAUCET_STATUS_URL (for example https://dashabc-faucet.<account>.workers.dev/api/status)
+# to turn it on.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  watch:
+    if: vars.FAUCET_STATUS_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the faucet status
+        env:
+          STATUS_URL: ${{ vars.FAUCET_STATUS_URL }}
+        run: |
+          curl --silent --show-error --fail --max-time 20 --retry 3 --retry-all-errors --retry-delay 10 "$STATUS_URL" -o status.json
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            const s = JSON.parse(readFileSync("status.json", "utf8"));
+            const dash = (duffs) => (duffs / 1e8).toFixed(2);
+            console.log(`availability ${s.availability}, balance ${dash(s.operationalBalance)} tDASH, ` +
+              `${dash(s.avgDailySpend ?? 0)} tDASH/day over the past week, runway ${s.runwayDays ?? "n/a"} days`);
+            const problems = [];
+            if (s.refillWarning) problems.push(`refill the hot wallet from the Testnet Reserve (${s.refillWarning})`);
+            if (["paused", "degraded", "not_configured"].includes(s.availability)) problems.push(`availability is ${s.availability}`);
+            for (const p of problems) console.log(`::error title=Faucet needs attention::${p}`);
+            process.exit(problems.length ? 1 : 0);
+          '

@@ -1,0 +1,67 @@
+name: Faucet
+# Tests the Community Faucet Worker on every change to faucet/ and deploys it
+# from master when the CLOUDFLARE_API_TOKEN secret is set (or on manual run).
+on:
+  push:
+    branches: [master]
+    paths: ["faucet/**", ".github/workflows/faucet.yml"]
+  pull_request:
+    branches: [master]
+    paths: ["faucet/**", ".github/workflows/faucet.yml"]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: faucet-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    working-directory: faucet
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: faucet/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - name: Unit and mock tests
+        run: npm test
+      - name: Bundle for the Workers runtime
+        run: npm run build
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    environment: faucet
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: faucet/package-lock.json
+      - run: npm ci --ignore-scripts
+      - name: Deploy the Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "CLOUDFLARE_API_TOKEN is not set; skipping the deploy."
+            exit 0
+          fi
+          npx wrangler deploy

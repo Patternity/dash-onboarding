@@ -1154,3 +1154,67 @@ table.wallets { table-layout: fixed; }
   cursor: pointer;
 }
 .mdash-preview output { flex-basis: 100%; color: var(--ink-2); }
+
+/* ---------- Community Faucet ---------- */
+/* Logical properties keep the layout correct in right-to-left languages. */
+.faucet-cta {
+  margin-block: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--good);
+  border-radius: var(--radius);
+  background: var(--good-bg);
+}
+.faucet-cta p { margin-block: .25rem; }
+.faucet-cta-title { font-weight: 700; }
+
+.faucet-page { background: var(--soft); }
+.faucet { max-width: 1100px; margin-inline: auto; padding: calc(var(--topbar-h) + 2rem) 1.25rem 3rem; }
+.faucet-hero { margin-block-end: 1.5rem; }
+.faucet-hero h1 { margin-block: .35rem .5rem; }
+.faucet-lead { font-size: 1.1rem; max-width: 60ch; }
+.faucet-novalue {
+  display: inline-block;
+  padding: .6rem .9rem;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  border-inline-start: 4px solid var(--warn);
+}
+.faucet-offline { padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); }
+.faucet-grid { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 760px) { .faucet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.faucet-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.faucet-card h2 { font-size: 1.2rem; margin-block: 0 .75rem; }
+.faucet-stats { grid-column: 1 / -1; }
+.faucet-form label { display: block; font-weight: 600; margin-block-end: .35rem; }
+.faucet-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  font: inherit;
+  font-family: var(--mono);
+  text-align: start;
+}
+.faucet-form input:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.faucet-hint { color: var(--ink-2); font-size: .9rem; margin-block: .35rem .75rem; }
+.faucet-turnstile { min-height: 65px; margin-block: .5rem; }
+.faucet-form .btn[disabled] { opacity: .55; cursor: not-allowed; }
+.faucet-result { min-height: 1.5em; margin-block: .75rem 0; overflow-wrap: anywhere; }
+.faucet-result[data-kind="error"] { color: var(--danger); }
+.faucet-result[data-kind="good"] { color: var(--good); }
+.faucet-availability { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .85rem; font-weight: 600; background: var(--soft); }
+.faucet-availability[data-state="available"] { background: var(--good-bg); color: var(--good); }
+.faucet-availability[data-state="paused"],
+.faucet-availability[data-state="degraded"],
+.faucet-availability[data-state="low_balance"],
+.faucet-availability[data-state="budget_exhausted"] { background: var(--warn-bg); color: #8a5c00; }
+.faucet-qr { width: 180px; max-width: 100%; margin-block: .75rem; }
+.faucet-qr svg { display: block; width: 100%; height: auto; }
+.faucet-address code { font-family: var(--mono); font-size: .9rem; overflow-wrap: anywhere; }
+.faucet-matching { font-size: .95rem; margin-block-start: .75rem; }
+.faucet-stats dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem 1.25rem; margin: 0; }
+.faucet-stats dt { color: var(--ink-2); font-size: .85rem; }
+.faucet-stats dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media print { .faucet-cta, .topbar-faucet { display: none !important; } }

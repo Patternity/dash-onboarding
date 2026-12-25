@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+hot-wallet.wif
+*.wif
+admin-token.txt
