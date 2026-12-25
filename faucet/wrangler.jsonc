@@ -31,7 +31,7 @@
     "MIN_MATCHED_CONTRIBUTION_DASH": "0.1",
     "INITIAL_FUNDING_DASH": "1000",
     // Comma separated Testnet Reserve addresses; their transfers to the hot wallet are refills, not contributions
-    "RESERVE_ADDRESSES": "yPrynRN6ViX2rCcRL5SoSi8ntcWgdHSEaS",
+    "RESERVE_ADDRESSES": "",
     "INSIGHT_URL": "https://insight.testnet.networks.dash.org/insight-api",
     "DASHSCAN_URL": "https://testnet.dashscan.pshenmic.dev",
     "EXPLORER_TX_URL": "https://insight.testnet.networks.dash.org/insight/tx/{txid}",
