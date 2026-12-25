@@ -49,13 +49,16 @@ versions reflect the network state on that date.
 ## Repository layout
 
 ```
-src/languages.json          languages, URL paths, draft status, site and repository URLs, credits, analytics
+src/languages.json          languages, URL paths, draft status, site and repository URLs, credits, analytics, faucet API
+src/faucet.html             template of the Community Faucet page of each language
 src/translations.json       English section fingerprints each translation was last updated against
 src/layout.html             page template shared by all languages
 src/i18n/<code>.json        interface strings per language
 src/content/<code>.html     text of the guide per language
 assets/css/style.css        screen and print styles
 assets/js/main.js           sidebar contents, scroll tracking, menus
+assets/js/faucet.js         Community Faucet page: claim form, Turnstile, contribution QR code, statistics
+faucet/                     Community Faucet API: Cloudflare Worker and Durable Object, see faucet/README.md
 assets/fonts/               self-hosted fonts and their licenses
 assets/brand/               official Dash logo files and icons derived from them
 assets/js/microbots.js      micro-Dash visitors (MicroMascot integration)
@@ -177,3 +180,13 @@ you changed. Suggested attribution:
   `dist/assets/vendor/micromascot-<version>/` of the built site.
 - Golos Text and JetBrains Mono are distributed under the SIL Open Font
   License 1.1. The license texts are in `assets/fonts/`.
+
+## Community Faucet
+
+The guide's practical steps use testnet coins. `faucet/` holds the DashABC
+Community Faucet, a Cloudflare Worker that gives out testnet DASH, counts
+community contributions and publishes its statistics; the site gets one faucet
+page per language (`/faucet/`). Testnet DASH has no monetary value. Until
+`faucet.api_url` and `faucet.turnstile_site_key` are set in
+`src/languages.json`, the faucet page says it is not launched and the guide
+does not link to it. Setup and design: [faucet/README.md](faucet/README.md).

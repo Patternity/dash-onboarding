@@ -57,5 +57,9 @@
       "name": "LexxXell",
       "url": "https://github.com/LexxXell"
     }
-  ]
+  ],
+  "faucet": {
+    "api_url": "",
+    "turnstile_site_key": ""
+  }
 }

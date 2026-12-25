@@ -109,16 +109,26 @@ for (const file of await readdir(path.join(packageDir, "dist"))) {
 await copyFile(path.join(packageDir, "LICENSE"), path.join(vendorDir, "LICENSE"));
 console.log(`vendor ${shown(vendorDir)}`);
 
+// uqr (MIT) renders the QR code of the faucet's contribution address.
+const uqrDir = path.join(root, "node_modules/uqr");
+if (!(await exists(uqrDir))) throw new Error("uqr is missing. Run npm ci before building.");
+await mkdir(out("assets/vendor/uqr"), { recursive: true });
+await copyFile(path.join(uqrDir, "dist/index.mjs"), out("assets/vendor/uqr/index.mjs"));
+await copyFile(path.join(uqrDir, "LICENSE"), out("assets/vendor/uqr/LICENSE"));
+console.log(`vendor ${shown(out("assets/vendor/uqr"))}`);
+
 // Short content hashes appended to asset URLs, so browsers never pair new pages with cached old styles.
 const assetVersion = async (rel) => createHash("sha256").update(await readFile(path.join(root, rel))).digest("hex").slice(0, 10);
 const assetVersions = {
   css: await assetVersion("assets/css/style.css"),
   js: await assetVersion("assets/js/main.js"),
   microbots: await assetVersion("assets/js/microbots.js"),
+  faucet: await assetVersion("assets/js/faucet.js"),
 };
 
 const config = await readJson("src/languages.json");
 const layout = await readText("src/layout.html");
+const faucetLayout = await readText("src/faucet.html");
 const languages = await Promise.all(
   config.languages.map(async (lang) => ({
     ...lang,
@@ -135,6 +145,48 @@ if (goatcounter && !/^https:\/\/[\w.-]+\/count$/.test(goatcounter)) {
 
 const reference = languages.find((l) => l.code === config.default);
 if (!reference) throw new Error(`Default language "${config.default}" is not listed`);
+
+// Community Faucet: public API URL and Turnstile site key. Until both are set,
+// the faucet page says it is not launched and the guide links to it nowhere.
+// FAUCET_API_URL and FAUCET_SITEKEY override them for a local preview against `wrangler dev`.
+const faucetConfig = {
+  ...(config.faucet ?? {}),
+  ...(process.env.FAUCET_API_URL ? { api_url: process.env.FAUCET_API_URL } : {}),
+  ...(process.env.FAUCET_SITEKEY ? { turnstile_site_key: process.env.FAUCET_SITEKEY } : {}),
+};
+const localPreview = /^http:\/\/localhost:\d+$/.test(faucetConfig.api_url ?? "");
+if (faucetConfig.api_url && !localPreview && !/^https:\/\/[\w.-]+(\/[\w./-]*)?$/.test(faucetConfig.api_url)) {
+  throw new Error(`src/languages.json: faucet.api_url must be an https URL, got "${faucetConfig.api_url}"`);
+}
+const faucetEnabled = Boolean(faucetConfig.api_url && faucetConfig.turnstile_site_key);
+if (!reference.strings.faucet) throw new Error(`src/i18n/${reference.code}.json: faucet strings are required`);
+
+// Languages without their own faucet strings fall back to the default language, key by key.
+function withFallback(base, own) {
+  if (own == null) return base;
+  const merged = { ...base };
+  for (const [key, value] of Object.entries(own)) {
+    merged[key] = value && typeof value === "object" && base[key] && typeof base[key] === "object" ? withFallback(base[key], value) : value;
+  }
+  return merged;
+}
+
+// Compact links to the faucet inside the guide: after the Platform practice
+// steps (part 8, the list under its fifth heading) and at the end of part 7.
+function injectFaucetCta(html, f, href) {
+  const cta = `<aside class="faucet-cta no-print" role="note"><p class="faucet-cta-title">${f.cta_title}</p><p>${f.cta_text}</p>` +
+    `<p><a class="btn btn-primary" href="${href}" data-goatcounter-click="faucet-cta">${f.cta_link}</a></p></aside>`;
+  const inSection = (id, edit) => html.replace(new RegExp(`(<section\\b[^>]*\\bid="${id}"[^>]*>)([\\s\\S]*?)(</section>)`), (m, open, body, close) => open + edit(body) + close);
+  html = inSection("part-8", (body) => {
+    const headings = [...body.matchAll(/<h3\b/g)];
+    if (headings.length < 5) throw new Error("part-8 needs at least five headings for the faucet link");
+    const from = headings[4].index;
+    const end = body.indexOf("</ol>", from);
+    if (end < 0) throw new Error("part-8: no list after the fifth heading");
+    return body.slice(0, end + 5) + "\n" + cta + body.slice(end + 5);
+  });
+  return inSection("part-7", (body) => body + cta + "\n");
+}
 const referenceStructure = structureOf(reference.content);
 let structureMismatch = false;
 for (const lang of languages) {
@@ -158,7 +210,9 @@ for (const lang of languages) {
   const base = "../".repeat(depth);
   const outDir = out(lang.path);
   const pdfName = `dashabc-${lang.code}.pdf`;
+  const faucetStrings = withFallback(reference.strings.faucet, lang.strings.faucet);
   const t = prepareStrings(lang.strings);
+  const f = prepareStrings(faucetStrings);
 
   // Notices about the state of a translation. {issues_url}, {reference_url} and
   // {section_url} in these strings are filled in here.
@@ -190,19 +244,26 @@ for (const lang of languages) {
     }
   }
 
-  const switcherItems = languages
-    .map((other) => {
-      const href = base + other.path || "./";
-      const current = other.code === lang.code ? ' aria-current="page"' : "";
-      return `<li><a href="${href}" hreflang="${other.code}" lang="${other.code}"${current}>${escapeHtml(other.strings.name)}</a></li>`;
-    })
-    .join("");
-  const langSwitcher =
-    `<details class="lang-switch">` +
-    `<summary class="btn btn-ghost" aria-label="${t.ui.language}: ${t.name}">` +
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>` +
-    `<span>${lang.code.toUpperCase()}</span></summary>` +
-    `<ul>${switcherItems}</ul></details>`;
+  // The faucet page lives one folder deeper, so its switcher gets its own base and suffix.
+  const makeSwitcher = (prefix, suffix) => {
+    const items = languages
+      .map((other) => {
+        const href = prefix + other.path + suffix || "./";
+        const current = other.code === lang.code ? ' aria-current="page"' : "";
+        return `<li><a href="${href}" hreflang="${other.code}" lang="${other.code}"${current}>${escapeHtml(other.strings.name)}</a></li>`;
+      })
+      .join("");
+    return `<details class="lang-switch">` +
+      `<summary class="btn btn-ghost" aria-label="${t.ui.language}: ${t.name}">` +
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>` +
+      `<span>${lang.code.toUpperCase()}</span></summary>` +
+      `<ul>${items}</ul></details>`;
+  };
+  const langSwitcher = makeSwitcher(base, "");
+  if (faucetEnabled) content = injectFaucetCta(content, f, "faucet/");
+  const faucetNav = faucetEnabled
+    ? `<a class="btn btn-ghost topbar-faucet" href="faucet/" data-goatcounter-click="faucet-nav">${f.nav}</a>`
+    : "";
 
   // Credits: names and links are shared, role labels are translated.
   const credits = config.credits || [];
@@ -240,6 +301,7 @@ for (const lang of languages) {
       ? `<link rel="preload" href="${base}assets/fonts/${escapeHtml(lang.strings.font_preload)}" as="font" type="font/woff2" crossorigin>`
       : "",
     translation_notice: translationNotice,
+    faucet_nav: faucetNav,
     content,
   };
 
@@ -248,6 +310,27 @@ for (const lang of languages) {
   const pagePath = path.join(outDir, "index.html");
   await writeFile(pagePath, page);
   console.log(`page   ${shown(pagePath)}`);
+
+  // Faucet page of this language. Strings for its script travel as JSON; "<" is
+  // escaped so no string can close the script element.
+  const faucetDir = path.join(outDir, "faucet");
+  const faucetPage = render(faucetLayout, {
+    ...vars,
+    f,
+    base: base + "../",
+    page_url: `${config.site_url}${lang.path}faucet/`,
+    guide_href: "../",
+    lang_switcher: makeSwitcher(base + "../", "faucet/"),
+    font_preload: lang.strings.font_preload
+      ? `<link rel="preload" href="${base}../assets/fonts/${escapeHtml(lang.strings.font_preload)}" as="font" type="font/woff2" crossorigin>`
+      : "",
+    faucet_api: escapeHtml(faucetConfig.api_url ?? ""),
+    faucet_sitekey: escapeHtml(faucetConfig.turnstile_site_key ?? ""),
+    faucet_strings_json: JSON.stringify(faucetStrings).replace(/</g, "\\u003c"),
+  }, `src/faucet.html (${lang.code})`);
+  await mkdir(faucetDir, { recursive: true });
+  await writeFile(path.join(faucetDir, "index.html"), faucetPage);
+  console.log(`page   ${shown(path.join(faucetDir, "index.html"))}`);
 
   if (htmlOnly) continue;
 

@@ -32,6 +32,8 @@ jobs:
         run: npm run build
         env:
           CHROME: google-chrome
+      - name: Check that no secret reached the site
+        run: node scripts/check-secrets.mjs dist
       - name: Attach the built site to the pull request run
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

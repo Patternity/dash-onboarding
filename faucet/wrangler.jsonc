@@ -1,0 +1,40 @@
+{
+  // DashABC Community Faucet. Secrets (HOT_WALLET_WIF, TURNSTILE_SECRET,
+  // ADMIN_TOKEN) are set with `wrangler secret put`, never in this file.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dashabc-faucet",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Uncomment after the dashabc.page zone is on Cloudflare; this does not change DNS by itself.
+  // "routes": [{ "pattern": "faucet.dashabc.page", "custom_domain": true }],
+  "durable_objects": {
+    "bindings": [{ "name": "FAUCET", "class_name": "FaucetObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["FaucetObject"] }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": true },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://dashabc.page",
+    "TURNSTILE_HOSTNAMES": "dashabc.page",
+    "FAUCET_PAUSED": "false",
+    "PAYOUT_DASH": "0.5",
+    "FREE_DAILY_DASH": "10",
+    "HOURLY_LIMIT_DASH": "2",
+    "ABSOLUTE_DAILY_DASH": "30",
+    "ADDRESS_COOLDOWN_HOURS": "24",
+    "IP_DAILY_CLAIMS": "2",
+    "SUBNET_DAILY_CLAIMS": "6",
+    "MATCHING_MULTIPLIER": "5",
+    "MATCHING_BUDGET_DASH": "200",
+    "MATCHING_CAP_PER_TX_DASH": "20",
+    "MIN_MATCHED_CONTRIBUTION_DASH": "0.1",
+    "INITIAL_FUNDING_DASH": "1000",
+    // Comma separated Testnet Reserve addresses; their transfers to the hot wallet are refills, not contributions
+    "RESERVE_ADDRESSES": "",
+    "INSIGHT_URL": "https://insight.testnet.networks.dash.org/insight-api",
+    "DASHSCAN_URL": "https://testnet.dashscan.pshenmic.dev",
+    "EXPLORER_TX_URL": "https://insight.testnet.networks.dash.org/insight/tx/{txid}",
+    "FEE_PER_BYTE": "1"
+  }
+}
