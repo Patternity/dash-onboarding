@@ -119,6 +119,36 @@ describe('claims', () => {
   })
 })
 
+describe('settling and runway', () => {
+  it('keeps the coins of a confirmed payout reserved for a while, then releases them', async () => {
+    const h = harness()
+    fund(h, 10 * DASH)
+    const view = await claim(h)
+    h.chain.known.set(view.txid!, { confirmations: 1, instantLocked: true })
+    await h.faucet.poll()
+    expect(h.faucet.claimStatus(view.id).status).toBe('confirmed')
+    // A lagging explorer may still list the spent coin; it must not be offered again
+    expect(h.ledger.reservedOutpoints().has(`${txid(1000)}:0`)).toBe(true)
+    h.clock.now += 31 * 60_000
+    await h.faucet.poll()
+    expect(h.ledger.reservedOutpoints().size).toBe(0)
+  })
+
+  it('forecasts how long the hot wallet lasts and warns before it runs dry', async () => {
+    const h = harness({ RUNWAY_WARN_DAYS: '3' })
+    fund(h, 3 * DASH)
+    for (let i = 0; i < 4; i++) {
+      const view = await claim(h)
+      h.chain.known.set(view.txid!, { confirmations: 1, instantLocked: true })
+      await h.faucet.poll()
+    }
+    const status = h.faucet.status() as { avgDailySpend: number, runwayDays: number, refillWarning: string | null, operationalBalance: number }
+    expect(status.avgDailySpend).toBeGreaterThanOrEqual(2 * DASH)
+    expect(status.runwayDays).toBeLessThan(1)
+    expect(status.refillWarning).toBe('low_runway')
+  })
+})
+
 describe('broadcast outcomes', () => {
   it('releases coins and budget when the network rejects the payout', async () => {
     const h = harness()

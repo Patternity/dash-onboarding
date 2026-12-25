@@ -35,6 +35,8 @@
     "INSIGHT_URL": "https://insight.testnet.networks.dash.org/insight-api",
     "DASHSCAN_URL": "https://testnet.dashscan.pshenmic.dev",
     "EXPLORER_TX_URL": "https://insight.testnet.networks.dash.org/insight/tx/{txid}",
-    "FEE_PER_BYTE": "1"
+    "FEE_PER_BYTE": "1",
+    // /api/status reports refillWarning "low_runway" when the hot wallet lasts fewer days than this
+    "RUNWAY_WARN_DAYS": "3"
   }
 }

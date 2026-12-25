@@ -30,6 +30,7 @@ export interface Env {
   DASHSCAN_URL?: string
   EXPLORER_TX_URL?: string
   FEE_PER_BYTE?: string
+  RUNWAY_WARN_DAYS?: string
 }
 
 export const DUFFS_PER_DASH = 100_000_000
@@ -78,6 +79,8 @@ export interface Config {
   rebroadcastAfterMs: number
   /** A payout the network never saw is abandoned after this long and its coins released */
   abandonAfterMs: number
+  /** The status warns when the hot wallet lasts fewer days than this */
+  runwayWarnDays: number
   pausedByEnv: boolean
 }
 
@@ -121,6 +124,7 @@ export function loadConfig (env: Env): Config {
     breakerCooldownMs: 10 * 60_000,
     rebroadcastAfterMs: 10 * 60_000,
     abandonAfterMs: 60 * 60_000,
+    runwayWarnDays: integer(env.RUNWAY_WARN_DAYS, 3, 'RUNWAY_WARN_DAYS'),
     pausedByEnv: env.FAUCET_PAUSED === 'true'
   }
 

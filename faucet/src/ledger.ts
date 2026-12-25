@@ -59,6 +59,8 @@ const SCHEMA = [
 ]
 
 const DAY_MS = 86_400_000
+/** How long the coins of a confirmed payout stay reserved, so a lagging explorer cannot offer them again */
+export const SPENT_SETTLED_MS = 30 * 60_000
 
 export const dayKey = (now: number): string => new Date(now).toISOString().slice(0, 10)
 export const hourKey = (now: number): string => new Date(now).toISOString().slice(0, 13)
@@ -245,8 +247,8 @@ export class Ledger {
     this.transaction(() => {
       const claim = this.claim(id)
       if (claim == null || (claim.status !== 'signed' && claim.status !== 'broadcast')) return
+      // The spent coins stay reserved until prune(): an explorer that lags may still list them as unspent
       this.sql.exec("UPDATE claims SET status = 'confirmed', updated_at = ? WHERE id = ?", now, id)
-      this.sql.exec('DELETE FROM reserved_inputs WHERE claim_id = ?', id)
       this.add('total_distributed', claim.amount)
       this.add('claims_success', 1)
     })
@@ -314,11 +316,24 @@ export class Ledger {
   // --- housekeeping and statistics ----------------------------------------
 
   prune (now: number): void {
+    this.sql.exec(`DELETE FROM reserved_inputs WHERE claim_id IN
+      (SELECT id FROM claims WHERE status = 'confirmed' AND updated_at < ?)`, now - SPENT_SETTLED_MS)
     this.sql.exec('DELETE FROM rate_events WHERE at < ?', now - 2 * DAY_MS)
     this.sql.exec('DELETE FROM usage WHERE period < ?', `d:${dayKey(now - 7 * DAY_MS)}`)
     this.sql.exec("DELETE FROM usage WHERE period LIKE 'h:%' AND period < ?", `h:${hourKey(now - DAY_MS)}`)
     // Raw transactions are only needed until the payout settles
     this.sql.exec("UPDATE claims SET raw = NULL WHERE status IN ('confirmed', 'failed') AND updated_at < ?", now - DAY_MS)
+  }
+
+  /** Coins that left the hot wallet (payouts and fees) since `since` */
+  outflowSince (since: number): number {
+    const row = this.sql.exec("SELECT SUM(amount + COALESCE(fee, 0)) AS total FROM claims WHERE status = 'confirmed' AND created_at >= ?", since).toArray()[0]
+    return Number(row?.total ?? 0)
+  }
+
+  firstClaimAt (): number | null {
+    const row = this.sql.exec("SELECT MIN(created_at) AS at FROM claims WHERE status = 'confirmed'").toArray()[0]
+    return row?.at == null ? null : Number(row.at)
   }
 
   todayUsage (now: number): { free: number, total: number, hour: number } {

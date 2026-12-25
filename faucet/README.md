@@ -79,6 +79,19 @@ come from the hot wallet, which Patternity refills from the reserve.
 **Circuit breaker.** Three data source failures in a row pause claims for
 10 minutes; the next successful poll lifts the pause earlier.
 
+**Settling.** A minute after a payout the Durable Object's alarm checks it, and
+keeps checking every minute while payouts settle, so the page shows
+"confirmed" without waiting for the 5 minute cron. The coins of a confirmed
+payout stay reserved for 30 more minutes, because an explorer that lags may
+still list them as unspent.
+
+**Refill alerts.** `/api/status` reports the average daily spend of the past
+week, `runwayDays` (how long the hot wallet lasts at that rate) and
+`refillWarning` (`low_balance`, or `low_runway` below `RUNWAY_WARN_DAYS`).
+`.github/workflows/faucet-watch.yml` reads it hourly and fails, which makes
+GitHub send an email, when a refill is due or the faucet is paused or degraded.
+Turn it on with the repository variable `FAUCET_STATUS_URL`.
+
 **Kill switch.** `FAUCET_PAUSED=true` in `wrangler.jsonc`, or
 `POST /admin/pause` and `/admin/resume` with `Authorization: Bearer <ADMIN_TOKEN>`.
 Without an `ADMIN_TOKEN` of at least 32 characters these routes answer 404.
@@ -139,6 +152,7 @@ Then, in the site repository:
    Until both are set the guide does not link to the faucet.
 2. Fund the hot wallet from the Testnet Reserve (the faucet's address is on the faucet page and in `/api/status`).
 3. Within 5 minutes the cron reads the balance and the faucet becomes available.
+4. Set the repository variable `FAUCET_STATUS_URL` to `<worker URL>/api/status` for the hourly refill alert.
 
 **Custom domain `faucet.dashabc.page`.** Possible once the `dashabc.page` zone
 is on Cloudflare: uncomment `routes` in `wrangler.jsonc` and deploy. Until then

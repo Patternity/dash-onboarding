@@ -37,8 +37,20 @@ export class FaucetObject extends DurableObject<Env> {
       key,
       now: () => Date.now(),
       newId: () => crypto.randomUUID(),
-      hashKey: async value => hex.encode(new Uint8Array(await crypto.subtle.sign('HMAC', await hmacKey, new TextEncoder().encode(value)))).slice(0, 32)
+      hashKey: async value => hex.encode(new Uint8Array(await crypto.subtle.sign('HMAC', await hmacKey, new TextEncoder().encode(value)))).slice(0, 32),
+      onPayout: () => { void this.followUp() }
     })
+  }
+
+  // Dash blocks come about every 2.5 minutes; a payout is checked a minute after it is sent
+  // and then every minute while payouts settle, instead of waiting for the 5 minute cron.
+  private async followUp (): Promise<void> {
+    if (await this.ctx.storage.getAlarm() == null) await this.ctx.storage.setAlarm(Date.now() + 60_000)
+  }
+
+  async alarm (): Promise<void> {
+    const result = await this.faucet.poll()
+    if (result.pending > 0) await this.ctx.storage.setAlarm(Date.now() + 60_000)
   }
 
   async claim (input: { address: string, idem: string, ip: string }): Promise<Result<ClaimView>> {
@@ -53,7 +65,7 @@ export class FaucetObject extends DurableObject<Env> {
     return this.faucet.status()
   }
 
-  async poll (): Promise<{ settled: number, contributions: number }> {
+  async poll (): Promise<{ settled: number, contributions: number, pending: number }> {
     return await this.faucet.poll()
   }
 

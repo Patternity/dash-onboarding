@@ -38,6 +38,8 @@ export interface Deps {
   newId: () => string
   /** Keyed hash, so the ledger never stores IP addresses */
   hashKey: (value: string) => Promise<string>
+  /** Called after a payout was signed and sent; the Durable Object books a follow-up check */
+  onPayout?: () => void
 }
 
 /** Rough upper bound of a payout fee, used to judge whether the hot wallet can pay */
@@ -126,6 +128,7 @@ export class Faucet {
     ledger.set('operational_balance', Math.max(0, utxos.reduce((sum, utxo) => sum + utxo.amount, 0) - claim.amount - tx.fee))
 
     await this.send(claim.id, tx.hex, tx.txid)
+    this.deps.onPayout?.()
     return this.view(ledger.claim(claim.id)!)
   }
 
@@ -175,7 +178,7 @@ export class Faucet {
   // --- periodic work ---------------------------------------------------------
 
   /** Cron: settles payouts, refreshes the balance and counts contributions */
-  async poll (): Promise<{ settled: number, contributions: number }> {
+  async poll (): Promise<{ settled: number, contributions: number, pending: number }> {
     return await this.exclusive(async () => {
       const { config, ledger, chain, now } = this.deps
       const key = this.deps.key
@@ -223,7 +226,7 @@ export class Faucet {
 
       ledger.set('last_poll_at', now())
       ledger.prune(now())
-      return { settled, contributions }
+      return { settled, contributions, pending: ledger.pending(100).length }
     })
   }
 
@@ -276,6 +279,7 @@ export class Faucet {
     const pools = { community: ledger.num('pool_community'), matched: ledger.num('pool_matched'), sponsored: ledger.num('pool_sponsored') }
     const freeLeft = Math.max(0, config.freeDaily - usage.free)
     const balance = ledger.num('operational_balance')
+    const runway = this.runway(balance)
 
     return {
       name: 'DashABC Community Faucet',
@@ -305,11 +309,30 @@ export class Faucet {
       today: { used: usage.total, hourUsed: usage.hour },
       operationalBalance: balance,
       balanceCheckedAt: ledger.num('balance_checked_at') || null,
+      avgDailySpend: runway.avgDailySpend,
+      runwayDays: runway.days,
+      refillWarning: runway.warning,
       contributionAddress: this.deps.key?.address ?? null,
       nextReset: nextReset(now()),
       explorerTxUrl: config.explorerTxUrl,
       payoutDash: duffsToDash(config.payout)
     }
+  }
+
+  /**
+   * How long the hot wallet lasts at the past week's spend rate, so the
+   * operator refills it from the reserve before it runs dry.
+   */
+  private runway (balance: number): { avgDailySpend: number, days: number | null, warning: 'low_balance' | 'low_runway' | null } {
+    const { config, ledger, now } = this.deps
+    const windowStart = Math.max(now() - 7 * 86_400_000, ledger.firstClaimAt() ?? now())
+    const windowMs = Math.max(now() - windowStart, 86_400_000)
+    const avgDailySpend = Math.round(ledger.outflowSince(windowStart) * 86_400_000 / windowMs)
+    const days = avgDailySpend > 0 ? Math.floor(balance / avgDailySpend * 10) / 10 : null
+    const warning = this.deps.key == null
+      ? null
+      : balance < config.payout + FEE_RESERVE ? 'low_balance' : days != null && days < config.runwayWarnDays ? 'low_runway' : null
+    return { avgDailySpend, days, warning }
   }
 
   private availability (budgetLeft: number, usage: { total: number, hour: number }, balance: number): Availability {
